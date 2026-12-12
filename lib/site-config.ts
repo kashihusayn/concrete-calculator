@@ -23,6 +23,8 @@ export const siteConfig = {
    * Optional tracking. Nothing is loaded unless you add a real, configured
    * service here AND the visitor consents to that category.
    */
+  /** Search-engine ownership tokens (public by design; shown in a meta tag). */
+  verification: { google: "XV-vzQfX6LLQFwCxitpUFY3ZLoXiLOd3etdlPezSjnQ" },
   analytics: { enabled: false },
   marketing: { enabled: false },
   /**
