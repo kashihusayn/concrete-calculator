@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ContentPage } from "@/components/ContentPage";
+import { MeasureIllustration } from "@/components/illustrations/scenes";
 import { JsonLd } from "@/components/JsonLd";
 import { articleJsonLd, pageMetadata } from "@/lib/seo";
 import { RelatedLinks } from "@/components/RelatedLinks";
@@ -16,6 +17,8 @@ export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, p
 export default function MeasureGuidePage() {
   return (
     <ContentPage
+      eyebrow="Guide"
+      illustration={<MeasureIllustration />}
       title="How to measure for concrete"
       lead="Accurate measurements are the biggest factor in a good estimate. Here is how to measure each type of pour, and how to turn what you measure into numbers for the calculator."
       crumbs={[

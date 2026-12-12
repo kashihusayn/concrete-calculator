@@ -1,18 +1,25 @@
 import Link from "next/link";
 import { CookieSettingsButton } from "@/components/cookie/CookieConsent";
+import { Logo } from "./Logo";
 import { calculatorLinks, footerLegalLinks, guideLinks, siteConfig } from "@/lib/site-config";
 
 const linkClass = "text-stone-600 hover:text-ink hover:underline underline-offset-2";
 
 export function Footer() {
   return (
-    <footer className="mt-20 border-t border-line bg-paper">
+    <footer className="border-t border-line bg-paper">
       <div className="container-page grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <p className="font-semibold text-ink">{siteConfig.name}</p>
-          <p className="mt-2 text-sm text-stone-600">
+          <Logo />
+          <p className="mt-3 text-sm text-stone-600">
             Free concrete volume and bag estimates that run entirely in your browser. Estimates only — confirm
             quantities with your supplier before ordering.
+          </p>
+          <p className="mt-3 text-sm text-stone-600">
+            Created by{" "}
+            <Link href={siteConfig.author.path} rel="author" className="font-medium text-ink hover:underline">
+              {siteConfig.author.name}
+            </Link>
           </p>
         </div>
         <nav aria-label="Calculators">

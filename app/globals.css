@@ -100,3 +100,23 @@
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
   }
 }
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-accent-strong;
+  }
+  /* Faint blueprint grid used behind headers. */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(231 229 228 / 0.7) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(231 229 228 / 0.7) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse at 70% 30%, black 20%, transparent 75%);
+  }
+  .prose-content figure {
+    @apply my-8 overflow-hidden rounded-2xl border border-line bg-paper p-4 sm:p-6;
+  }
+  .prose-content figcaption {
+    @apply mt-3 text-center text-sm text-stone-500;
+  }
+}

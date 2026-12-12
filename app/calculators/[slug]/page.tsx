@@ -8,6 +8,7 @@ import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { Byline } from "@/components/Byline";
+import { PROJECT_ILLUSTRATIONS } from "@/components/illustrations/scenes";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { SourceLink } from "@/components/SourceLink";
 import { pick, type LinkKey } from "@/data/links";
@@ -41,6 +42,7 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
   if (!project) notFound();
 
   const path = `/calculators/${project.slug}`;
+  const Art = PROJECT_ILLUSTRATIONS[project.slug];
 
   return (
     <>
@@ -53,6 +55,8 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
           { name: project.breadcrumb, path },
         ]}
         meta={<Byline />}
+        eyebrow="Project calculator"
+        illustration={Art ? <Art /> : undefined}
       />
 
       <div className="container-page py-8">
@@ -156,12 +160,14 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
       </article>
       </div>
 
-      <section aria-labelledby="related-calculators" className="container-page mt-12">
-        <h2 id="related-calculators" className="text-xl font-semibold text-ink">
-          Related calculators
-        </h2>
-        <div className="mt-4">
-          <CalculatorCards slugs={project.related} />
+      <section aria-labelledby="related-calculators" className="mt-14 border-t border-line bg-paper">
+        <div className="container-page py-14">
+          <h2 id="related-calculators" className="text-2xl font-semibold tracking-tight text-ink">
+            Related calculators
+          </h2>
+          <div className="mt-6">
+            <CalculatorCards slugs={project.related} />
+          </div>
         </div>
       </section>
     </>

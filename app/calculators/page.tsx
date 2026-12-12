@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CalculatorCards } from "@/components/CalculatorCards";
 import { PageHeader } from "@/components/PageHeader";
+import { SlabIllustration } from "@/components/illustrations/scenes";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata({
@@ -17,8 +18,10 @@ export default function CalculatorsIndexPage() {
         title="Concrete project calculators"
         lead="Pick the project type that matches your pour. Each page has the calculator set to that shape, plus measuring tips, worked examples and common mistakes."
         crumbs={[{ name: "Calculators", path: "/calculators" }]}
+        eyebrow="Calculators"
+        illustration={<SlabIllustration />}
       />
-      <div className="container-page py-10">
+      <div className="container-page py-12 sm:py-16">
         <CalculatorCards />
         <p className="mt-8 max-w-2xl text-stone-700">
           Pouring a circle, or want to switch between shapes?{" "}

@@ -1,4 +1,5 @@
-import { ChevronDown } from "lucide-react";
+import { Calculator, ChevronDown } from "lucide-react";
+import Link from "next/link";
 import { calculatorLinks, mainNav } from "@/lib/site-config";
 import { Logo } from "./Logo";
 import { MobileNav } from "./MobileNav";
@@ -52,7 +53,16 @@ export function Header() {
             ))}
           </ul>
         </nav>
-        <MobileNav />
+        <div className="flex items-center gap-2">
+          <Link
+            href="/#calculator"
+            className="hidden items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-accent-strong sm:inline-flex"
+          >
+            <Calculator className="size-4" aria-hidden="true" />
+            Calculate now
+          </Link>
+          <MobileNav />
+        </div>
       </div>
     </header>
   );

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ContentPage } from "@/components/ContentPage";
+import { CubicYardIllustration } from "@/components/illustrations/scenes";
 import { JsonLd } from "@/components/JsonLd";
 import { SourceLink } from "@/components/SourceLink";
 import { formatNumber } from "@/lib/format";
@@ -20,6 +21,8 @@ const THICKNESSES_IN = [3, 4, 5, 6, 8];
 export default function CubicYardsGuidePage() {
   return (
     <ContentPage
+      eyebrow="Guide"
+      illustration={<CubicYardIllustration />}
       title="Cubic yards explained"
       lead="In the US, ready-mix concrete is ordered by the cubic yard. Here is what that unit means and how to convert to and from it."
       crumbs={[

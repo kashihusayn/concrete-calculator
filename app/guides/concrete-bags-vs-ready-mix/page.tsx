@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ContentPage } from "@/components/ContentPage";
+import { TruckIllustration } from "@/components/illustrations/scenes";
 import { JsonLd } from "@/components/JsonLd";
 import { SourceLink } from "@/components/SourceLink";
 import { bagsNeeded } from "@/lib/bags";
@@ -22,6 +23,8 @@ const SIZES = BAG_SIZES.filter((b) => ["40lb", "60lb", "80lb"].includes(b.id));
 export default function BagsVsReadyMixPage() {
   return (
     <ContentPage
+      eyebrow="Guide"
+      illustration={<TruckIllustration />}
       title="Concrete bags vs. ready-mix"
       lead="Bagged mix and ready-mix delivery both make good concrete. The right choice usually comes down to volume, labor, access and timing."
       crumbs={[

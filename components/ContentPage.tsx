@@ -8,6 +8,8 @@ export function ContentPage({
   lead,
   crumbs,
   meta,
+  eyebrow,
+  illustration,
   byline = false,
   children,
 }: {
@@ -15,14 +17,24 @@ export function ContentPage({
   lead?: string;
   crumbs: Crumb[];
   meta?: React.ReactNode;
+  eyebrow?: string;
+  /** Decorative illustration shown beside the title on wide screens. */
+  illustration?: React.ReactNode;
   /** Show the author byline under the title (editorial content, not legal pages). */
   byline?: boolean;
   children: React.ReactNode;
 }) {
   return (
     <>
-      <PageHeader title={title} lead={lead} crumbs={crumbs} meta={byline ? <Byline /> : meta} />
-      <div className="container-page py-10">
+      <PageHeader
+        title={title}
+        lead={lead}
+        crumbs={crumbs}
+        eyebrow={eyebrow}
+        illustration={illustration}
+        meta={byline ? <Byline /> : meta}
+      />
+      <div className="container-page py-10 sm:py-14">
         <article className="prose-content">{children}</article>
       </div>
     </>

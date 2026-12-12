@@ -1,3 +1,4 @@
+import { BadgeCheck, Calculator as CalculatorIcon, Gift, Ruler, ShieldCheck, Truck, UserX } from "lucide-react";
 import Link from "next/link";
 import { Byline } from "@/components/Byline";
 import { Calculator } from "@/components/calculator/Calculator";
@@ -5,6 +6,14 @@ import { CalculatorCards } from "@/components/CalculatorCards";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { SourceLink } from "@/components/SourceLink";
+import { Section } from "@/components/Section";
+import {
+  BagsIllustration,
+  CubicYardIllustration,
+  HeroIllustration,
+  SubgradeIllustration,
+  TruckIllustration,
+} from "@/components/illustrations/scenes";
 import { HOME_FAQS } from "@/data/faqs";
 import { bagsNeeded } from "@/lib/bags";
 import { BAG_SIZES, CUBIC_FEET_PER_CUBIC_YARD, DEFAULT_WASTE_PERCENT } from "@/lib/concrete-constants";
@@ -20,6 +29,31 @@ const bag80 = BAG_SIZES.find((b) => b.id === "80lb");
 const BAGS_80_PER_YARD = bag80 ? bagsNeeded(CUBIC_FEET_PER_CUBIC_YARD, bag80) : 0;
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/", absoluteTitle: true });
+
+const TRUST = [
+  { icon: Gift, label: "Free" },
+  { icon: UserX, label: "No sign-up" },
+  { icon: ShieldCheck, label: "Runs in your browser" },
+  { icon: BadgeCheck, label: "Sourced bag yields" },
+];
+
+const STEPS = [
+  {
+    icon: Ruler,
+    title: "Measure",
+    text: "Measure the inside of your forms or the dug area. Thickness in inches, everything else in feet — or use metric.",
+  },
+  {
+    icon: CalculatorIcon,
+    title: "Calculate",
+    text: "Pick the shape, enter the numbers and set your extra margin. You get cubic yards, cubic meters and bag counts, with the math shown.",
+  },
+  {
+    icon: Truck,
+    title: "Order",
+    text: "Buy premix bags for small jobs or give the volume to a ready-mix supplier. Confirm yields and rounding with them first.",
+  },
+];
 
 const sections = [
   { id: "what-it-does", label: "What it does" },
@@ -45,24 +79,76 @@ export default function HomePage() {
         ]}
       />
 
-      {/* ---------- Hero + calculator ---------- */}
-      <section className="border-b border-line bg-paper">
-        <div className="container-page py-8 sm:py-12">
-          <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Concrete Calculator</h1>
-          <p className="mt-3 max-w-2xl text-lg text-stone-600">
-            Use this free concrete calculator to find out how much concrete your project needs — in cubic yards,
-            cubic meters and premix bags — for slabs, footings, round columns, walls and steps.
-          </p>
-          <div className="mt-3">
-            <Byline />
+      {/* ---------- Hero ---------- */}
+      <section className="relative overflow-hidden border-b border-line bg-paper">
+        <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
+        <div className="container-page relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:py-20">
+          <div>
+            <p className="eyebrow">Free estimating tool</p>
+            <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Concrete Calculator</h1>
+            <p className="mt-5 max-w-xl text-lg text-stone-600">
+              Use this free concrete calculator to find out how much concrete your project needs — in cubic yards,
+              cubic meters and premix bags — for slabs, footings, round columns, walls and steps.
+            </p>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a href="#calculator" className="btn-primary px-6 py-3 text-base">
+                <CalculatorIcon className="size-5" aria-hidden="true" />
+                Start calculating
+              </a>
+              <Link href="/calculators" className="btn-secondary px-6 py-3 text-base">
+                Browse project calculators
+              </Link>
+            </div>
+            <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-stone-600">
+              {TRUST.map(({ icon: Icon, label }) => (
+                <li key={label} className="flex items-center gap-1.5">
+                  <Icon className="size-4 text-accent" aria-hidden="true" />
+                  {label}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-6 border-t border-line pt-4">
+              <Byline />
+            </div>
           </div>
-          <div className="mt-6">
-            <Calculator />
+          <div className="mx-auto hidden w-full max-w-md sm:block lg:max-w-none">
+            <HeroIllustration />
           </div>
         </div>
       </section>
 
-      <div className="container-page grid gap-12 py-12 lg:grid-cols-[13rem_1fr]">
+      {/* ---------- Calculator ---------- */}
+      <section id="calculator" aria-label="Calculator" className="scroll-mt-20 bg-white">
+        <div className="container-page py-10 sm:py-14">
+          <Calculator />
+        </div>
+      </section>
+
+      {/* ---------- Three steps ---------- */}
+      <Section
+        id="steps"
+        tone="paper"
+        eyebrow="How it works"
+        title="From tape measure to order in three steps"
+        intro="The same three steps work for a garden path, a shed base or a set of deck piers."
+      >
+        <ol className="mt-10 grid gap-5 md:grid-cols-3">
+          {STEPS.map(({ icon: Icon, title, text }, i) => (
+            <li key={title} className="card relative p-6">
+              <span className="absolute right-5 top-5 text-4xl font-semibold text-stone-200" aria-hidden="true">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="grid size-11 place-items-center rounded-xl bg-accent-soft text-accent">
+                <Icon className="size-5" aria-hidden="true" />
+              </span>
+              <h3 className="mt-4 font-semibold text-ink">{title}</h3>
+              <p className="mt-2 text-sm leading-relaxed text-stone-600">{text}</p>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <div className="container-page grid gap-12 py-14 sm:py-20 lg:grid-cols-[13rem_1fr]">
         {/* On-page navigation */}
         <nav aria-label="On this page" className="hidden lg:block">
           <div className="sticky top-24">
@@ -237,6 +323,10 @@ export default function HomePage() {
               </tbody>
             </table>
           </div>
+          <figure>
+            <CubicYardIllustration className="mx-auto h-auto w-full max-w-sm" />
+            <figcaption>One cubic yard is a 3 × 3 × 3 ft cube: 27 cubic feet.</figcaption>
+          </figure>
           <p>
             More on this in <Link href="/guides/cubic-yards-explained">cubic yards explained</Link>.
           </p>
@@ -284,6 +374,22 @@ export default function HomePage() {
             {formatNumber((BAGS_80_PER_YARD * 80) / 2000, 1)} tons of material to lift, mix and place before it
             starts to set.
           </p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="card p-5">
+              <BagsIllustration className="mx-auto h-32 w-auto" />
+              <p className="mt-3 font-semibold text-ink">Premix bags</p>
+              <p className="mt-1 text-sm text-stone-600">
+                Buy exactly what you need and mix on site. Practical for small pours.
+              </p>
+            </div>
+            <div className="card p-5">
+              <TruckIllustration className="mx-auto h-32 w-auto" />
+              <p className="mt-3 font-semibold text-ink">Ready-mix delivery</p>
+              <p className="mt-1 text-sm text-stone-600">
+                Arrives mixed and ready to place. Suits larger pours done in one go.
+              </p>
+            </div>
+          </div>
           <p>
             Ready-mix trucks deliver concrete already mixed, which suits larger pours that need to be placed in one
             continuous operation. Suppliers often have minimum order sizes or charge extra for small loads, so ask
@@ -297,6 +403,10 @@ export default function HomePage() {
             {DEFAULT_WASTE_PERCENT}% — on top of the measured volume. Adding 5–10% is a common estimating practice,
             not a rule or requirement; you can set it to any value from 0% to 100%.
           </p>
+          <figure>
+            <SubgradeIllustration className="h-auto w-full" />
+            <figcaption>Low spots in the base and bowed forms both hold concrete the plan doesn&apos;t show.</figcaption>
+          </figure>
           <p>Things that push the real amount up include:</p>
           <ul>
             <li>
@@ -356,8 +466,9 @@ export default function HomePage() {
 
       {/* ---------- Project calculators ---------- */}
       <section aria-labelledby="project-calculators" className="border-t border-line bg-paper">
-        <div className="container-page py-12">
-          <h2 id="project-calculators" className="text-2xl font-semibold tracking-tight text-ink">
+        <div className="container-page py-14 sm:py-20">
+          <p className="eyebrow">Project calculators</p>
+          <h2 id="project-calculators" className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
             Calculators for specific projects
           </h2>
           <p className="mt-2 max-w-2xl text-stone-600">
@@ -380,20 +491,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="container-page py-12">
-        <div className="card max-w-3xl p-6">
-          <h2 className="text-xl font-semibold text-ink">Next step</h2>
-          <p className="mt-2 text-stone-700">
-            Once you have an estimate, take the numbers to your supplier. Confirm the yield of the exact bag you plan
-            to buy, or tell the ready-mix dispatcher the volume and ask how they round orders. If you are unsure
-            about measurements, start with our{" "}
-            <Link href="/guides/how-to-measure-for-concrete" className="font-medium text-accent-strong underline">
+      <Section tone="dark" eyebrow="Next step" title="Got your estimate? Take it to your supplier.">
+        <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <p className="max-w-2xl text-stone-300">
+            Confirm the yield of the exact bag you plan to buy, or tell the ready-mix dispatcher the volume and ask
+            how they round orders. If you are unsure about measurements, start with our{" "}
+            <Link href="/guides/how-to-measure-for-concrete" className="font-medium text-white underline underline-offset-2">
               measuring guide
             </Link>
             .
           </p>
+          <div className="flex flex-wrap gap-3">
+            <a href="#calculator" className="btn-primary bg-accent hover:bg-accent-strong">
+              <CalculatorIcon className="size-4" aria-hidden="true" />
+              Back to the calculator
+            </a>
+            <Link href="/methodology" className="btn-secondary border-stone-600 bg-transparent text-white hover:bg-stone-800">
+              How we check our figures
+            </Link>
+          </div>
         </div>
-      </section>
+      </Section>
     </>
   );
 }

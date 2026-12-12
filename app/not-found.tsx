@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ConeIllustration } from "@/components/illustrations/scenes";
 import { calculatorLinks } from "@/lib/site-config";
 
 export const metadata: Metadata = {
@@ -9,7 +10,8 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="container-page py-20">
+    <div className="container-page grid items-center gap-10 py-20 md:grid-cols-[minmax(0,1fr)_16rem]">
+      <div>
       <p className="text-sm font-semibold text-accent-strong">404</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink">We couldn&apos;t find that page</h1>
       <p className="mt-3 max-w-xl text-stone-600">
@@ -33,6 +35,8 @@ export default function NotFound() {
           </li>
         ))}
       </ul>
+      </div>
+      <ConeIllustration className="mx-auto hidden h-auto w-64 md:block" />
     </div>
   );
 }
