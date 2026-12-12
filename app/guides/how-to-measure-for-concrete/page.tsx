@@ -2,6 +2,8 @@ import Link from "next/link";
 import { ContentPage } from "@/components/ContentPage";
 import { JsonLd } from "@/components/JsonLd";
 import { articleJsonLd, pageMetadata } from "@/lib/seo";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { pick } from "@/data/links";
 import { siteConfig } from "@/lib/site-config";
 
 const PATH = "/guides/how-to-measure-for-concrete";
@@ -20,7 +22,7 @@ export default function MeasureGuidePage() {
         { name: "Guides", path: "/guides" },
         { name: "How to measure for concrete", path: PATH },
       ]}
-      meta={<>Last reviewed {siteConfig.legalLastUpdated}</>}
+      byline
     >
       <JsonLd
         data={articleJsonLd({
@@ -135,9 +137,12 @@ export default function MeasureGuidePage() {
       <h2>After measuring</h2>
       <p>
         Enter your numbers in the <Link href="/">concrete calculator</Link>, keep a margin for waste, and confirm
-        the order with your supplier. If you are unsure which units your supplier uses, read{" "}
+        the order with your supplier. Our <Link href="/methodology">methodology page</Link> explains exactly how the
+        numbers are worked out. If you are unsure which units your supplier uses, read{" "}
         <Link href="/guides/cubic-yards-explained">cubic yards explained</Link>.
       </p>
+
+      <RelatedLinks links={pick("home", "cubicYards", "bagsVsReadyMix", "methodology")} />
     </ContentPage>
   );
 }

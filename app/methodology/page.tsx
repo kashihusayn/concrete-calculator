@@ -1,13 +1,17 @@
 import Link from "next/link";
 import { ContentPage } from "@/components/ContentPage";
 import { BAG_SIZES, DEFAULT_WASTE_PERCENT, SOURCES, getSource } from "@/lib/concrete-constants";
-import { pageMetadata } from "@/lib/seo";
-import { siteConfig } from "@/lib/site-config";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { pick } from "@/data/links";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+
+const DESCRIPTION =
+  "How the concrete calculator works: the volume formulas, exact unit conversion factors, bag yields and their manufacturer sources, rounding, and known limitations.";
 
 export const metadata = pageMetadata({
   title: "Methodology & Sources",
-  description:
-    "How the concrete calculator works: the volume formulas, exact unit conversion factors, bag yields and their manufacturer sources, rounding, and known limitations.",
+  description: DESCRIPTION,
   path: "/methodology",
 });
 
@@ -17,8 +21,10 @@ export default function MethodologyPage() {
       title="Methodology and sources"
       lead="Exactly how the calculator turns your measurements into volumes and bag counts, and where every number comes from."
       crumbs={[{ name: "Methodology & Sources", path: "/methodology" }]}
-      meta={<>Last reviewed {siteConfig.legalLastUpdated}</>}
+      byline
     >
+      <JsonLd data={webPageJsonLd({ name: "Methodology and sources", description: DESCRIPTION, path: "/methodology" })} />
+
       <h2 id="process">Calculation steps</h2>
       <ol>
         <li>Each measurement is checked: it must be a positive number. Unusual values produce a warning.</li>
@@ -135,6 +141,8 @@ export default function MethodologyPage() {
       <p>
         Spotted an error? Please let us know through the <Link href="/contact">contact page</Link>.
       </p>
+
+      <RelatedLinks links={pick("home", "slab", "measure", "cubicYards")} />
     </ContentPage>
   );
 }

@@ -11,7 +11,7 @@ interface PageMetaInput {
   ogType?: "website" | "article";
 }
 
-/** Build consistent metadata (canonical, Open Graph, Twitter) for a page. */
+/** Build consistent metadata (canonical, author, Open Graph, Twitter) for a page. */
 export function pageMetadata({
   title,
   description,
@@ -23,10 +23,16 @@ export function pageMetadata({
   const url = absoluteUrl(path);
   const fullTitle = absoluteTitle ? title : `${title} | ${siteConfig.name}`;
   // Page-level openGraph replaces the inherited one, so the default image is set explicitly.
-  const image = { url: "/opengraph-image", width: 1200, height: 630, alt: `${siteConfig.name} — concrete volume and bag estimates` };
+  const image = {
+    url: "/opengraph-image",
+    width: 1200,
+    height: 630,
+    alt: `${siteConfig.name} — concrete volume and bag estimates`,
+  };
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
+    authors: [{ name: siteConfig.author.name, url: absoluteUrl(siteConfig.author.path) }],
     alternates: { canonical: url },
     robots: noIndex ? { index: false, follow: true } : { index: true, follow: true },
     openGraph: {
@@ -37,6 +43,9 @@ export function pageMetadata({
       siteName: siteConfig.name,
       locale: siteConfig.locale,
       images: [image],
+      ...(ogType === "article"
+        ? { authors: [absoluteUrl(siteConfig.author.path)], modifiedTime: siteConfig.legalLastUpdatedIso }
+        : {}),
     },
     twitter: {
       card: "summary_large_image",
@@ -65,6 +74,30 @@ export function breadcrumbJsonLd(crumbs: Crumb[]) {
   };
 }
 
+/** The site author as a schema.org Person, linked to their author page. */
+export function authorPerson() {
+  const { author } = siteConfig;
+  return {
+    "@type": "Person",
+    "@id": `${absoluteUrl(author.path)}#person`,
+    name: author.name,
+    url: absoluteUrl(author.path),
+    jobTitle: author.role,
+    ...(author.sameAs.length ? { sameAs: author.sameAs } : {}),
+  };
+}
+
+function publisherOrg() {
+  return {
+    "@type": "Organization",
+    "@id": `${absoluteUrl("/")}#organization`,
+    name: siteConfig.name,
+    url: absoluteUrl("/"),
+    logo: { "@type": "ImageObject", url: absoluteUrl("/icon.svg") },
+    founder: authorPerson(),
+  };
+}
+
 export function webPageJsonLd({ name, description, path }: { name: string; description: string; path: string }) {
   return {
     "@context": "https://schema.org",
@@ -73,6 +106,8 @@ export function webPageJsonLd({ name, description, path }: { name: string; descr
     description,
     url: absoluteUrl(path),
     inLanguage: siteConfig.language,
+    dateModified: siteConfig.legalLastUpdatedIso,
+    author: authorPerson(),
     isPartOf: { "@type": "WebSite", name: siteConfig.name, url: absoluteUrl("/") },
   };
 }
@@ -89,6 +124,9 @@ export function webApplicationJsonLd({ name, description, path }: { name: string
     browserRequirements: "Requires JavaScript",
     isAccessibleForFree: true,
     inLanguage: siteConfig.language,
+    dateModified: siteConfig.legalLastUpdatedIso,
+    author: authorPerson(),
+    publisher: publisherOrg(),
   };
 }
 
@@ -100,6 +138,7 @@ export function websiteJsonLd() {
     url: absoluteUrl("/"),
     description: siteConfig.shortDescription,
     inLanguage: siteConfig.language,
+    publisher: publisherOrg(),
   };
 }
 
@@ -114,7 +153,6 @@ export function articleJsonLd({
   path: string;
   dateModified: string;
 }) {
-  const publisher = { "@type": "Organization", name: siteConfig.name, url: absoluteUrl("/") };
   return {
     "@context": "https://schema.org",
     "@type": "Article",
@@ -122,10 +160,23 @@ export function articleJsonLd({
     description,
     url: absoluteUrl(path),
     mainEntityOfPage: absoluteUrl(path),
+    image: absoluteUrl("/opengraph-image"),
     inLanguage: siteConfig.language,
     dateModified,
     datePublished: dateModified,
-    author: publisher,
-    publisher,
+    author: authorPerson(),
+    publisher: publisherOrg(),
+  };
+}
+
+/** ProfilePage structured data for the author page. */
+export function profilePageJsonLd({ description }: { description: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: absoluteUrl(siteConfig.author.path),
+    description,
+    dateModified: siteConfig.legalLastUpdatedIso,
+    mainEntity: authorPerson(),
   };
 }

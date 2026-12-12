@@ -20,6 +20,16 @@ export default function AboutPage() {
         answer before talking to a supplier — with metric units available for anyone who prefers them.
       </p>
 
+      <h2>Who runs it</h2>
+      <p>
+        The site is created and edited by{" "}
+        <Link href={siteConfig.author.path} rel="author">
+          {siteConfig.author.name}
+        </Link>
+        , who builds the calculator, writes the guides and project pages, and keeps the sources up to date. His{" "}
+        <Link href={siteConfig.author.path}>author page</Link> explains the editorial standards every page follows.
+      </p>
+
       <h2>How it works</h2>
       <p>
         The calculator uses standard geometry and exact unit conversions, and converts volume into bag counts using

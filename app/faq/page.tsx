@@ -1,15 +1,19 @@
 import Link from "next/link";
+import { Byline } from "@/components/Byline";
 import { FaqList } from "@/components/FaqList";
 import { PageHeader } from "@/components/PageHeader";
 import { HOME_FAQS, MORE_FAQS } from "@/data/faqs";
 import { PROJECTS } from "@/data/projects";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { SHAPES } from "@/lib/shapes";
+
+const DESCRIPTION =
+  "Answers to common questions about estimating concrete: cubic yards, bags per yard, waste factor, metric units, bag yields, and project-specific questions.";
 
 export const metadata = pageMetadata({
   title: "Concrete Calculator FAQ",
-  description:
-    "Answers to common questions about estimating concrete: cubic yards, bags per yard, waste factor, metric units, bag yields, and project-specific questions.",
+  description: DESCRIPTION,
   path: "/faq",
 });
 
@@ -18,10 +22,12 @@ const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={webPageJsonLd({ name: "Concrete calculator FAQ", description: DESCRIPTION, path: "/faq" })} />
       <PageHeader
         title="Frequently asked questions"
-        lead="Common questions about estimating concrete and using the calculator."
+        lead="Common questions about estimating concrete and using the concrete calculator, with links to the calculator for each project type."
         crumbs={[{ name: "FAQ", path: "/faq" }]}
+        meta={<Byline />}
       />
       <div className="container-page py-10">
         <div className="grid max-w-3xl gap-12">

@@ -21,6 +21,7 @@ export const INDEXABLE_ROUTES: SitemapRoute[] = [
   { path: "/faq", priority: 0.6, changeFrequency: "monthly" },
   { path: "/methodology", priority: 0.5, changeFrequency: "yearly" },
   { path: "/about", priority: 0.4, changeFrequency: "yearly" },
+  { path: "/authors/kashif-hussain", priority: 0.4, changeFrequency: "yearly" },
   { path: "/contact", priority: 0.3, changeFrequency: "yearly" },
   { path: "/privacy-policy", priority: 0.2, changeFrequency: "yearly" },
   { path: "/terms-and-conditions", priority: 0.2, changeFrequency: "yearly" },

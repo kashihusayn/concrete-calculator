@@ -25,6 +25,17 @@ export const siteConfig = {
    */
   analytics: { enabled: false },
   marketing: { enabled: false },
+  /**
+   * Author shown in bylines, on the author page and in structured data.
+   * Only add facts here that are true; never invent credentials.
+   */
+  author: {
+    name: "Kashif Hussain",
+    path: "/authors/kashif-hussain",
+    role: "Creator and editor of Concrete Calculator",
+    /** Public profile URLs (e.g. LinkedIn) used as schema.org sameAs. Leave empty until real ones are supplied. */
+    sameAs: [] as string[],
+  },
 } as const;
 
 export interface NavLink {

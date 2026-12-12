@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Byline } from "@/components/Byline";
 import { Calculator } from "@/components/calculator/Calculator";
 import { CalculatorCards } from "@/components/CalculatorCards";
 import { FaqList } from "@/components/FaqList";
@@ -9,7 +10,7 @@ import { bagsNeeded } from "@/lib/bags";
 import { BAG_SIZES, CUBIC_FEET_PER_CUBIC_YARD, DEFAULT_WASTE_PERCENT } from "@/lib/concrete-constants";
 import { formatNumber } from "@/lib/format";
 import { pageMetadata, webApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
-import { guideLinks } from "@/lib/site-config";
+import { guideLinks, siteConfig } from "@/lib/site-config";
 
 const TITLE = "Concrete Calculator: Cubic Yards & Bags for Any Project";
 const DESCRIPTION =
@@ -31,6 +32,7 @@ const sections = [
   { id: "waste", label: "Waste factor" },
   { id: "limitations", label: "Limitations" },
   { id: "faq", label: "FAQ" },
+  { id: "who", label: "Who's behind this" },
 ];
 
 export default function HomePage() {
@@ -48,9 +50,12 @@ export default function HomePage() {
         <div className="container-page py-8 sm:py-12">
           <h1 className="text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Concrete Calculator</h1>
           <p className="mt-3 max-w-2xl text-lg text-stone-600">
-            Find out how much concrete your project needs — in cubic yards, cubic meters and premix bags — for
-            slabs, footings, round columns, walls and steps.
+            Use this free concrete calculator to find out how much concrete your project needs — in cubic yards,
+            cubic meters and premix bags — for slabs, footings, round columns, walls and steps.
           </p>
+          <div className="mt-3">
+            <Byline />
+          </div>
           <div className="mt-6">
             <Calculator />
           </div>
@@ -88,7 +93,7 @@ export default function HomePage() {
             the arithmetic, so you can check it.
           </p>
 
-          <h2 id="how-to-use">How to use the calculator</h2>
+          <h2 id="how-to-use">How to use the concrete calculator</h2>
           <ol>
             <li>
               <strong>Choose a shape</strong> — slab, footing, round column, wall, steps or circular slab.
@@ -313,7 +318,7 @@ export default function HomePage() {
             started to set, so a small surplus is usually the safer error.
           </p>
 
-          <h2 id="limitations">Limitations of the calculator</h2>
+          <h2 id="limitations">Limitations of this concrete calculator</h2>
           <p>
             This tool estimates <strong>material volume only</strong>. It does not determine slab thickness,
             concrete strength (PSI), reinforcement, base preparation, frost depth or building-code compliance —
@@ -332,6 +337,19 @@ export default function HomePage() {
           <FaqList faqs={HOME_FAQS} />
           <p>
             More answers on the <Link href="/faq">FAQ page</Link>.
+          </p>
+
+          <h2 id="who">Who&apos;s behind this concrete calculator</h2>
+          <p>
+            {siteConfig.name} is created and maintained by{" "}
+            <Link href={siteConfig.author.path} rel="author">
+              {siteConfig.author.name}
+            </Link>
+            . Every bag yield and conversion factor is taken from a published source — manufacturer data sheets and
+            NIST — and listed on the <Link href="/methodology">methodology and sources</Link> page. The worked
+            examples on our project pages are checked against this calculator by automated tests, so the guides and
+            the tool always agree. Found an error? <Link href="/contact">Tell us</Link> and it will be corrected.
+            Read more <Link href="/about">about the site</Link>.
           </p>
         </article>
       </div>

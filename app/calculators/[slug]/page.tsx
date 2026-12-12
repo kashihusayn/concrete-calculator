@@ -7,11 +7,17 @@ import { CalculatorCards } from "@/components/CalculatorCards";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
+import { Byline } from "@/components/Byline";
+import { RelatedLinks } from "@/components/RelatedLinks";
 import { SourceLink } from "@/components/SourceLink";
+import { pick, type LinkKey } from "@/data/links";
 import { PROJECTS, getProject } from "@/data/projects";
 import { pageMetadata, webApplicationJsonLd } from "@/lib/seo";
 
 export const dynamicParams = false;
+
+/** Guides linked from every project page (contextual internal links). */
+const PROJECT_GUIDES: LinkKey[] = ["measure", "bagsVsReadyMix", "cubicYards", "methodology"];
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -46,6 +52,7 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
           { name: "Calculators", path: "/calculators" },
           { name: project.breadcrumb, path },
         ]}
+        meta={<Byline />}
       />
 
       <div className="container-page py-8">
@@ -82,6 +89,12 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
             </div>
           ))}
         </dl>
+
+        <p>
+          New to measuring a pour? Our guide on{" "}
+          <Link href="/guides/how-to-measure-for-concrete">how to measure for concrete</Link> covers tools, converting
+          fractions of an inch, and checking forms for square.
+        </p>
 
         <h2>The formula</h2>
         <p>
@@ -128,6 +141,9 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
 
         <h2>Frequently asked questions</h2>
         <FaqList faqs={project.faqs} />
+        <p>
+          More questions are answered on our <Link href="/faq">concrete estimating FAQ</Link>.
+        </p>
 
         <h2>Next step</h2>
         <p>
@@ -136,6 +152,7 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
           <Link href="/guides/concrete-bags-vs-ready-mix">bags versus ready-mix</Link>. For how the numbers are
           produced, see our <Link href="/methodology">methodology and sources</Link>.
         </p>
+        <RelatedLinks title="Guides for this project" links={pick(...PROJECT_GUIDES)} />
       </article>
       </div>
 

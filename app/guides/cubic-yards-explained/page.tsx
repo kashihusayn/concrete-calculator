@@ -4,6 +4,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { SourceLink } from "@/components/SourceLink";
 import { formatNumber } from "@/lib/format";
 import { articleJsonLd, pageMetadata } from "@/lib/seo";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { pick } from "@/data/links";
 import { siteConfig } from "@/lib/site-config";
 
 const PATH = "/guides/cubic-yards-explained";
@@ -24,7 +26,7 @@ export default function CubicYardsGuidePage() {
         { name: "Guides", path: "/guides" },
         { name: "Cubic yards explained", path: PATH },
       ]}
-      meta={<>Last reviewed {siteConfig.legalLastUpdated}</>}
+      byline
     >
       <JsonLd
         data={articleJsonLd({
@@ -90,7 +92,8 @@ export default function CubicYardsGuidePage() {
         </table>
       </div>
       <p>
-        These are exact geometric figures with no waste allowance. In metric, one cubic meter spread 10 cm thick
+        These are exact geometric figures with no waste allowance; the{" "}
+        <Link href="/calculators/concrete-slab">concrete slab calculator</Link> adds your chosen margin for you. In metric, one cubic meter spread 10 cm thick
         covers 10 m².
       </p>
 
@@ -108,6 +111,8 @@ export default function CubicYardsGuidePage() {
         volume, including your chosen margin, and ask how they handle partial yards. Our guide to{" "}
         <Link href="/guides/concrete-bags-vs-ready-mix">bags versus ready-mix</Link> covers what else to ask.
       </p>
+
+      <RelatedLinks links={pick("slab", "footing", "bagsVsReadyMix", "measure")} />
     </ContentPage>
   );
 }

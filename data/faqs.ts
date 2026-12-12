@@ -8,6 +8,16 @@ export const HOME_FAQS: Faq[] = [
       "Multiply length × width × thickness (all in feet) to get cubic feet, then divide by 27 for cubic yards. Add a margin for waste — 5–10% is a common practice. The calculator above does this for slabs, footings, columns, walls and steps, and converts the result to premix bags.",
   },
   {
+    question: "Is this concrete calculator free?",
+    answer:
+      "Yes. The concrete calculator is free to use, needs no account or sign-up, and works in any modern browser on a phone, tablet or computer.",
+  },
+  {
+    question: "How accurate is a concrete calculator?",
+    answer:
+      "The arithmetic is exact, so accuracy depends on your measurements and on the bag yield of the product you buy. Real pours usually take a little more than the measured volume because of uneven ground, form movement and spillage, which is why the calculator adds a waste margin you can adjust.",
+  },
+  {
     question: "How many cubic feet are in a cubic yard?",
     answer: "Exactly 27. A cubic yard is 3 ft × 3 ft × 3 ft. One cubic yard is also about 0.7646 cubic meters.",
   },

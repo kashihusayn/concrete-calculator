@@ -5,6 +5,8 @@ import { SourceLink } from "@/components/SourceLink";
 import { bagsNeeded } from "@/lib/bags";
 import { BAG_SIZES } from "@/lib/concrete-constants";
 import { articleJsonLd, pageMetadata } from "@/lib/seo";
+import { RelatedLinks } from "@/components/RelatedLinks";
+import { pick } from "@/data/links";
 import { siteConfig } from "@/lib/site-config";
 
 const PATH = "/guides/concrete-bags-vs-ready-mix";
@@ -26,7 +28,7 @@ export default function BagsVsReadyMixPage() {
         { name: "Guides", path: "/guides" },
         { name: "Bags vs. ready-mix", path: PATH },
       ]}
-      meta={<>Last reviewed {siteConfig.legalLastUpdated}</>}
+      byline
     >
       <JsonLd
         data={articleJsonLd({
@@ -79,7 +81,10 @@ export default function BagsVsReadyMixPage() {
 
       <h2>When bags usually make sense</h2>
       <ul>
-        <li>Small volumes: setting posts, small pads, repairs, a few steps.</li>
+        <li>
+          Small volumes: setting posts (see the <Link href="/calculators/concrete-column">post hole and Sonotube
+          calculator</Link>), small pads, repairs, or a few <Link href="/calculators/concrete-steps">steps</Link>.
+        </li>
         <li>Sites a truck cannot reach, or where a long wheelbarrow run would be needed anyway.</li>
         <li>Work done in stages, where you mix only what you can place at one time.</li>
         <li>Projects where you want to buy exactly the material you need from a local store.</li>
@@ -87,7 +92,10 @@ export default function BagsVsReadyMixPage() {
 
       <h2>When ready-mix usually makes sense</h2>
       <ul>
-        <li>Larger pours where mixing dozens of bags would take too long.</li>
+        <li>
+          Larger pours — a patio, driveway section or <Link href="/calculators/concrete-footing">continuous
+          footing</Link> — where mixing dozens of bags would take too long.
+        </li>
         <li>
           Pours that must be placed in one continuous operation. Manufacturer instructions warn that partial fills
           can lead to cold joints. <SourceLink id="quikrete-1101" />
@@ -122,18 +130,8 @@ export default function BagsVsReadyMixPage() {
         for the product you use. <SourceLink id="quikrete-1101" />
       </p>
 
-      <h2>Related</h2>
-      <ul>
-        <li>
-          <Link href="/calculators/concrete-slab">Concrete slab calculator</Link>
-        </li>
-        <li>
-          <Link href="/guides/cubic-yards-explained">Cubic yards explained</Link>
-        </li>
-        <li>
-          <Link href="/guides/how-to-measure-for-concrete">How to measure for concrete</Link>
-        </li>
-      </ul>
+
+      <RelatedLinks links={pick("home", "slab", "cubicYards", "measure")} />
     </ContentPage>
   );
 }
