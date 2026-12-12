@@ -1,0 +1,152 @@
+import { TriangleAlert } from "lucide-react";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Calculator } from "@/components/calculator/Calculator";
+import { CalculatorCards } from "@/components/CalculatorCards";
+import { FaqList } from "@/components/FaqList";
+import { JsonLd } from "@/components/JsonLd";
+import { PageHeader } from "@/components/PageHeader";
+import { SourceLink } from "@/components/SourceLink";
+import { PROJECTS, getProject } from "@/data/projects";
+import { pageMetadata, webApplicationJsonLd } from "@/lib/seo";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return PROJECTS.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({ params }: PageProps<"/calculators/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) return {};
+  return pageMetadata({
+    title: project.metaTitle,
+    description: project.metaDescription,
+    path: `/calculators/${project.slug}`,
+    absoluteTitle: true,
+  });
+}
+
+export default async function ProjectPage({ params }: PageProps<"/calculators/[slug]">) {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) notFound();
+
+  const path = `/calculators/${project.slug}`;
+
+  return (
+    <>
+      <JsonLd data={webApplicationJsonLd({ name: project.h1, description: project.metaDescription, path })} />
+      <PageHeader
+        title={project.h1}
+        lead={project.lead}
+        crumbs={[
+          { name: "Calculators", path: "/calculators" },
+          { name: project.breadcrumb, path },
+        ]}
+      />
+
+      <div className="container-page py-8">
+        <Calculator initialShape={project.shape} lockShape currentSlug={project.slug} />
+        <p className="mt-3 text-sm text-stone-600">
+          Need a different shape?{" "}
+          <Link href="/" className="font-medium text-accent-strong underline underline-offset-2">
+            Use the main concrete calculator
+          </Link>
+          .
+        </p>
+      </div>
+
+      <div className="container-page">
+      <article className="prose-content pb-4">
+        <h2>About this project type</h2>
+        {project.about.map((p) => (
+          <p key={p}>{p}</p>
+        ))}
+
+        {project.professionalNote && (
+          <div className="not-prose flex gap-3 rounded-xl border border-amber-200 bg-accent-soft p-4 text-[0.98rem] text-stone-800">
+            <TriangleAlert className="mt-0.5 size-5 shrink-0 text-accent-strong" aria-hidden="true" />
+            <p>{project.professionalNote}</p>
+          </div>
+        )}
+
+        <h2>Measurements you need</h2>
+        <dl className="not-prose grid gap-3">
+          {project.measurements.map((m) => (
+            <div key={m.name} className="rounded-xl border border-line p-4">
+              <dt className="font-semibold text-ink">{m.name}</dt>
+              <dd className="mt-1 text-[0.98rem] text-stone-700">{m.how}</dd>
+            </div>
+          ))}
+        </dl>
+
+        <h2>The formula</h2>
+        <p>
+          <code>{project.formula}</code>
+        </p>
+        <ul>
+          {project.formulaNotes.map((n) => (
+            <li key={n}>{n}</li>
+          ))}
+        </ul>
+
+        <h2>Worked examples</h2>
+        <p>
+          These examples use the same yields and rounding as the calculator above, so you can enter the same
+          numbers and check the result.
+        </p>
+        {project.examples.map((ex) => (
+          <section key={ex.title} className="not-prose mt-4 rounded-xl border border-line bg-paper p-5">
+            <h3 className="font-semibold text-ink">{ex.title}</h3>
+            <p className="mt-1 text-sm text-stone-600">{ex.description}</p>
+            <ol className="mt-3 list-decimal space-y-1 pl-5 font-mono text-sm text-stone-800">
+              {ex.lines.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ol>
+          </section>
+        ))}
+
+        <h2>Things to consider</h2>
+        <ul>
+          {project.considerations.map((c) => (
+            <li key={c.text}>
+              {c.text} {c.sourceId && <SourceLink id={c.sourceId} />}
+            </li>
+          ))}
+        </ul>
+
+        <h2>Common estimating mistakes</h2>
+        <ul>
+          {project.mistakes.map((m) => (
+            <li key={m}>{m}</li>
+          ))}
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        <FaqList faqs={project.faqs} />
+
+        <h2>Next step</h2>
+        <p>
+          Measure your forms or excavation, run the numbers above, and confirm the quantity and bag yield with your
+          supplier before you order. If you are deciding how to buy the concrete, read{" "}
+          <Link href="/guides/concrete-bags-vs-ready-mix">bags versus ready-mix</Link>. For how the numbers are
+          produced, see our <Link href="/methodology">methodology and sources</Link>.
+        </p>
+      </article>
+      </div>
+
+      <section aria-labelledby="related-calculators" className="container-page mt-12">
+        <h2 id="related-calculators" className="text-xl font-semibold text-ink">
+          Related calculators
+        </h2>
+        <div className="mt-4">
+          <CalculatorCards slugs={project.related} />
+        </div>
+      </section>
+    </>
+  );
+}
