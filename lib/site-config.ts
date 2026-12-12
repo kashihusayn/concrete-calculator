@@ -11,7 +11,7 @@ export const siteConfig = {
   name: "Concrete Calculator",
   shortDescription:
     "Free concrete calculator for slabs, footings, columns, walls and steps. Get cubic yards, cubic meters and premix bag counts.",
-  url: "https://concretecalculator.pro",
+  url: "https://useconcretecalculator.com",
   locale: "en_US",
   language: "en",
   /** Leave empty until the owner supplies a real address. */

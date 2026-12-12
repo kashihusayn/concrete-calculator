@@ -13,7 +13,7 @@ walls, steps and circular slabs. Built with Next.js (App Router), TypeScript and
 
 | Item | Where | Status |
 | --- | --- | --- |
-| Confirm the production domain | `lib/site-config.ts` → `url` | Placeholder: `https://concretecalculator.pro` |
+| Production domain | `lib/site-config.ts` → `url` | Set to `https://useconcretecalculator.com`. Add it (and `www`) under Vercel → Project → Domains. |
 | Add a real contact email | `lib/site-config.ts` → `contactEmail` | **Empty.** The contact page says no address is published yet. |
 | Review legal pages for your jurisdiction | `app/privacy-policy`, `app/terms-and-conditions`, `app/cookie-policy`, `app/disclaimer` | The governing-law clause in the Terms is deliberately generic. Name your jurisdiction, and add your hosting provider's name to the Privacy Policy if you wish. Have a lawyer review if needed. |
 | Re-check bag yields | `lib/concrete-constants.ts` | Verified against QUIKRETE data sheets on 2026-12-12 (see Sources). |
