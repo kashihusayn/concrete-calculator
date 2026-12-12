@@ -1,0 +1,55 @@
+import { BagsIllustration, ColumnIllustration, SlabIllustration } from "@/components/illustrations/scenes";
+import type { BlogPost } from "@/types/content";
+import BagsFor10x10 from "./bags-for-10x10-slab";
+import CubicFeetPerBag from "./cubic-feet-per-bag";
+import FencePost from "./fence-post";
+
+/**
+ * Blog posts, newest first. To add a post: write a Body component in this folder,
+ * add an entry here, and every route, sitemap entry and link updates automatically.
+ */
+export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: "how-many-bags-of-concrete-for-a-10x10-slab",
+    title: "How Many Bags of Concrete for a 10×10 Slab?",
+    metaTitle: "How Many Bags of Concrete for a 10x10 Slab? (4, 5 & 6 in)",
+    description:
+      "A 10x10 slab 4 inches thick needs 33.33 cu ft of concrete: 62 bags of 80 lb mix with 10% extra. Bag counts for 4, 5 and 6 inch slabs, with the math.",
+    excerpt: "Exact bag counts for a 10 × 10 ft slab at 4, 5 and 6 inches thick, in 40, 60 and 80 lb bags, with the math shown.",
+    category: "Slabs",
+    published: "2026-12-13",
+    related: ["slab", "measure", "bagsVsReadyMix"],
+    illustration: SlabIllustration,
+    Body: BagsFor10x10,
+  },
+  {
+    slug: "how-much-concrete-for-a-fence-post",
+    title: "How Much Concrete Do You Need for a Fence Post?",
+    metaTitle: "How Much Concrete for a Fence Post? Bags per Hole",
+    description:
+      "Work out the concrete for fence and deck post holes: the formula, a worked 4x4 example, a quick table by hole size, and how to round for a whole fence.",
+    excerpt: "The formula for post holes, a worked 4×4 example, a quick per-hole table, and why you should round for the whole fence at once.",
+    category: "Posts & piers",
+    published: "2026-12-13",
+    related: ["column", "measure", "home"],
+    illustration: ColumnIllustration,
+    Body: FencePost,
+  },
+  {
+    slug: "how-many-cubic-feet-in-a-bag-of-concrete",
+    title: "How Many Cubic Feet Are in a Bag of Concrete?",
+    metaTitle: "How Many Cubic Feet in a Bag of Concrete? 40, 60 & 80 lb",
+    description:
+      "An 80 lb bag of concrete makes about 0.6 cu ft, a 60 lb bag 0.45 cu ft and a 40 lb bag 0.3 cu ft. Yields and bags per yard for every common size, with sources.",
+    excerpt: "Sourced yields for 40, 60, 80 and 90 lb bags (and 25 and 30 kg), plus how many bags make a cubic yard or a cubic meter.",
+    category: "Bags & yields",
+    published: "2026-12-13",
+    related: ["cubicYards", "bagsVsReadyMix", "methodology"],
+    illustration: BagsIllustration,
+    Body: CubicFeetPerBag,
+  },
+];
+
+export function getPost(slug: string): BlogPost | undefined {
+  return BLOG_POSTS.find((p) => p.slug === slug);
+}

@@ -50,6 +50,11 @@ export const LINKS = {
     title: "Bags vs. ready-mix",
     description: "Bag counts by volume and when delivery makes more sense.",
   },
+  blog: {
+    href: "/blog",
+    title: "Concrete Calculator blog",
+    description: "Worked answers to common concrete questions, with the math shown.",
+  },
   methodology: {
     href: "/methodology",
     title: "Methodology and sources",

@@ -130,6 +130,19 @@ Related-link blocks use the descriptive anchors in `data/links.ts`; reuse them w
 
 ---
 
+## Writing blog posts
+
+Posts live in `content/blog/`. To add one:
+
+1. Create `content/blog/my-post.tsx` exporting a default `Body` component (plain JSX; use `<h2>` for sections).
+2. Add an entry at the **top** of `BLOG_POSTS` in `content/blog/index.ts` (slug, title, metaTitle ≤ 60 chars,
+   description 70–160 chars, excerpt, category, `published` ISO date, related link keys, illustration, Body).
+3. Run `npm test`. The post page, blog index, homepage teaser, sitemap entry and BlogPosting structured data are
+   generated automatically.
+
+Compute any figure you quote with the helpers in `content/blog/math.ts` (which use the calculator's sourced
+constants) rather than typing numbers by hand, and only set `updated` after a real revision.
+
 ## Cookies and optional tracking
 
 The site loads no optional scripts. The consent banner stores the visitor's choice in `localStorage`

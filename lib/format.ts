@@ -20,3 +20,13 @@ export function formatMoney(value: number, system: UnitSystem): string {
 export function plural(count: number, one: string, many: string): string {
   return count === 1 ? one : many;
 }
+
+/** Format an ISO date (YYYY-MM-DD) as e.g. "December 13, 2026", independent of the server's time zone. */
+export function formatDate(iso: string): string {
+  return new Date(`${iso}T00:00:00Z`).toLocaleDateString("en-US", {
+    timeZone: "UTC",
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  });
+}

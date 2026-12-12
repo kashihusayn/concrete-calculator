@@ -53,3 +53,22 @@ export interface ProjectPage {
   faqs: Faq[];
   related: string[];
 }
+
+export interface BlogPost {
+  slug: string;
+  /** H1 shown on the page. */
+  title: string;
+  /** <title> text (the site name is appended by the template). */
+  metaTitle: string;
+  description: string;
+  /** One or two sentences for cards on the blog index. */
+  excerpt: string;
+  category: string;
+  /** ISO dates. Only set `updated` after a substantive revision. */
+  published: string;
+  updated?: string;
+  /** Internal links shown in the "Keep reading" block (keys of data/links.ts). */
+  related: import("@/data/links").LinkKey[];
+  illustration: React.ComponentType<{ className?: string }>;
+  Body: React.ComponentType;
+}

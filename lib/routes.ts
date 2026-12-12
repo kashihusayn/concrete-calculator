@@ -1,9 +1,12 @@
+import { BLOG_POSTS } from "@/content/blog";
 import { PROJECTS } from "@/data/projects";
 
 export interface SitemapRoute {
   path: string;
   priority: number;
-  changeFrequency: "monthly" | "yearly";
+  changeFrequency: "weekly" | "monthly" | "yearly";
+  /** ISO date; defaults to the site-wide review date. */
+  lastModified?: string;
 }
 
 /**
@@ -18,6 +21,13 @@ export const INDEXABLE_ROUTES: SitemapRoute[] = [
   { path: "/guides/how-to-measure-for-concrete", priority: 0.7, changeFrequency: "monthly" },
   { path: "/guides/cubic-yards-explained", priority: 0.7, changeFrequency: "monthly" },
   { path: "/guides/concrete-bags-vs-ready-mix", priority: 0.7, changeFrequency: "monthly" },
+  { path: "/blog", priority: 0.6, changeFrequency: "weekly" },
+  ...BLOG_POSTS.map((p) => ({
+    path: `/blog/${p.slug}`,
+    priority: 0.6,
+    changeFrequency: "monthly" as const,
+    lastModified: p.updated ?? p.published,
+  })),
   { path: "/faq", priority: 0.6, changeFrequency: "monthly" },
   { path: "/methodology", priority: 0.5, changeFrequency: "yearly" },
   { path: "/about", priority: 0.4, changeFrequency: "yearly" },

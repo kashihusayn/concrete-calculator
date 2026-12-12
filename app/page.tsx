@@ -14,10 +14,11 @@ import {
   SubgradeIllustration,
   TruckIllustration,
 } from "@/components/illustrations/scenes";
+import { BLOG_POSTS } from "@/content/blog";
 import { HOME_FAQS } from "@/data/faqs";
 import { bagsNeeded } from "@/lib/bags";
 import { BAG_SIZES, CUBIC_FEET_PER_CUBIC_YARD, DEFAULT_WASTE_PERCENT } from "@/lib/concrete-constants";
-import { formatNumber } from "@/lib/format";
+import { formatDate, formatNumber } from "@/lib/format";
 import { pageMetadata, webApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
 import { guideLinks, siteConfig } from "@/lib/site-config";
 
@@ -490,6 +491,34 @@ export default function HomePage() {
           </ul>
         </div>
       </section>
+
+      <Section
+        id="blog"
+        eyebrow="From the blog"
+        title="Answers to common concrete questions"
+        intro={
+          <>
+            Worked examples for the jobs people ask about most. <Link href="/blog" className="font-medium text-accent-strong underline underline-offset-2">See all posts</Link>.
+          </>
+        }
+      >
+        <ul className="mt-8 grid gap-5 md:grid-cols-3">
+          {BLOG_POSTS.slice(0, 3).map((post) => (
+            <li key={post.slug}>
+              <Link
+                href={`/blog/${post.slug}`}
+                className="card group flex h-full flex-col p-5 transition hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-md"
+              >
+                <span className="text-xs text-stone-500">
+                  {post.category} · <time dateTime={post.published}>{formatDate(post.published)}</time>
+                </span>
+                <span className="mt-2 font-semibold text-ink group-hover:text-accent-strong">{post.title}</span>
+                <span className="mt-2 text-sm text-stone-600">{post.excerpt}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
 
       <Section tone="dark" eyebrow="Next step" title="Got your estimate? Take it to your supplier.">
         <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">

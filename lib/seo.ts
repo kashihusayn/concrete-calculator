@@ -9,6 +9,9 @@ interface PageMetaInput {
   absoluteTitle?: boolean;
   noIndex?: boolean;
   ogType?: "website" | "article";
+  /** ISO dates for articles; default to the site-wide review date. */
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 /** Build consistent metadata (canonical, author, Open Graph, Twitter) for a page. */
@@ -19,6 +22,8 @@ export function pageMetadata({
   absoluteTitle = false,
   noIndex = false,
   ogType = "website",
+  publishedTime,
+  modifiedTime = siteConfig.legalLastUpdatedIso,
 }: PageMetaInput): Metadata {
   const url = absoluteUrl(path);
   const fullTitle = absoluteTitle ? title : `${title} | ${siteConfig.name}`;
@@ -44,7 +49,11 @@ export function pageMetadata({
       locale: siteConfig.locale,
       images: [image],
       ...(ogType === "article"
-        ? { authors: [absoluteUrl(siteConfig.author.path)], modifiedTime: siteConfig.legalLastUpdatedIso }
+        ? {
+            authors: [absoluteUrl(siteConfig.author.path)],
+            modifiedTime,
+            ...(publishedTime ? { publishedTime } : {}),
+          }
         : {}),
     },
     twitter: {
@@ -166,6 +175,68 @@ export function articleJsonLd({
     datePublished: dateModified,
     author: authorPerson(),
     publisher: publisherOrg(),
+  };
+}
+
+/** BlogPosting structured data for a blog post. */
+export function blogPostingJsonLd({
+  headline,
+  description,
+  path,
+  datePublished,
+  dateModified,
+  section,
+}: {
+  headline: string;
+  description: string;
+  path: string;
+  datePublished: string;
+  dateModified: string;
+  section: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline,
+    description,
+    url: absoluteUrl(path),
+    mainEntityOfPage: absoluteUrl(path),
+    image: absoluteUrl("/opengraph-image"),
+    inLanguage: siteConfig.language,
+    articleSection: section,
+    datePublished,
+    dateModified,
+    author: authorPerson(),
+    publisher: publisherOrg(),
+    isPartOf: { "@type": "Blog", "@id": `${absoluteUrl("/blog")}#blog` },
+  };
+}
+
+/** Blog structured data for the blog index, listing its posts. */
+export function blogJsonLd({
+  description,
+  posts,
+}: {
+  description: string;
+  posts: { title: string; path: string; datePublished: string }[];
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${absoluteUrl("/blog")}#blog`,
+    name: `${siteConfig.name} Blog`,
+    description,
+    url: absoluteUrl("/blog"),
+    inLanguage: siteConfig.language,
+    author: authorPerson(),
+    publisher: publisherOrg(),
+    blogPost: posts.map((p) => ({
+      "@type": "BlogPosting",
+      headline: p.title,
+      url: absoluteUrl(p.path),
+      datePublished: p.datePublished,
+      author: authorPerson(),
+    })),
   };
 }
 

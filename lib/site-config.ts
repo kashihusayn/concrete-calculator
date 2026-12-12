@@ -62,6 +62,7 @@ export const guideLinks: NavLink[] = [
 export const mainNav: NavLink[] = [
   { href: "/", label: "Home" },
   { href: "/guides", label: "Guides" },
+  { href: "/blog", label: "Blog" },
   { href: "/faq", label: "FAQ" },
   { href: "/about", label: "About" },
 ];

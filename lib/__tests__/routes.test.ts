@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it } from "vitest";
+import { BLOG_POSTS } from "@/content/blog";
 import { PROJECTS } from "@/data/projects";
 import { INDEXABLE_ROUTES } from "@/lib/routes";
 import { calculatorLinks, footerLegalLinks, guideLinks, mainNav } from "@/lib/site-config";
@@ -24,6 +25,8 @@ function staticPageRoutes(dir = APP_DIR): string[] {
 
 function routeExists(path: string): boolean {
   if (staticPageRoutes().includes(path)) return true;
+  const post = path.match(/^\/blog\/([^/]+)$/);
+  if (post) return BLOG_POSTS.some((p) => p.slug === post[1]) && existsSync(join(APP_DIR, "blog", "[slug]", "page.tsx"));
   const match = path.match(/^\/calculators\/([^/]+)$/);
   return Boolean(match && PROJECTS.some((p) => p.slug === match[1]) && existsSync(join(APP_DIR, "calculators", "[slug]", "page.tsx")));
 }

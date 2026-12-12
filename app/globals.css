@@ -120,3 +120,17 @@
     @apply mt-3 text-center text-sm text-stone-500;
   }
 }
+
+@layer components {
+  /* Opt-out for UI blocks (e.g. related links) placed inside long-form content. */
+  .prose-content .not-prose ul,
+  .prose-content .not-prose ol {
+    @apply list-none space-y-0 pl-0;
+  }
+  .prose-content .not-prose h2 {
+    @apply mt-0;
+  }
+  .prose-content .not-prose a {
+    @apply no-underline;
+  }
+}
