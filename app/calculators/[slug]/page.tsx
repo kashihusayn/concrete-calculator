@@ -10,7 +10,12 @@ import { PageHeader } from "@/components/PageHeader";
 import { Byline } from "@/components/Byline";
 import { PROJECT_ILLUSTRATIONS } from "@/components/illustrations/scenes";
 import { RelatedLinks } from "@/components/RelatedLinks";
+import { Section } from "@/components/Section";
+import { FeatureStrip } from "@/components/sections/FeatureStrip";
+import { MaterialEstimates } from "@/components/sections/MaterialEstimates";
+import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import { SourceLink } from "@/components/SourceLink";
+import { TocLayout } from "@/components/TocLayout";
 import { pick, type LinkKey } from "@/data/links";
 import { PROJECTS, getProject } from "@/data/projects";
 import { pageMetadata, webApplicationJsonLd } from "@/lib/seo";
@@ -70,8 +75,20 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
         </p>
       </div>
 
-      <div className="container-page">
-      <article className="prose-content min-w-0 pb-4">
+      <FeatureStrip className="mt-6 border-t border-line bg-white" />
+
+      <Section
+        id="how-it-works"
+        tone="paper"
+        eyebrow="How it works"
+        title={`How to use the ${project.h1.toLowerCase()}`}
+      >
+        <div className="mt-10">
+          <ProcessSteps />
+        </div>
+      </Section>
+
+      <TocLayout className="container-page pb-4 pt-12 sm:pt-16">
         <h2>About this project type</h2>
         {project.about.map((p) => (
           <p key={p}>{p}</p>
@@ -157,10 +174,20 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
           produced, see our <Link href="/methodology">methodology and sources</Link>.
         </p>
         <RelatedLinks title="Guides for this project" links={pick(...PROJECT_GUIDES)} />
-      </article>
-      </div>
+      </TocLayout>
 
-      <section aria-labelledby="related-calculators" className="mt-14 border-t border-line bg-cream">
+      <Section
+        id="material-estimates"
+        eyebrow="Concrete material estimates"
+        title="How many bags make a cubic yard?"
+        intro="Bag counts per cubic yard, from published manufacturer yields, rounded up to whole bags."
+      >
+        <div className="mt-10">
+          <MaterialEstimates />
+        </div>
+      </Section>
+
+      <section aria-labelledby="related-calculators" className="border-t border-line bg-cream">
         <div className="container-page py-14">
           <h2 id="related-calculators" className="text-2xl font-semibold tracking-tight text-ink">
             Related calculators

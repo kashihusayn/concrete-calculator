@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
+import { FeatureStrip } from "@/components/sections/FeatureStrip";
 import { CubicYardIllustration, MeasureIllustration, TruckIllustration } from "@/components/illustrations/scenes";
 import { pageMetadata } from "@/lib/seo";
 
@@ -44,6 +45,7 @@ export default function GuidesIndexPage() {
         crumbs={[{ name: "Guides", path: "/guides" }]}
         eyebrow="Guides"
       />
+      <FeatureStrip />
       <div className="container-page py-12 sm:py-16">
         {/* Featured guide: the one to read first */}
         <Link

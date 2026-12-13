@@ -9,16 +9,13 @@ import {
   Footprints,
   Gift,
   Globe,
-  LayoutGrid,
   House,
   Layers,
   ListChecks,
   Lock,
   Package,
   Ruler,
-  ShieldCheck,
   Smartphone,
-  Target,
   Warehouse,
   Zap,
 } from "lucide-react";
@@ -31,14 +28,14 @@ import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { SourceLink } from "@/components/SourceLink";
 import { Section } from "@/components/Section";
+import { FeatureStrip } from "@/components/sections/FeatureStrip";
+import { MaterialEstimates } from "@/components/sections/MaterialEstimates";
+import { ProcessSteps } from "@/components/sections/ProcessSteps";
 import {
   BagsIllustration,
   CubicYardIllustration,
   HeroIllustration,
   MeasureIllustration,
-  ProcessCalcArt,
-  ProcessMaterialsArt,
-  ProcessMeasureArt,
   SubgradeIllustration,
   TruckIllustration,
 } from "@/components/illustrations/scenes";
@@ -63,14 +60,6 @@ const HERO_BADGES = [
   { icon: Zap, label: "Instant Results" },
   { icon: Gift, label: "100% Free" },
   { icon: Smartphone, label: "Works on All Devices" },
-];
-
-/** Short feature strip under the hero. Every claim here is true of the tool. */
-const STRIP = [
-  { icon: Target, title: "Accurate Results", text: "Standard geometry and sourced bag yields" },
-  { icon: LayoutGrid, title: "Multiple Calculators", text: "Slabs, footings, columns, walls and steps" },
-  { icon: Smartphone, title: "Mobile Friendly", text: "Built for phones, tablets and desktops" },
-  { icon: ShieldCheck, title: "Privacy First", text: "Runs in your browser, nothing is stored" },
 ];
 
 const FEATURES = [
@@ -105,27 +94,6 @@ const FEATURES = [
     text: "Measuring guides, worked examples and FAQs written to help you order the right amount the first time.",
   },
 ];
-
-const PROCESS = [
-  {
-    Art: ProcessMeasureArt,
-    title: "Enter Project Details",
-    text: "Measure the inside of your forms or the dug area, pick the shape, and type in length, width and thickness.",
-  },
-  {
-    Art: ProcessCalcArt,
-    title: "Get Instant Calculation",
-    text: "The calculator works out the volume, adds your extra margin and shows the step-by-step math.",
-  },
-  {
-    Art: ProcessMaterialsArt,
-    title: "See Material Estimates",
-    text: "Get cubic yards, cubic meters and how many 40, 60 or 80 lb premix bags to buy, rounded up to whole bags.",
-  },
-];
-
-/** Bag sizes shown in the material estimates section. Yields come from BAG_SIZES (sourced). */
-const COMMON_BAGS = BAG_SIZES.filter((b) => ["80lb", "60lb", "40lb"].includes(b.id));
 
 /** Everyday projects mapped to the calculator or article that handles them. */
 const PROJECT_TYPES = [
@@ -239,51 +207,12 @@ export default function HomePage() {
         {/* Three-step process */}
         <div className="container-page relative pb-14 pt-14 sm:pb-20 lg:pt-20" id="how-it-works">
           <h2 className="sr-only">How the concrete calculator works</h2>
-          <ol className="grid gap-5 md:grid-cols-3 md:gap-10">
-            {PROCESS.map(({ Art, title, text }, i) => (
-              <li key={title} className="relative">
-                <div className="card h-full overflow-hidden shadow-[0_1px_2px_rgb(15_28_58/0.04),0_12px_32px_-16px_rgb(15_28_58/0.18)]">
-                  <div className="relative border-b border-line bg-white px-6 pb-2 pt-4">
-                    <span className="absolute left-4 top-4 rounded-lg bg-navy px-2 py-1 text-xs font-extrabold text-white">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <Art className="mx-auto h-36 w-auto" />
-                  </div>
-                  <div className="p-5">
-                    <h3 className="text-lg font-bold text-ink">{title}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
-                  </div>
-                </div>
-                {i < PROCESS.length - 1 && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute -right-8 top-1/2 z-10 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full bg-brand text-white shadow-md md:flex"
-                  >
-                    <ArrowRight className="size-4" />
-                  </span>
-                )}
-              </li>
-            ))}
-          </ol>
+          <ProcessSteps />
         </div>
       </section>
 
       {/* ---------- Feature strip ---------- */}
-      <section aria-label="Why it works" className="border-b border-line bg-white">
-        <ul className="container-page grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
-          {STRIP.map(({ icon: Icon, title, text }) => (
-            <li key={title} className="flex items-start gap-3.5">
-              <span className="icon-tile size-11 shrink-0">
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
-              <span>
-                <span className="block font-bold text-ink">{title}</span>
-                <span className="mt-0.5 block text-sm text-muted">{text}</span>
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <FeatureStrip />
 
       {/* ---------- Full calculator ---------- */}
       <section id="calculator" aria-labelledby="calculator-title" className="scroll-mt-20 border-b border-line bg-cream">
@@ -378,31 +307,9 @@ export default function HomePage() {
         title="How many bags make a cubic yard?"
         intro="Premix bags are sold by weight, but what counts is the volume they make once mixed. These counts use published manufacturer yields and are rounded up to whole bags."
       >
-        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
-          <ul className="grid gap-4 sm:grid-cols-3">
-            {COMMON_BAGS.map((bag) => (
-              <li key={bag.id} className="card relative overflow-hidden p-6">
-                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-brand" />
-                <p className="text-sm font-semibold text-muted">{bag.label} bags</p>
-                <p className="mt-2 text-4xl font-extrabold tracking-tight text-ink">
-                  {bagsNeeded(CUBIC_FEET_PER_CUBIC_YARD, bag)}
-                </p>
-                <p className="text-sm text-muted">per cubic yard (27 cu ft)</p>
-                <p className="mt-4 border-t border-line pt-3 text-sm text-ink">
-                  Yield: <strong>{bag.publishedYield}</strong> per bag
-                </p>
-              </li>
-            ))}
-          </ul>
-          <div className="hidden lg:block">
-            <BagsIllustration className="mx-auto h-auto w-full max-w-xs" />
-          </div>
+        <div className="mt-10">
+          <MaterialEstimates />
         </div>
-        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted">
-          Yields from the <SourceLink id="quikrete-1101" label="manufacturer data sheet" />. Other brands can differ,
-          so check your bag. This calculator estimates concrete volume and premix bags; it does not split a mix into
-          cement, sand and aggregate. See <Link href="/methodology#bag-yields" className="font-semibold text-accent hover:text-accent-strong">all bag sizes and sources</Link>.
-        </p>
       </Section>
 
       {/* ---------- Guides & blog ---------- */}

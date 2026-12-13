@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Byline } from "@/components/Byline";
 import { FaqList } from "@/components/FaqList";
 import { PageHeader } from "@/components/PageHeader";
+import { FeatureStrip } from "@/components/sections/FeatureStrip";
+import { TableOfContents } from "@/components/TableOfContents";
 import { HOME_FAQS, MORE_FAQS } from "@/data/faqs";
 import { PROJECTS } from "@/data/projects";
 import { JsonLd } from "@/components/JsonLd";
@@ -20,6 +22,10 @@ export const metadata = pageMetadata({
 const capitalize = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
 export default function FaqPage() {
+  const categories = [
+    { id: "general", label: "General" },
+    ...PROJECTS.map((p) => ({ id: `faq-${p.slug}`, label: capitalize(SHAPES[p.shape].pluralName) })),
+  ];
   return (
     <>
       <JsonLd data={webPageJsonLd({ name: "Concrete calculator FAQ", description: DESCRIPTION, path: "/faq" })} />
@@ -30,10 +36,13 @@ export default function FaqPage() {
         crumbs={[{ name: "FAQ", path: "/faq" }]}
         meta={<Byline />}
       />
-      <div className="container-page py-10">
-        <div className="grid max-w-3xl gap-12">
+      <div className="container-page grid gap-10 py-10 sm:py-14 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14">
+        <div className="lg:hidden">
+          <TableOfContents items={categories} variant="inline" />
+        </div>
+        <div className="grid min-w-0 max-w-3xl gap-12">
           <section aria-labelledby="general">
-            <h2 id="general" className="text-2xl font-semibold tracking-tight text-ink">
+            <h2 id="general" className="scroll-mt-24 text-2xl font-extrabold tracking-tight text-ink">
               General
             </h2>
             <div className="mt-4">
@@ -42,7 +51,7 @@ export default function FaqPage() {
           </section>
           {PROJECTS.map((p) => (
             <section key={p.slug} aria-labelledby={`faq-${p.slug}`}>
-              <h2 id={`faq-${p.slug}`} className="text-2xl font-semibold tracking-tight text-ink">
+              <h2 id={`faq-${p.slug}`} className="scroll-mt-24 text-2xl font-extrabold tracking-tight text-ink">
                 {capitalize(SHAPES[p.shape].pluralName)}
               </h2>
               <div className="mt-4">
@@ -59,7 +68,13 @@ export default function FaqPage() {
             </section>
           ))}
         </div>
+        <aside className="hidden lg:block">
+          <div className="sticky top-24">
+            <TableOfContents items={categories} />
+          </div>
+        </aside>
       </div>
+      <FeatureStrip className="border-t border-line bg-white" />
     </>
   );
 }

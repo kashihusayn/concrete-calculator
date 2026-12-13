@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CalculatorCards } from "@/components/CalculatorCards";
 import { PageHeader } from "@/components/PageHeader";
+import { FeatureStrip } from "@/components/sections/FeatureStrip";
 import { SlabIllustration } from "@/components/illustrations/scenes";
 import { DEFAULT_WASTE_PERCENT } from "@/lib/concrete-constants";
 import { pageMetadata } from "@/lib/seo";
@@ -55,6 +56,7 @@ export default function CalculatorsIndexPage() {
         eyebrow="Calculators"
         illustration={<SlabIllustration />}
       />
+      <FeatureStrip />
       <div className="container-page py-12 sm:py-16">
         <nav aria-label="Calculator categories">
           <ul className="flex flex-wrap gap-2">

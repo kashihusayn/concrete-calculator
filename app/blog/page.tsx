@@ -2,6 +2,7 @@ import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
+import { FeatureStrip } from "@/components/sections/FeatureStrip";
 import { BagsIllustration } from "@/components/illustrations/scenes";
 import { BLOG_POSTS } from "@/content/blog";
 import { formatDate } from "@/lib/format";
@@ -35,6 +36,7 @@ export default function BlogIndexPage() {
         crumbs={crumbs}
         illustration={<BagsIllustration className="mx-auto h-52 w-auto" />}
       />
+      <FeatureStrip />
       <div className="container-page py-12 sm:py-16">
         {/* Featured (newest) post */}
         <article className="card card-hover group relative grid overflow-hidden md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
