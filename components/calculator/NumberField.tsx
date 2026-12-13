@@ -47,7 +47,7 @@ export function NumberField({
         {unit && (
           <>
             {" "}
-            <span aria-hidden="true" className="text-stone-500">
+            <span aria-hidden="true" className="text-muted">
               ({unit})
             </span>
             <span className="sr-only">in {unitLong ?? unit}</span>
@@ -56,7 +56,7 @@ export function NumberField({
         {optional && (
           <>
             {" "}
-            <span className="font-normal text-stone-500">(optional)</span>
+            <span className="font-normal text-muted">(optional)</span>
           </>
         )}
       </label>
@@ -73,18 +73,18 @@ export function NumberField({
           onChange={(e) => onChange(e.target.value)}
           aria-invalid={isError || undefined}
           aria-describedby={describedBy}
-          className={`block w-full rounded-lg border bg-white py-2.5 pl-3 text-base text-ink shadow-sm placeholder:text-stone-400 focus:outline-none focus:ring-2 ${
-            unit ? "pr-12" : "pr-3"
+          className={`block h-12 w-full rounded-xl border bg-white pl-3.5 text-base text-ink transition-colors placeholder:text-concrete hover:border-concrete focus:outline-none focus:ring-4 ${
+            unit ? "pr-16" : "pr-3.5"
           } ${
             isError
               ? "border-red-600 focus:border-red-600 focus:ring-red-600/20"
-              : "border-stone-300 focus:border-accent focus:ring-accent/20"
+              : "border-line focus:border-brand focus:ring-brand/15"
           }`}
         />
         {unit && (
           <span
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 right-3 flex items-center text-sm text-stone-500"
+            className="pointer-events-none absolute inset-y-1.5 right-1.5 flex items-center rounded-lg bg-cream px-2.5 text-sm font-medium text-muted"
           >
             {unit}
           </span>
@@ -107,7 +107,7 @@ export function NumberField({
         </p>
       )}
       {hint && (
-        <p id={hintId} className="mt-1 text-xs text-stone-500">
+        <p id={hintId} className="mt-1 text-xs text-muted">
           {hint}
         </p>
       )}

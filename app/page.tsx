@@ -1,7 +1,30 @@
-import { BadgeCheck, Calculator as CalculatorIcon, Gift, Ruler, ShieldCheck, Truck, UserX } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  BookOpen,
+  BrickWall,
+  Calculator as CalculatorIcon,
+  Circle,
+  Columns3,
+  Fence,
+  Footprints,
+  Gift,
+  Globe,
+  House,
+  Layers,
+  ListChecks,
+  Lock,
+  Package,
+  Ruler,
+  ShieldCheck,
+  Truck,
+  UserX,
+  Warehouse,
+} from "lucide-react";
 import Link from "next/link";
 import { Byline } from "@/components/Byline";
 import { Calculator } from "@/components/calculator/Calculator";
+import { QuickEstimate } from "@/components/calculator/QuickEstimate";
 import { CalculatorCards } from "@/components/CalculatorCards";
 import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
@@ -11,6 +34,7 @@ import {
   BagsIllustration,
   CubicYardIllustration,
   HeroIllustration,
+  MeasureIllustration,
   SubgradeIllustration,
   TruckIllustration,
 } from "@/components/illustrations/scenes";
@@ -19,8 +43,9 @@ import { HOME_FAQS } from "@/data/faqs";
 import { bagsNeeded } from "@/lib/bags";
 import { BAG_SIZES, CUBIC_FEET_PER_CUBIC_YARD, DEFAULT_WASTE_PERCENT } from "@/lib/concrete-constants";
 import { formatDate, formatNumber } from "@/lib/format";
-import { pageMetadata, webApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
-import { guideLinks, siteConfig } from "@/lib/site-config";
+import { organizationJsonLd, pageMetadata, webApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
+import { SHAPE_ORDER } from "@/lib/shapes";
+import { siteConfig } from "@/lib/site-config";
 
 const TITLE = "Concrete Calculator: Cubic Yards & Bags for Any Project";
 const DESCRIPTION =
@@ -38,6 +63,46 @@ const TRUST = [
   { icon: BadgeCheck, label: "Sourced bag yields" },
 ];
 
+/** Facts about the tool itself, derived from its configuration. */
+const STATS = [
+  { value: String(SHAPE_ORDER.length), label: "project shapes" },
+  { value: String(BAG_SIZES.length), label: "bag sizes" },
+  { value: "US + metric", label: "units" },
+];
+
+const FEATURES = [
+  {
+    icon: ListChecks,
+    title: "The math is shown",
+    text: "Every result comes with the step-by-step working, so you can check each number yourself.",
+  },
+  {
+    icon: Package,
+    title: "Bag counts you can trust",
+    text: "Bag yields come from manufacturer data sheets, linked on our sources page. Nothing is guessed.",
+  },
+  {
+    icon: Globe,
+    title: "US and metric",
+    text: "Work in feet and inches or meters and centimeters. Switching converts what you've already typed.",
+  },
+  {
+    icon: Lock,
+    title: "Private by design",
+    text: "Calculations run in your browser. Measurements and prices are never sent anywhere or stored.",
+  },
+  {
+    icon: Ruler,
+    title: "Every common shape",
+    text: "Slabs, footings, round columns, walls, steps and circular slabs, plus multiple identical pieces.",
+  },
+  {
+    icon: BookOpen,
+    title: "Help when you need it",
+    text: "Measuring guides, worked examples and FAQs written to help you order the right amount the first time.",
+  },
+];
+
 const STEPS = [
   {
     icon: Ruler,
@@ -53,6 +118,39 @@ const STEPS = [
     icon: Truck,
     title: "Order",
     text: "Buy premix bags for small jobs or give the volume to a ready-mix supplier. Confirm yields and rounding with them first.",
+  },
+];
+
+/** Everyday projects mapped to the calculator or article that handles them. */
+const PROJECT_TYPES = [
+  { icon: House, title: "Patios & shed bases", href: "/calculators/concrete-slab", text: "Flat rectangular slabs and pads" },
+  { icon: Footprints, title: "Walkways & paths", href: "/calculators/concrete-slab", text: "Long, narrow slabs" },
+  { icon: Warehouse, title: "Strip & pad footings", href: "/calculators/concrete-footing", text: "Under walls, posts and piers" },
+  { icon: Columns3, title: "Deck piers & Sonotubes", href: "/calculators/concrete-column", text: "Round tube forms, one or many" },
+  { icon: Fence, title: "Fence & deck posts", href: "/blog/how-much-concrete-for-a-fence-post", text: "Concrete per post hole" },
+  { icon: BrickWall, title: "Poured walls", href: "/calculators/concrete-wall", text: "Garden, knee and foundation walls" },
+  { icon: Layers, title: "Front steps", href: "/calculators/concrete-steps", text: "Solid steps with a landing" },
+  { icon: Circle, title: "Round pads", href: "/#calculator", text: "Circular slabs, e.g. for a hot tub" },
+];
+
+const GUIDE_CARDS = [
+  {
+    href: "/guides/how-to-measure-for-concrete",
+    title: "How to measure for concrete",
+    text: "Measuring forms, trenches, tubes and steps before you order.",
+    Art: MeasureIllustration,
+  },
+  {
+    href: "/guides/cubic-yards-explained",
+    title: "Cubic yards explained",
+    text: "What a yard of concrete is and how to convert to and from it.",
+    Art: CubicYardIllustration,
+  },
+  {
+    href: "/guides/concrete-bags-vs-ready-mix",
+    title: "Bags vs. ready-mix",
+    text: "Bag counts by volume and when delivery makes more sense.",
+    Art: TruckIllustration,
   },
 ];
 
@@ -76,88 +174,235 @@ export default function HomePage() {
       <JsonLd
         data={[
           websiteJsonLd(),
+          organizationJsonLd(),
           webApplicationJsonLd({ name: "Concrete Calculator", description: DESCRIPTION, path: "/" }),
         ]}
       />
 
-      {/* ---------- Hero ---------- */}
-      <section className="relative overflow-hidden border-b border-line bg-paper">
+      {/* ---------- Hero with quick estimate ---------- */}
+      <section className="relative overflow-hidden border-b border-line bg-cream">
         <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0" />
-        <div className="container-page relative grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)] lg:py-20">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full bg-accent-soft blur-3xl"
+        />
+        <div className="container-page relative grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-16 lg:py-20">
           <div>
-            <p className="eyebrow">Free estimating tool</p>
-            <h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Concrete Calculator</h1>
-            <p className="mt-5 max-w-xl text-lg text-stone-600">
+            <p className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-accent-strong">
+              <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
+              Free · no sign-up · works on any device
+            </p>
+            <h1 className="mt-5 font-extrabold tracking-tight text-ink">
+              <span className="block text-lg font-bold text-accent sm:text-xl">Concrete Calculator</span>
+              <span className="mt-2 block text-[2.5rem] leading-[1.05] sm:text-5xl lg:text-[3.6rem]">
+                Calculate Your <span className="text-brand">Concrete</span> Needs
+              </span>
+            </h1>
+            <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
               Use this free concrete calculator to find out how much concrete your project needs — in cubic yards,
               cubic meters and premix bags — for slabs, footings, round columns, walls and steps.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a href="#calculator" className="btn-primary px-6 py-3 text-base">
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#calculator" className="btn-primary h-12 px-6 text-base">
                 <CalculatorIcon className="size-5" aria-hidden="true" />
-                Start calculating
+                Open full calculator
               </a>
-              <Link href="/calculators" className="btn-secondary px-6 py-3 text-base">
-                Browse project calculators
+              <Link href="/calculators" className="btn-secondary h-12 px-6 text-base">
+                Browse calculators
               </Link>
             </div>
-            <ul className="mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-stone-600">
+            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
               {TRUST.map(({ icon: Icon, label }) => (
                 <li key={label} className="flex items-center gap-1.5">
-                  <Icon className="size-4 text-accent" aria-hidden="true" />
+                  <Icon className="size-4 text-brand" aria-hidden="true" />
                   {label}
                 </li>
               ))}
             </ul>
-            <div className="mt-6 border-t border-line pt-4">
+            <dl className="mt-8 grid max-w-md grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-white/80">
+              {STATS.map((s) => (
+                <div key={s.label} className="px-4 py-3">
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd className="text-lg font-extrabold text-ink">{s.value}</dd>
+                  <dd className="text-xs text-muted">{s.label}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="mt-6">
               <Byline />
             </div>
           </div>
-          <div className="mx-auto hidden w-full max-w-md sm:block lg:max-w-none">
-            <HeroIllustration />
+          <div id="quick-estimate" className="scroll-mt-24">
+            <QuickEstimate />
           </div>
         </div>
       </section>
 
-      {/* ---------- Calculator ---------- */}
-      <section id="calculator" aria-label="Calculator" className="scroll-mt-20 bg-white">
-        <div className="container-page py-10 sm:py-14">
-          <Calculator />
+      {/* ---------- Popular calculators ---------- */}
+      <Section
+        id="popular-calculators"
+        eyebrow="Popular calculators"
+        title="A concrete calculator for every project"
+        intro="Each project page uses the same calculator, set to that shape, with measuring tips, worked examples and common mistakes."
+      >
+        <div className="mt-10">
+          <CalculatorCards />
         </div>
-      </section>
+        <p className="mt-8">
+          <Link href="/calculators" className="inline-flex items-center gap-1.5 font-semibold text-accent hover:text-accent-strong">
+            See all concrete calculators
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </p>
+      </Section>
 
-      {/* ---------- Three steps ---------- */}
+      {/* ---------- Why use it ---------- */}
+      <Section
+        id="why"
+        tone="paper"
+        eyebrow="Why use our calculator"
+        title="Built to get your order right the first time"
+      >
+        <div className="mt-10 grid items-center gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {FEATURES.map(({ icon: Icon, title, text }) => (
+              <li key={title} className="card p-5">
+                <span className="icon-tile">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <h3 className="mt-4 font-bold text-ink">{title}</h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden lg:block">
+            <HeroIllustration />
+          </div>
+        </div>
+      </Section>
+
+      {/* ---------- How it works ---------- */}
       <Section
         id="steps"
-        tone="paper"
         eyebrow="How it works"
         title="From tape measure to order in three steps"
         intro="The same three steps work for a garden path, a shed base or a set of deck piers."
       >
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {STEPS.map(({ icon: Icon, title, text }, i) => (
-            <li key={title} className="card relative p-6">
-              <span className="absolute right-5 top-5 text-4xl font-semibold text-stone-200" aria-hidden="true">
+            <li key={title} className="card relative overflow-hidden p-6">
+              <span className="absolute right-5 top-4 text-5xl font-extrabold text-accent-soft" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="grid size-11 place-items-center rounded-xl bg-accent-soft text-accent">
+              <span className="icon-tile relative">
                 <Icon className="size-5" aria-hidden="true" />
               </span>
-              <h3 className="mt-4 font-semibold text-ink">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-stone-600">{text}</p>
+              <h3 className="relative mt-4 text-lg font-bold text-ink">{title}</h3>
+              <p className="relative mt-2 text-sm leading-relaxed text-muted">{text}</p>
             </li>
           ))}
         </ol>
       </Section>
 
-      <div className="container-page grid gap-12 py-14 sm:py-20 lg:grid-cols-[13rem_1fr]">
+      {/* ---------- Full calculator ---------- */}
+      <section id="calculator" aria-labelledby="calculator-title" className="scroll-mt-20 border-y border-line bg-cream">
+        <div className="container-page py-14 sm:py-20">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Full calculator</p>
+            <h2 id="calculator-title" className="mt-3 text-[1.75rem] font-extrabold leading-tight tracking-tight text-ink sm:text-[2.25rem]">
+              Concrete calculator for every shape
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted">
+              Add multiple identical pieces, set your own extra margin and, if you like, enter your supplier&apos;s
+              prices for a cost estimate.
+            </p>
+          </div>
+          <div className="mt-10">
+            <Calculator />
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Project types ---------- */}
+      <Section
+        id="project-types"
+        eyebrow="Concrete project types"
+        title="What are you pouring?"
+        intro="Pick your project and we'll take you to the right calculator or worked example."
+      >
+        <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {PROJECT_TYPES.map(({ icon: Icon, title, href, text }) => (
+            <li key={title}>
+              <Link href={href} className="card card-hover group flex h-full items-start gap-3.5 p-4">
+                <span className="icon-tile size-10 transition-colors group-hover:bg-brand group-hover:text-white">
+                  <Icon className="size-5" aria-hidden="true" />
+                </span>
+                <span>
+                  <span className="block font-bold text-ink">{title}</span>
+                  <span className="mt-0.5 block text-sm text-muted">{text}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* ---------- Guides & blog ---------- */}
+      <Section
+        id="guides"
+        tone="paper"
+        eyebrow="Useful construction guides"
+        title="Learn to measure, convert and order"
+      >
+        <ul className="mt-10 grid gap-5 md:grid-cols-3">
+          {GUIDE_CARDS.map(({ href, title, text, Art }) => (
+            <li key={href}>
+              <Link href={href} className="card card-hover group flex h-full flex-col overflow-hidden">
+                <span className="block border-b border-line bg-white px-6 py-3">
+                  <Art className="mx-auto h-36 w-auto" />
+                </span>
+                <span className="flex flex-1 flex-col p-5">
+                  <span className="text-xs font-bold uppercase tracking-[0.14em] text-accent">Guide</span>
+                  <span className="mt-2 text-lg font-bold text-ink group-hover:text-accent-strong">{title}</span>
+                  <span className="mt-1.5 text-sm leading-relaxed text-muted">{text}</span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-14 flex flex-wrap items-end justify-between gap-4">
+          <h3 className="text-xl font-extrabold text-ink">Latest from the blog</h3>
+          <Link href="/blog" className="inline-flex items-center gap-1.5 text-sm font-semibold text-accent hover:text-accent-strong">
+            All posts
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </div>
+        <ul className="mt-5 grid gap-4 md:grid-cols-3">
+          {BLOG_POSTS.slice(0, 3).map((post) => (
+            <li key={post.slug}>
+              <Link href={`/blog/${post.slug}`} className="card card-hover group flex h-full flex-col p-5">
+                <span className="text-xs text-muted">
+                  <span className="font-semibold text-accent">{post.category}</span> ·{" "}
+                  <time dateTime={post.published}>{formatDate(post.published)}</time>
+                </span>
+                <span className="mt-2 font-bold text-ink group-hover:text-accent-strong">{post.title}</span>
+                <span className="mt-2 text-sm leading-relaxed text-muted">{post.excerpt}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* ---------- Long-form guide, FAQ and author ---------- */}
+      <div className="container-page grid gap-12 py-16 sm:py-24 lg:grid-cols-[14rem_minmax(0,1fr)]">
         {/* On-page navigation */}
         <nav aria-label="On this page" className="hidden lg:block">
           <div className="sticky top-24">
-            <p className="text-xs font-semibold uppercase tracking-wide text-stone-500">On this page</p>
-            <ul className="mt-3 grid gap-1.5 text-sm">
+            <p className="eyebrow">On this page</p>
+            <ul className="mt-4 grid gap-0.5 border-l border-line text-sm">
               {sections.map((s) => (
                 <li key={s.id}>
-                  <a href={`#${s.id}`} className="text-stone-600 hover:text-ink">
+                  <a href={`#${s.id}`} className="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-muted transition-colors hover:border-brand hover:text-ink">
                     {s.label}
                   </a>
                 </li>
@@ -166,7 +411,7 @@ export default function HomePage() {
           </div>
         </nav>
 
-        <article className="prose-content">
+        <article className="prose-content min-w-0">
           <h2 id="what-it-does">What this concrete calculator does</h2>
           <p>
             The calculator turns your project measurements into the amount of concrete to buy. It works out the
@@ -352,7 +597,7 @@ export default function HomePage() {
                   <tr key={bag.id}>
                     <td>
                       {bag.label}
-                      {bag.note && <span className="block text-xs text-stone-500">{bag.note}</span>}
+                      {bag.note && <span className="block text-xs text-muted">{bag.note}</span>}
                     </td>
                     <td>{bag.publishedYield}</td>
                     <td>{bagsNeeded(CUBIC_FEET_PER_CUBIC_YARD, bag)}</td>
@@ -379,14 +624,14 @@ export default function HomePage() {
             <div className="card p-5">
               <BagsIllustration className="mx-auto h-32 w-auto" />
               <p className="mt-3 font-semibold text-ink">Premix bags</p>
-              <p className="mt-1 text-sm text-stone-600">
+              <p className="mt-1 text-sm text-muted">
                 Buy exactly what you need and mix on site. Practical for small pours.
               </p>
             </div>
             <div className="card p-5">
               <TruckIllustration className="mx-auto h-32 w-auto" />
               <p className="mt-3 font-semibold text-ink">Ready-mix delivery</p>
-              <p className="mt-1 text-sm text-stone-600">
+              <p className="mt-1 text-sm text-muted">
                 Arrives mixed and ready to place. Suits larger pours done in one go.
               </p>
             </div>
@@ -465,64 +710,10 @@ export default function HomePage() {
         </article>
       </div>
 
-      {/* ---------- Project calculators ---------- */}
-      <section aria-labelledby="project-calculators" className="border-t border-line bg-paper">
-        <div className="container-page py-14 sm:py-20">
-          <p className="eyebrow">Project calculators</p>
-          <h2 id="project-calculators" className="mt-2 text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
-            Calculators for specific projects
-          </h2>
-          <p className="mt-2 max-w-2xl text-stone-600">
-            Each project page uses the same calculator, set to that shape, with measuring tips, worked examples and
-            common mistakes.
-          </p>
-          <div className="mt-6">
-            <CalculatorCards />
-          </div>
-          <h3 className="mt-10 text-lg font-semibold text-ink">Guides</h3>
-          <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-3">
-            {guideLinks.map((g) => (
-              <li key={g.href}>
-                <Link href={g.href} className="font-medium text-accent-strong underline underline-offset-2">
-                  {g.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <Section
-        id="blog"
-        eyebrow="From the blog"
-        title="Answers to common concrete questions"
-        intro={
-          <>
-            Worked examples for the jobs people ask about most. <Link href="/blog" className="font-medium text-accent-strong underline underline-offset-2">See all posts</Link>.
-          </>
-        }
-      >
-        <ul className="mt-8 grid gap-5 md:grid-cols-3">
-          {BLOG_POSTS.slice(0, 3).map((post) => (
-            <li key={post.slug}>
-              <Link
-                href={`/blog/${post.slug}`}
-                className="card group flex h-full flex-col p-5 transition hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-md"
-              >
-                <span className="text-xs text-stone-500">
-                  {post.category} · <time dateTime={post.published}>{formatDate(post.published)}</time>
-                </span>
-                <span className="mt-2 font-semibold text-ink group-hover:text-accent-strong">{post.title}</span>
-                <span className="mt-2 text-sm text-stone-600">{post.excerpt}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </Section>
 
       <Section tone="dark" eyebrow="Next step" title="Got your estimate? Take it to your supplier.">
         <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <p className="max-w-2xl text-stone-300">
+          <p className="max-w-2xl text-slate-300">
             Confirm the yield of the exact bag you plan to buy, or tell the ready-mix dispatcher the volume and ask
             how they round orders. If you are unsure about measurements, start with our{" "}
             <Link href="/guides/how-to-measure-for-concrete" className="font-medium text-white underline underline-offset-2">
@@ -531,11 +722,11 @@ export default function HomePage() {
             .
           </p>
           <div className="flex flex-wrap gap-3">
-            <a href="#calculator" className="btn-primary bg-accent hover:bg-accent-strong">
+            <a href="#calculator" className="btn-primary">
               <CalculatorIcon className="size-4" aria-hidden="true" />
               Back to the calculator
             </a>
-            <Link href="/methodology" className="btn-secondary border-stone-600 bg-transparent text-white hover:bg-stone-800">
+            <Link href="/methodology" className="btn-secondary border-white/20 bg-transparent text-white hover:border-white/40 hover:bg-navy-800">
               How we check our figures
             </Link>
           </div>

@@ -5,11 +5,11 @@ import type { Shape, UnitSystem } from "@/types/concrete";
 type Pt = [number, number];
 const COS = 0.866;
 
-const FACE_TOP = "#f5f5f4";
-const FACE_SIDE = "#e7e5e4";
-const FACE_DARK = "#d6d3d1";
-const STROKE = "#57534e";
-const LABEL = "#92400e";
+const FACE_TOP = "#f4f3f1";
+const FACE_SIDE = "#dcdad6";
+const FACE_DARK = "#c4c2bd";
+const STROKE = "#0f1c3a";
+const LABEL = "#a63d00";
 
 const pts = (list: Pt[]) => list.map((p) => p.join(",")).join(" ");
 const add = (a: Pt, b: Pt): Pt => [a[0] + b[0], a[1] + b[1]];

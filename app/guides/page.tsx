@@ -50,14 +50,14 @@ export default function GuidesIndexPage() {
             <li key={g.href}>
               <Link
                 href={g.href}
-                className="card block h-full overflow-hidden transition hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-md"
+                className="card block h-full overflow-hidden card-hover"
               >
-                <span className="block border-b border-line bg-accent-soft/60 px-6 py-3">
+                <span className="block border-b border-line bg-cream px-6 py-3">
                   <GuideArt href={g.href} />
                 </span>
                 <span className="block p-5">
                 <span className="font-semibold text-ink">{g.title}</span>
-                <span className="mt-2 block text-sm text-stone-600">{g.summary}</span>
+                <span className="mt-2 block text-sm text-muted">{g.summary}</span>
                 </span>
               </Link>
             </li>

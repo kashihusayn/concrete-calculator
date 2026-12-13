@@ -24,7 +24,7 @@ export function MailtoForm({ email }: { email: string }) {
   };
 
   const inputClass =
-    "mt-1.5 block w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-base shadow-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20";
+    "mt-1.5 block w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base shadow-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-brand/15";
 
   return (
     <form onSubmit={handleSubmit} className="card grid gap-4 p-5">
@@ -59,7 +59,7 @@ export function MailtoForm({ email }: { email: string }) {
           Open in my email app
         </button>
       </div>
-      <p className="text-xs text-stone-500" role="status" aria-live="polite">
+      <p className="text-xs text-muted" role="status" aria-live="polite">
         {opened
           ? "We tried to open your email app with this message filled in. The message has not been sent — review it and press Send in your email app. If nothing opened, email us directly at the address above."
           : "This does not send anything from the website. It opens your own email app with the message filled in, and you send it from there."}

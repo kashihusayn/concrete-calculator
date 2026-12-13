@@ -1,6 +1,6 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Calculator, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -17,7 +17,7 @@ export function MobileNav() {
     <div className="md:hidden">
       <button
         type="button"
-        className="inline-flex size-10 items-center justify-center rounded-md text-ink hover:bg-stone-100"
+        className="inline-flex size-11 items-center justify-center rounded-xl border border-line text-ink hover:bg-cream"
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpenFor(open ? null : pathname)}
@@ -31,30 +31,34 @@ export function MobileNav() {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="absolute inset-x-0 top-16 max-h-[calc(100vh-4rem)] overflow-y-auto border-b border-line bg-white shadow-lg"
+          className="absolute inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-white shadow-xl shadow-navy/10"
           onKeyDown={(e) => e.key === "Escape" && close()}
         >
-          <div className="container-page grid gap-6 py-5 text-sm">
+          <div className="container-page grid gap-6 py-5 text-[0.95rem]">
+            <Link href="/#calculator" onClick={close} className="btn-primary w-full text-base">
+              <Calculator className="size-4" aria-hidden="true" />
+              Calculate Now
+            </Link>
             <ul className="grid gap-1">
               {mainNav.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} onClick={close} className="block rounded-md px-2 py-2 font-medium hover:bg-stone-100">
+                  <Link href={l.href} onClick={close} aria-current={pathname === l.href ? "page" : undefined} className="block rounded-xl px-3 py-2.5 font-semibold text-ink hover:bg-cream aria-[current=page]:bg-accent-soft">
                     {l.label}
                   </Link>
                 </li>
               ))}
             </ul>
             <div>
-              <p className="px-2 text-xs font-semibold uppercase tracking-wide text-muted">Calculators</p>
+              <p className="px-3 text-xs font-bold uppercase tracking-[0.14em] text-accent">Calculators</p>
               <ul className="mt-2 grid gap-1">
                 <li>
-                  <Link href="/calculators" onClick={close} className="block rounded-md px-2 py-2 hover:bg-stone-100">
+                  <Link href="/calculators" onClick={close} className="block rounded-xl px-3 py-2.5 text-muted hover:bg-cream hover:text-ink">
                     All calculators
                   </Link>
                 </li>
                 {calculatorLinks.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} onClick={close} className="block rounded-md px-2 py-2 hover:bg-stone-100">
+                    <Link href={l.href} onClick={close} className="block rounded-xl px-3 py-2.5 text-muted hover:bg-cream hover:text-ink">
                       Concrete {l.label.toLowerCase()} calculator
                     </Link>
                   </li>
@@ -62,11 +66,11 @@ export function MobileNav() {
               </ul>
             </div>
             <div>
-              <p className="px-2 text-xs font-semibold uppercase tracking-wide text-muted">Guides</p>
+              <p className="px-3 text-xs font-bold uppercase tracking-[0.14em] text-accent">Guides</p>
               <ul className="mt-2 grid gap-1">
                 {guideLinks.map((l) => (
                   <li key={l.href}>
-                    <Link href={l.href} onClick={close} className="block rounded-md px-2 py-2 hover:bg-stone-100">
+                    <Link href={l.href} onClick={close} className="block rounded-xl px-3 py-2.5 text-muted hover:bg-cream hover:text-ink">
                       {l.label}
                     </Link>
                   </li>

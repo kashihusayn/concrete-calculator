@@ -30,7 +30,7 @@ export function CookieConsent() {
           className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"
         >
           <div className="container-page flex flex-col gap-4 py-4 lg:flex-row lg:items-center lg:justify-between">
-            <p className="max-w-3xl text-sm text-stone-700">
+            <p className="max-w-3xl text-sm text-muted">
               {usesOptionalTracking
                 ? "We use necessary browser storage to run this site and remember your choice. With your permission we also use optional analytics or marketing tools. "
                 : "This site uses only necessary browser storage, to remember this choice. It does not currently use analytics or advertising cookies, and your calculator entries are never stored. "}
@@ -103,13 +103,13 @@ function CookieSettingsDialog({
       ref={ref}
       aria-labelledby="cookie-settings-title"
       onClose={closeCookieSettings}
-      className="m-auto w-[min(36rem,calc(100vw-2rem))] rounded-2xl border border-line bg-white p-0 text-ink shadow-xl backdrop:bg-stone-900/40"
+      className="m-auto w-[min(36rem,calc(100vw-2rem))] rounded-2xl border border-line bg-white p-0 text-ink shadow-xl backdrop:bg-navy/50"
     >
       <div className="max-h-[85vh] overflow-y-auto p-6">
         <h2 id="cookie-settings-title" className="text-xl font-semibold">
           Cookie settings
         </h2>
-        <p className="mt-2 text-sm text-stone-600">
+        <p className="mt-2 text-sm text-muted">
           Choose which optional categories you allow. You can change this at any time from the
           “Cookie Settings” link in the footer.
         </p>
@@ -119,12 +119,12 @@ function CookieSettingsDialog({
             <div className="flex items-start justify-between gap-4">
               <div>
                 <h3 className="font-semibold">Necessary</h3>
-                <p className="mt-1 text-sm text-stone-600">
+                <p className="mt-1 text-sm text-muted">
                   Remembers your cookie choice in your browser&apos;s local storage. Always on, because
                   without it we could not respect your choice.
                 </p>
               </div>
-              <span className="shrink-0 rounded-full bg-stone-100 px-2.5 py-1 text-xs font-medium text-stone-700">
+              <span className="shrink-0 rounded-full bg-cream px-2.5 py-1 text-xs font-medium text-muted">
                 Always on
               </span>
             </div>
@@ -164,7 +164,7 @@ function CookieSettingsDialog({
             Save Preferences
           </button>
         </div>
-        <p className="mt-4 text-xs text-stone-500">
+        <p className="mt-4 text-xs text-muted">
           See the{" "}
           <Link href="/cookie-policy" className="underline" onClick={() => ref.current?.close()}>
             Cookie Policy
@@ -196,7 +196,7 @@ function ConsentToggle({
           <label htmlFor={id} className="font-semibold">
             {title}
           </label>
-          <p id={`${id}-desc`} className="mt-1 text-sm text-stone-600">
+          <p id={`${id}-desc`} className="mt-1 text-sm text-muted">
             {description}
           </p>
         </div>
@@ -207,7 +207,7 @@ function ConsentToggle({
           aria-describedby={`${id}-desc`}
           checked={checked}
           onChange={(e) => onChange(e.target.checked)}
-          className="mt-1 size-5 shrink-0 cursor-pointer accent-[#b45309]"
+          className="mt-1 size-5 shrink-0 cursor-pointer accent-[#cc4b00]"
         />
       </div>
     </li>

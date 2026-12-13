@@ -14,7 +14,7 @@ export function makeIso(ox: number, oy: number, scale = 1): Projector {
 }
 
 export const PALETTE = {
-  ink: "#44403c",
+  ink: "#0f1c3a",
   concreteTop: "#e7e5e4",
   concreteLeft: "#c9c5c1",
   concreteRight: "#a8a29e",
@@ -27,9 +27,9 @@ export const PALETTE = {
   paperTop: "#f3e6cf",
   paperLeft: "#e2cfac",
   paperRight: "#cdb58b",
-  accent: "#b45309",
-  accentLight: "#e8913a",
-  accentSoft: "#fdf3e7",
+  accent: "#f05a00",
+  accentLight: "#ff8a3d",
+  accentSoft: "#fff0e5",
   white: "#ffffff",
 } as const;
 

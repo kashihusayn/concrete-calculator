@@ -35,7 +35,7 @@ function IsoBag({ p, at, size }: { p: Projector; at: V3; size: V3 }) {
         p={p}
         at={[x, y, z + h * 0.38]}
         size={[w, d, h * 0.28]}
-        colors={{ top: C.accent, left: C.accent, right: "#9a4708" }}
+        colors={{ top: C.accent, left: C.accent, right: "#c24700" }}
         faces={["left", "right"]}
       />
     </>
@@ -61,13 +61,13 @@ function Wheelbarrow({ x, y }: { x: number; y: number }) {
   return (
     <g transform={`translate(${x} ${y})`} stroke={C.ink} strokeWidth="1.2" strokeLinejoin="round" strokeLinecap="round">
       <ellipse cx="78" cy="94" rx="70" ry="7" fill="#000" opacity="0.06" stroke="none" />
-      <path d="M30 44 L-14 32" strokeWidth="5" stroke="#57534e" />
-      <path d="M44 70 L38 92" strokeWidth="3" stroke="#57534e" />
-      <path d="M44 70 L120 84" strokeWidth="3" stroke="#57534e" />
+      <path d="M30 44 L-14 32" strokeWidth="5" stroke="#3b4660" />
+      <path d="M44 70 L38 92" strokeWidth="3" stroke="#3b4660" />
+      <path d="M44 70 L120 84" strokeWidth="3" stroke="#3b4660" />
       <path d="M14 30 Q76 -6 140 30 Z" fill={C.concreteTop} />
       <path d="M8 30 L146 30 L122 72 L40 72 Z" fill={C.accent} />
-      <path d="M20 40 L134 40" stroke="#9a4708" />
-      <circle cx="120" cy="84" r="13" fill="#292524" />
+      <path d="M20 40 L134 40" stroke="#c24700" />
+      <circle cx="120" cy="84" r="13" fill="#0f1c3a" />
       <circle cx="120" cy="84" r="4.5" fill={C.concreteRight} />
     </g>
   );
@@ -78,8 +78,8 @@ function ResultChip({ x, y }: { x: number; y: number }) {
     <g transform={`translate(${x} ${y})`}>
       <rect x="3" y="5" width="176" height="78" rx="14" fill="#000" opacity="0.06" />
       <rect width="176" height="78" rx="14" fill={C.white} stroke="#e7e5e4" />
-      <text x="16" y="24" fontSize="10.5" fill="#78716c">10 × 10 ft × 4 in, +10% extra</text>
-      <text x="16" y="50" fontSize="24" fontWeight="700" fill="#1c1917">1.36 cu yd</text>
+      <text x="16" y="24" fontSize="10.5" fill="#4b5468">10 × 10 ft × 4 in, +10% extra</text>
+      <text x="16" y="50" fontSize="24" fontWeight="700" fill="#0f1c3a">1.36 cu yd</text>
       <text x="16" y="68" fontSize="12" fontWeight="600" fill={C.accent}>62 × 80 lb bags</text>
     </g>
   );
@@ -100,7 +100,7 @@ export function HeroIllustration({ className }: { className?: string }) {
         <IsoBag key={i} p={p} at={[268, 34, i * 13]} size={[52, 40, 13]} />
       ))}
       <IsoBag p={p} at={[274, 90, 0]} size={[46, 36, 13]} />
-      <IsoBox p={p} at={[26, 218, 0]} size={[18, 18, 15]} colors={{ top: C.accentLight, left: C.accent, right: "#9a4708" }} />
+      <IsoBox p={p} at={[26, 218, 0]} size={[18, 18, 15]} colors={{ top: C.accentLight, left: C.accent, right: "#c24700" }} />
       <IsoBox p={p} at={[44, 224, 0]} size={[160, 6, 1]} colors={{ top: TAPE, left: TAPE, right: TAPE }} faces={["top"]} />
       {ticks.map((t) => {
         const [ax, ay] = p([t, 224, 1]);
@@ -136,7 +136,7 @@ function Plant({ p, at }: { p: Projector; at: V3 }) {
   const [tx, ty] = p([x, y, z + 22]);
   return (
     <>
-      <IsoCylinder p={p} center={at} radius={12} height={20} side={C.accent} top="#78716c" scale={0.7} />
+      <IsoCylinder p={p} center={at} radius={12} height={20} side={C.accent} top="#4b5468" scale={0.7} />
       <circle cx={tx - 6} cy={ty - 8} r="9" fill={LEAF} stroke={C.ink} strokeWidth="1" />
       <circle cx={tx + 6} cy={ty - 12} r="10" fill={LEAF} stroke={C.ink} strokeWidth="1" />
       <circle cx={tx} cy={ty - 20} r="8" fill={LEAF} stroke={C.ink} strokeWidth="1" />
@@ -167,7 +167,7 @@ export function FootingIllustration({ className }: { className?: string }) {
         <circle key={i} cx={x} cy={y} r="1.6" fill="#c8b8a3" />
       ))}
       <line x1="0" y1="110" x2="480" y2="110" stroke={C.ink} strokeWidth="1.5" />
-      <text x="12" y="102" fontSize="12" fontWeight="600" fill="#78716c">Grade</text>
+      <text x="12" y="102" fontSize="12" fontWeight="600" fill="#4b5468">Grade</text>
       {/* gravel bed */}
       <rect x="150" y="250" width="180" height="14" fill="#d6cfc6" stroke={C.ink} strokeWidth="1" />
       {Array.from({ length: 18 }, (_, i) => (
@@ -191,8 +191,8 @@ export function FootingIllustration({ className }: { className?: string }) {
       <rect x="216" y="274" width="48" height="16" rx="4" fill="#ece4d9" />
       <text x="240" y="286" fontSize="12" fontWeight="700" fill={C.accent} textAnchor="middle">Width</text>
       <text x="358" y="229" fontSize="12" fontWeight="700" fill={C.accent}>Depth</text>
-      <text x="275" y="80" fontSize="11" fill="#78716c">Wall</text>
-      <text x="100" y="230" fontSize="11" fill="#78716c">Footing</text>
+      <text x="275" y="80" fontSize="11" fill="#4b5468">Wall</text>
+      <text x="100" y="230" fontSize="11" fill="#4b5468">Footing</text>
     </Illustration>
   );
 }
@@ -284,8 +284,8 @@ export function CubicYardIllustration({ className }: { className?: string }) {
       <text x={vx + 10} y={vy + 40} fontSize="13" fontWeight="700" fill={C.accent}>3 ft</text>
       <g transform="translate(258 26)">
         <rect width="128" height="48" rx="12" fill={C.white} stroke="#e7e5e4" />
-        <text x="14" y="21" fontSize="11" fill="#78716c">27 small cubes</text>
-        <text x="14" y="39" fontSize="14" fontWeight="700" fill="#1c1917">= 1 cubic yard</text>
+        <text x="14" y="21" fontSize="11" fill="#4b5468">27 small cubes</text>
+        <text x="14" y="39" fontSize="14" fontWeight="700" fill="#0f1c3a">= 1 cubic yard</text>
       </g>
     </Illustration>
   );
@@ -314,7 +314,7 @@ export function MeasureIllustration({ className }: { className?: string }) {
       </g>
       <g transform="translate(160 200)">
         <rect width="170" height="36" rx="10" fill={C.white} stroke="#e7e5e4" />
-        <text x="85" y="23" fontSize="12" fontWeight="600" textAnchor="middle" fill="#1c1917">Measure inside the forms</text>
+        <text x="85" y="23" fontSize="12" fontWeight="600" textAnchor="middle" fill="#0f1c3a">Measure inside the forms</text>
       </g>
     </Illustration>
   );
@@ -325,7 +325,7 @@ export function BagsIllustration({ className }: { className?: string }) {
     <g key={key} transform={`translate(${x} ${y})`} stroke={C.ink} strokeWidth="1.2">
       <rect width="74" height="40" rx="8" fill={C.paperTop} />
       <rect y="15" width="74" height="10" fill={C.accent} />
-      <text x="37" y="12" fontSize="7" fontWeight="700" textAnchor="middle" fill="#57534e" stroke="none">80 LB</text>
+      <text x="37" y="12" fontSize="7" fontWeight="700" textAnchor="middle" fill="#3b4660" stroke="none">80 LB</text>
     </g>
   );
   return (
@@ -346,8 +346,8 @@ export function TruckIllustration({ className }: { className?: string }) {
       <Blob cx={130} cy={92} r={74} />
       <ellipse cx="130" cy="150" rx="112" ry="7" fill="#000" opacity="0.06" />
       <g stroke={C.ink} strokeWidth="1.2" strokeLinejoin="round">
-        <rect x="24" y="112" width="190" height="14" fill="#57534e" />
-        <path d="M168 66 L206 66 L226 94 L226 126 L168 126 Z" fill="#292524" />
+        <rect x="24" y="112" width="190" height="14" fill="#3b4660" />
+        <path d="M168 66 L206 66 L226 94 L226 126 L168 126 Z" fill="#0f1c3a" />
         <path d="M178 74 L202 74 L216 94 L178 94 Z" fill="#dfe7ec" />
         <g transform="rotate(-14 96 84)">
           <ellipse cx="96" cy="84" rx="70" ry="32" fill={C.concreteTop} />
@@ -356,7 +356,7 @@ export function TruckIllustration({ className }: { className?: string }) {
         </g>
         {[56, 92, 196].map((x) => (
           <g key={x}>
-            <circle cx={x} cy="130" r="14" fill="#292524" />
+            <circle cx={x} cy="130" r="14" fill="#0f1c3a" />
             <circle cx={x} cy="130" r="5" fill={C.concreteRight} />
           </g>
         ))}
@@ -401,7 +401,7 @@ export function ConeIllustration({ className }: { className?: string }) {
     <Illustration viewBox="0 0 200 200" className={className}>
       <Blob cx={100} cy={104} r={80} />
       <g stroke={C.ink} strokeWidth="1.3" strokeLinejoin="round">
-        <rect x="40" y="160" width="120" height="14" rx="3" fill="#57534e" />
+        <rect x="40" y="160" width="120" height="14" rx="3" fill="#3b4660" />
         <path d="M86 30 L114 30 L146 160 L54 160 Z" fill={C.accentLight} />
         <path d="M78 66 L122 66 L128 92 L72 92 Z" fill={C.white} />
         <path d="M66 118 L134 118 L139 140 L61 140 Z" fill={C.white} />

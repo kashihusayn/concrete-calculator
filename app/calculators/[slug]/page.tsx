@@ -61,7 +61,7 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
 
       <div className="container-page py-8">
         <Calculator initialShape={project.shape} lockShape currentSlug={project.slug} />
-        <p className="mt-3 text-sm text-stone-600">
+        <p className="mt-3 text-sm text-muted">
           Need a different shape?{" "}
           <Link href="/" className="font-medium text-accent-strong underline underline-offset-2">
             Use the main concrete calculator
@@ -71,14 +71,14 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
       </div>
 
       <div className="container-page">
-      <article className="prose-content pb-4">
+      <article className="prose-content min-w-0 pb-4">
         <h2>About this project type</h2>
         {project.about.map((p) => (
           <p key={p}>{p}</p>
         ))}
 
         {project.professionalNote && (
-          <div className="not-prose flex gap-3 rounded-xl border border-amber-200 bg-accent-soft p-4 text-[0.98rem] text-stone-800">
+          <div className="not-prose flex gap-3 rounded-xl border border-amber-200 bg-accent-soft p-4 text-[0.98rem] text-muted">
             <TriangleAlert className="mt-0.5 size-5 shrink-0 text-accent-strong" aria-hidden="true" />
             <p>{project.professionalNote}</p>
           </div>
@@ -89,7 +89,7 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
           {project.measurements.map((m) => (
             <div key={m.name} className="rounded-xl border border-line p-4">
               <dt className="font-semibold text-ink">{m.name}</dt>
-              <dd className="mt-1 text-[0.98rem] text-stone-700">{m.how}</dd>
+              <dd className="mt-1 text-[0.98rem] text-muted">{m.how}</dd>
             </div>
           ))}
         </dl>
@@ -116,10 +116,10 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
           numbers and check the result.
         </p>
         {project.examples.map((ex) => (
-          <section key={ex.title} className="not-prose mt-4 rounded-xl border border-line bg-paper p-5">
+          <section key={ex.title} className="not-prose mt-4 rounded-xl border border-line bg-cream p-5">
             <h3 className="font-semibold text-ink">{ex.title}</h3>
-            <p className="mt-1 text-sm text-stone-600">{ex.description}</p>
-            <ol className="mt-3 list-decimal space-y-1 pl-5 font-mono text-sm text-stone-800">
+            <p className="mt-1 text-sm text-muted">{ex.description}</p>
+            <ol className="mt-3 list-decimal space-y-1 pl-5 font-mono text-sm text-muted">
               {ex.lines.map((line) => (
                 <li key={line}>{line}</li>
               ))}
@@ -160,7 +160,7 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
       </article>
       </div>
 
-      <section aria-labelledby="related-calculators" className="mt-14 border-t border-line bg-paper">
+      <section aria-labelledby="related-calculators" className="mt-14 border-t border-line bg-cream">
         <div className="container-page py-14">
           <h2 id="related-calculators" className="text-2xl font-semibold tracking-tight text-ink">
             Related calculators

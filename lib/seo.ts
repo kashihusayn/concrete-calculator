@@ -178,6 +178,11 @@ export function articleJsonLd({
   };
 }
 
+/** Standalone Organization structured data for the site (homepage). */
+export function organizationJsonLd() {
+  return { "@context": "https://schema.org", ...publisherOrg() };
+}
+
 /** BlogPosting structured data for a blog post. */
 export function blogPostingJsonLd({
   headline,

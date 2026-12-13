@@ -71,9 +71,9 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
       />
 
       <div className="container-page grid gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_18rem]">
-        <article className="prose-content">
+        <article className="prose-content min-w-0">
           <Body />
-          <p className="text-sm text-stone-500">
+          <p className="text-sm text-muted">
             Figures are estimates for planning. Confirm quantities and bag yields with your supplier before ordering. See
             the <Link href="/disclaimer">disclaimer</Link>.
           </p>
@@ -82,9 +82,9 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
         <aside className="lg:pt-2">
           <div className="sticky top-24 grid gap-6">
-            <div className="rounded-2xl bg-stone-900 p-6 text-stone-200">
+            <div className="rounded-2xl bg-navy p-6 text-slate-200">
               <p className="text-lg font-semibold text-white">Run your own numbers</p>
-              <p className="mt-2 text-sm text-stone-300">
+              <p className="mt-2 text-sm text-slate-300">
                 Enter your measurements and get cubic yards, cubic meters and bag counts in seconds.
               </p>
               <Link href="/#calculator" className="btn-primary mt-4 w-full bg-accent hover:bg-accent-strong">
@@ -94,7 +94,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
             </div>
             <div className="card p-5">
               <p className="text-sm font-semibold text-ink">About the author</p>
-              <p className="mt-2 text-sm text-stone-600">
+              <p className="mt-2 text-sm text-muted">
                 <Link href={siteConfig.author.path} rel="author" className="font-medium text-ink hover:underline">
                   {siteConfig.author.name}
                 </Link>{" "}
@@ -111,7 +111,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
       </div>
 
       {others.length > 0 && (
-        <section aria-labelledby="more-posts" className="border-t border-line bg-paper">
+        <section aria-labelledby="more-posts" className="border-t border-line bg-cream">
           <div className="container-page py-14">
             <div className="flex items-end justify-between gap-4">
               <h2 id="more-posts" className="text-2xl font-semibold tracking-tight text-ink">
@@ -126,16 +126,16 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
                 <li key={p.slug}>
                   <Link
                     href={`/blog/${p.slug}`}
-                    className="card group flex h-full flex-col p-5 transition hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-md"
+                    className="card group flex h-full flex-col p-5 card-hover"
                   >
-                    <span className="text-xs text-stone-500">
+                    <span className="text-xs text-muted">
                       {p.category} · <time dateTime={p.published}>{formatDate(p.published)}</time>
                     </span>
                     <span className="mt-2 flex items-center justify-between gap-2 font-semibold text-ink">
                       {p.title}
-                      <ArrowRight className="size-4 shrink-0 text-stone-400 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                      <ArrowRight className="size-4 shrink-0 text-concrete transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>
-                    <span className="mt-2 text-sm text-stone-600">{p.excerpt}</span>
+                    <span className="mt-2 text-sm text-muted">{p.excerpt}</span>
                   </Link>
                 </li>
               ))}

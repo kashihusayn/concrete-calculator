@@ -179,10 +179,10 @@ export function Calculator({ initialShape = "slab", lockShape = false, currentSl
   const volumeUnitLabel = state.unitSystem === "us" ? "cubic yard" : "cubic meter";
 
   return (
-    <div className="card overflow-hidden">
+    <div className="card overflow-hidden shadow-xl shadow-navy/5">
       <form onSubmit={handleSubmit} noValidate aria-label="Concrete calculator" className="grid lg:grid-cols-2">
         {/* ---------- Inputs ---------- */}
-        <div className="grid content-start gap-6 border-b border-line p-5 sm:p-6 lg:border-b-0 lg:border-r">
+        <div className="grid content-start gap-6 border-b border-line p-5 sm:p-7 lg:border-b-0 lg:border-r">
           {!lockShape && (
             <fieldset>
               <legend className="text-sm font-semibold text-ink">Project shape</legend>
@@ -192,10 +192,10 @@ export function Calculator({ initialShape = "slab", lockShape = false, currentSl
                   return (
                     <label
                       key={shape}
-                      className={`flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2 text-center text-sm font-medium transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${
+                      className={`flex min-h-11 cursor-pointer items-center justify-center rounded-xl border px-3 py-2 text-center text-sm font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand ${
                         checked
-                          ? "border-ink bg-ink text-white"
-                          : "border-stone-300 bg-white text-stone-700 hover:border-stone-400"
+                          ? "border-brand bg-accent-soft text-ink ring-1 ring-brand"
+                          : "border-line bg-white text-muted hover:border-concrete hover:text-ink"
                       }`}
                     >
                       <input
@@ -216,14 +216,14 @@ export function Calculator({ initialShape = "slab", lockShape = false, currentSl
 
           <fieldset>
             <legend className="text-sm font-semibold text-ink">Units</legend>
-            <div className="mt-2 inline-grid grid-cols-2 rounded-lg border border-stone-300 p-1">
+            <div className="mt-2 inline-grid grid-cols-2 rounded-xl bg-cream p-1 ring-1 ring-line">
               {(["us", "metric"] as const).map((system) => {
                 const checked = state.unitSystem === system;
                 return (
                   <label
                     key={system}
-                    className={`cursor-pointer rounded-md px-3 py-1.5 text-center text-sm font-medium has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-accent ${
-                      checked ? "bg-stone-100 text-ink" : "text-stone-600 hover:text-ink"
+                    className={`min-h-9 cursor-pointer rounded-lg px-3.5 py-1.5 text-center text-sm font-semibold transition-colors has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand ${
+                      checked ? "bg-white text-ink shadow-sm ring-1 ring-line" : "text-muted hover:text-ink"
                     }`}
                   >
                     <input
@@ -239,10 +239,10 @@ export function Calculator({ initialShape = "slab", lockShape = false, currentSl
                 );
               })}
             </div>
-            <p className="mt-1.5 text-xs text-stone-500">Switching converts any values you have entered.</p>
+            <p className="mt-1.5 text-xs text-muted">Switching converts any values you have entered.</p>
           </fieldset>
 
-          <div className="flex justify-center rounded-lg bg-paper p-3 lg:hidden">
+          <div className="flex justify-center rounded-xl bg-cream p-3 lg:hidden">
             <ShapeDiagram shape={state.shape} unitSystem={state.unitSystem} />
           </div>
 
@@ -291,11 +291,11 @@ export function Calculator({ initialShape = "slab", lockShape = false, currentSl
             />
           </fieldset>
 
-          <details className="group rounded-lg border border-line p-4 open:bg-paper">
+          <details className="group rounded-xl border border-line p-4 open:bg-cream">
             <summary className="cursor-pointer text-sm font-semibold text-ink">
-              Add your prices for a cost estimate <span className="font-normal text-stone-500">(optional)</span>
+              Add your prices for a cost estimate <span className="font-normal text-muted">(optional)</span>
             </summary>
-            <p className="mt-2 text-xs text-stone-500">
+            <p className="mt-2 text-xs text-muted">
               This site has no price data. Enter prices from your own supplier; nothing is prefilled or saved.
             </p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
@@ -318,7 +318,7 @@ export function Calculator({ initialShape = "slab", lockShape = false, currentSl
                     id={fieldId("priceBagId")}
                     value={state.priceBagId}
                     onChange={(e) => setState((s) => ({ ...s, priceBagId: e.target.value }))}
-                    className="mt-1.5 block w-full rounded-lg border border-stone-300 bg-white px-3 py-2.5 text-base shadow-sm focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20"
+                    className="mt-1.5 block h-12 w-full rounded-xl border border-line bg-white px-3.5 text-base hover:border-concrete focus:border-brand focus:outline-none focus:ring-4 focus:ring-brand/15"
                   >
                     {BAG_SIZES.map((b) => (
                       <option key={b.id} value={b.id}>
@@ -342,26 +342,29 @@ export function Calculator({ initialShape = "slab", lockShape = false, currentSl
           </details>
 
           <div className="flex flex-wrap gap-3">
-            <button type="submit" className="btn-primary flex-1 sm:flex-none">
+            <button type="submit" className="btn-primary h-12 flex-1 px-7 text-base sm:flex-none">
               <CalculatorIcon className="size-4" aria-hidden="true" />
               Calculate
             </button>
-            <button type="button" className="btn-secondary" onClick={handleReset}>
+            <button type="button" className="btn-secondary h-12" onClick={handleReset}>
               <RotateCcw className="size-4" aria-hidden="true" />
               Reset
             </button>
           </div>
 
-          <p className="flex items-start gap-2 text-xs text-stone-500">
-            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-stone-400" aria-hidden="true" />
+          <p className="flex items-start gap-2 text-xs text-muted">
+            <ShieldCheck className="mt-0.5 size-4 shrink-0 text-concrete" aria-hidden="true" />
             Calculated in your browser. Your measurements and prices are not sent anywhere or saved, and no account
             is needed.
           </p>
         </div>
 
         {/* ---------- Results ---------- */}
-        <div ref={resultRef} className="scroll-mt-20 bg-white p-5 sm:p-6">
-          <h2 className="text-lg font-semibold text-ink">Your estimate</h2>
+        <div ref={resultRef} className="scroll-mt-20 bg-cream/60 p-5 sm:p-7">
+          <h2 className="flex items-center gap-2 text-lg font-bold text-ink">
+            <span className="size-2 rounded-full bg-brand" aria-hidden="true" />
+            Your estimate
+          </h2>
           <div className="sr-only" role="status" aria-live="polite" aria-atomic="true">
             {announcement}
           </div>
@@ -370,15 +373,15 @@ export function Calculator({ initialShape = "slab", lockShape = false, currentSl
               <ResultPanel result={result} currentSlug={currentSlug} />
             ) : (
               <div className="grid gap-5">
-                <div className="hidden justify-center rounded-lg bg-paper p-4 lg:flex">
+                <div className="hidden justify-center rounded-xl border border-dashed border-line bg-white p-4 lg:flex">
                   <ShapeDiagram shape={state.shape} unitSystem={state.unitSystem} />
                 </div>
-                <p className="text-sm text-stone-600">
+                <p className="text-sm text-muted">
                   {submitted
                     ? "Fix the highlighted fields and your estimate will appear here."
                     : `Enter the ${def.name.toLowerCase()} measurements and press Calculate. You will get cubic yards, cubic feet, cubic meters and the number of premix bags for each common bag size.`}
                 </p>
-                <p className="text-xs text-stone-500">
+                <p className="text-xs text-muted">
                   Estimates material volume only. It does not determine thickness, strength, reinforcement or code
                   compliance. <Link href="/disclaimer" className="underline underline-offset-2">Disclaimer</Link>.
                 </p>

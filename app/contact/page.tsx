@@ -26,7 +26,7 @@ export default function ContactPage() {
         <>
           <h2>Email</h2>
           <p className="flex items-center gap-2">
-            <Mail className="size-5 text-stone-500" aria-hidden="true" />
+            <Mail className="size-5 text-muted" aria-hidden="true" />
             <a href={`mailto:${email}`}>{email}</a>
           </p>
           <p>Or write your message below and we&apos;ll open it in your email app for you to send:</p>
@@ -35,7 +35,7 @@ export default function ContactPage() {
           </div>
         </>
       ) : (
-        <div className="not-prose rounded-xl border border-line bg-paper p-5 text-stone-700">
+        <div className="not-prose rounded-xl border border-line bg-cream p-5 text-muted">
           <h2 className="mt-0 text-lg font-semibold text-ink">Email</h2>
           <p className="mt-2">
             A contact email address has not been published yet. Please check back soon.

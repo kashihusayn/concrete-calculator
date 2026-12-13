@@ -35,7 +35,7 @@ export function ContentPage({
         meta={byline ? <Byline /> : meta}
       />
       <div className="container-page py-10 sm:py-14">
-        <article className="prose-content">{children}</article>
+        <article className="prose-content min-w-0">{children}</article>
       </div>
     </>
   );

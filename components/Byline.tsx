@@ -19,10 +19,10 @@ export function Byline({
 }) {
   const { author, legalLastUpdated, legalLastUpdatedIso } = siteConfig;
   return (
-    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-stone-500">
+    <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-muted">
       <span>
         {label}{" "}
-        <Link href={author.path} rel="author" className="font-medium text-stone-700 underline-offset-2 hover:underline">
+        <Link href={author.path} rel="author" className="font-semibold text-ink underline-offset-2 hover:underline">
           {author.name}
         </Link>
       </span>

@@ -8,7 +8,7 @@ export function SourceLink({ id, label = "Source" }: { id: string; label?: strin
       href={source.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="whitespace-nowrap text-sm font-medium text-accent-strong underline underline-offset-2 hover:text-accent"
+      className="text-sm font-medium text-accent-strong underline underline-offset-2 [overflow-wrap:anywhere] hover:text-accent"
       title={source.title}
     >
       {label}: {source.publisher.replace(", LLC", "")}

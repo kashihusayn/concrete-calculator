@@ -14,7 +14,7 @@ export default function NotFound() {
       <div>
       <p className="text-sm font-semibold text-accent-strong">404</p>
       <h1 className="mt-2 text-3xl font-semibold tracking-tight text-ink">We couldn&apos;t find that page</h1>
-      <p className="mt-3 max-w-xl text-stone-600">
+      <p className="mt-3 max-w-xl text-muted">
         The page may have moved, or the link may be mistyped. These links should get you where you need to go:
       </p>
       <div className="mt-6 flex flex-wrap gap-3">

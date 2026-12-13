@@ -38,13 +38,13 @@ export default function BlogIndexPage() {
             const Art = post.illustration;
             return (
               <li key={post.slug}>
-                <article className="card group relative flex h-full flex-col overflow-hidden transition hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-md">
-                  <div className="border-b border-line bg-accent-soft/60 px-6 py-3">
+                <article className="card group relative flex h-full flex-col overflow-hidden card-hover">
+                  <div className="border-b border-line bg-cream px-6 py-3">
                     <Art className="mx-auto h-40 w-auto" />
                   </div>
                   <div className="flex flex-1 flex-col p-5">
-                    <p className="flex items-center gap-2 text-xs text-stone-500">
-                      <span className="rounded-full bg-stone-100 px-2 py-0.5 font-medium text-stone-700">
+                    <p className="flex items-center gap-2 text-xs text-muted">
+                      <span className="rounded-full bg-cream px-2 py-0.5 font-medium text-muted">
                         {post.category}
                       </span>
                       <time dateTime={post.published}>{formatDate(post.published)}</time>
@@ -54,7 +54,7 @@ export default function BlogIndexPage() {
                         {post.title}
                       </Link>
                     </h2>
-                    <p className="mt-2 flex-1 text-sm text-stone-600">{post.excerpt}</p>
+                    <p className="mt-2 flex-1 text-sm text-muted">{post.excerpt}</p>
                     <span className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-accent-strong" aria-hidden="true">
                       Read the post
                       <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />

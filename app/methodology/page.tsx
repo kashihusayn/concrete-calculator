@@ -97,7 +97,7 @@ export default function MethodologyPage() {
                 <tr key={bag.id}>
                   <td>
                     {bag.label}
-                    {bag.note && <span className="block text-xs text-stone-500">{bag.note}</span>}
+                    {bag.note && <span className="block text-xs text-muted">{bag.note}</span>}
                   </td>
                   <td>{bag.yieldCuFt} cu ft</td>
                   <td>{bag.publishedYield}</td>

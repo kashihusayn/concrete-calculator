@@ -23,7 +23,7 @@ export default function CalculatorsIndexPage() {
       />
       <div className="container-page py-12 sm:py-16">
         <CalculatorCards />
-        <p className="mt-8 max-w-2xl text-stone-700">
+        <p className="mt-8 max-w-2xl text-muted">
           Pouring a circle, or want to switch between shapes?{" "}
           <Link href="/" className="font-medium text-accent-strong underline underline-offset-2">
             The main concrete calculator

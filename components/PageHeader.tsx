@@ -21,7 +21,7 @@ export function PageHeader({
   illustration?: React.ReactNode;
 }) {
   return (
-    <div className="relative overflow-hidden border-b border-line bg-paper">
+    <div className="relative overflow-hidden border-b border-line bg-cream">
       <div aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 opacity-60" />
       <div
         className={`container-page relative py-8 sm:py-12 ${
@@ -32,12 +32,12 @@ export function PageHeader({
           <Breadcrumbs items={crumbs} />
           {eyebrow && <p className="eyebrow mt-5">{eyebrow}</p>}
           <h1
-            className={`${eyebrow ? "mt-2" : "mt-4"} max-w-3xl text-3xl font-semibold tracking-tight text-ink sm:text-4xl lg:text-[2.6rem] lg:leading-tight`}
+            className={`${eyebrow ? "mt-3" : "mt-4"} max-w-3xl text-[2rem] font-extrabold leading-[1.15] tracking-tight text-ink sm:text-4xl lg:text-[2.75rem]`}
           >
             {title}
           </h1>
-          {lead && <p className="mt-4 max-w-2xl text-lg text-stone-600">{lead}</p>}
-          {meta && <div className="mt-4 text-sm text-stone-500">{meta}</div>}
+          {lead && <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">{lead}</p>}
+          {meta && <div className="mt-5 text-sm text-muted">{meta}</div>}
         </div>
         {illustration && <div className="hidden max-w-md justify-self-end lg:block lg:w-full">{illustration}</div>}
       </div>
