@@ -20,7 +20,7 @@ export function Section({
     tone === "dark" ? "bg-navy text-slate-200" : tone === "paper" ? "border-y border-line bg-cream" : "bg-white";
   const headingId = id ? `${id}-title` : undefined;
   return (
-    <section id={id} aria-labelledby={title ? headingId : undefined} className={`${toneClass} ${className}`}>
+    <section id={id} aria-labelledby={title ? headingId : undefined} className={`cv-auto ${toneClass} ${className}`}>
       <div className="container-page py-14 sm:py-20">
         {(eyebrow || title || intro) && (
           <div className="max-w-2xl">

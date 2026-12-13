@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { FeatureStrip } from "@/components/sections/FeatureStrip";
 import { CubicYardIllustration, MeasureIllustration, TruckIllustration } from "@/components/illustrations/scenes";
 import { pageMetadata } from "@/lib/seo";
+import { SHAPES, SHAPE_ORDER } from "@/lib/shapes";
 
 export const metadata = pageMetadata({
   title: "Concrete Estimating Guides",
@@ -88,6 +89,41 @@ export default function GuidesIndexPage() {
             </li>
           ))}
         </ul>
+
+        <section aria-labelledby="formulas-title" className="mt-16">
+          <p className="eyebrow">Quick reference</p>
+          <h2 id="formulas-title" className="mt-3 text-[1.75rem] font-extrabold leading-tight tracking-tight text-ink sm:text-[2.25rem]">
+            Concrete formulas at a glance
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted">
+            Every concrete volume calculation comes down to one of these formulas. Convert all measurements to the same
+            unit first — feet for US orders, meters for metric — then multiply.
+          </p>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {SHAPE_ORDER.map((shape) => (
+              <li key={shape} className="card p-5">
+                <p className="text-xs font-bold uppercase tracking-[0.14em] text-accent">{SHAPES[shape].name}</p>
+                <p className="mt-3 rounded-xl bg-cream px-4 py-3 font-mono text-sm text-ink">{SHAPES[shape].formula}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-4 rounded-2xl bg-navy p-6 text-slate-200">
+            <p className="font-bold text-white">Unit conversions</p>
+            <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2 lg:grid-cols-4">
+              <li>Cubic feet ÷ 27 = cubic yards</li>
+              <li>Inches ÷ 12 = feet</li>
+              <li>Cubic feet ÷ 35.3147 = cubic meters</li>
+              <li>Cubic yards × 0.7646 = cubic meters</li>
+            </ul>
+            <p className="mt-4 text-sm text-slate-300">
+              The derivation and sources for each factor are on the{" "}
+              <Link href="/methodology#formulas" className="font-semibold text-white underline underline-offset-2">
+                methodology page
+              </Link>
+              .
+            </p>
+          </div>
+        </section>
 
         <div className="prose-content mt-16">
           <h2>Where to start</h2>

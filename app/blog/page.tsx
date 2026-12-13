@@ -114,6 +114,12 @@ export default function BlogIndexPage() {
             . Every figure&apos;s source is listed on our <Link href="/methodology">methodology page</Link>. Spot something
             wrong? <Link href="/contact">Let us know</Link> and it will be corrected.
           </p>
+          <p>
+            Each post ends with links to the matching project calculator and guides, so you can go from a worked answer
+            to your own measurements in one step. If your project isn&apos;t covered yet, the{" "}
+            <Link href="/calculators">concrete project calculators</Link> handle slabs, footings, columns, walls and
+            steps of any size.
+          </p>
         </div>
       </div>
     </>

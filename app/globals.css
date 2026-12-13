@@ -8,7 +8,7 @@
  */
 @theme {
   --color-brand: #f05a00;
-  --color-accent: #cc4b00;
+  --color-accent: #c24700;
   --color-accent-strong: #a63d00;
   --color-accent-soft: #fff0e5;
   --color-ink: #0f1c3a;
@@ -127,6 +127,11 @@
   .eyebrow::before {
     content: "";
     @apply h-0.5 w-5 rounded-full bg-brand;
+  }
+  /* Skip rendering work for off-screen bands until they scroll near the viewport. */
+  .cv-auto {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 900px;
   }
   /* Faint blueprint grid used behind headers. */
   .bg-grid {

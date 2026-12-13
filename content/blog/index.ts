@@ -15,7 +15,7 @@ export const BLOG_POSTS: BlogPost[] = [
     metaTitle: "How Many Bags of Concrete for a 10x10 Slab? (4, 5 & 6 in)",
     description:
       "A 10x10 slab 4 inches thick needs 33.33 cu ft of concrete: 62 bags of 80 lb mix with 10% extra. Bag counts for 4, 5 and 6 inch slabs, with the math.",
-    excerpt: "Exact bag counts for a 10 × 10 ft slab at 4, 5 and 6 inches thick, in 40, 60 and 80 lb bags, with the math shown.",
+    excerpt: "Exact bag counts for a 10x10 slab (10 × 10 ft) at 4, 5 and 6 inches thick, in 40, 60 and 80 lb bags, with the math shown.",
     category: "Slabs",
     published: "2026-12-13",
     related: ["slab", "measure", "bagsVsReadyMix"],

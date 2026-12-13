@@ -21,7 +21,7 @@ export default function Body() {
   return (
     <>
       <p>
-        A 10 × 10 ft slab is one of the most common DIY pours: a shed base, a small patio, a hot-tub pad. Here is exactly
+        A 10x10 slab (10 × 10 ft) is one of the most common DIY pours: a shed base, a small patio, a hot-tub pad. Here is exactly
         how much concrete it takes, and how many premix bags that works out to.
       </p>
 

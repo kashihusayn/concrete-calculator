@@ -166,7 +166,7 @@ export default function HomePage() {
               <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-accent-strong">
                 <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
                 Free Concrete Calculator
-              </span>
+              </span>{" "}
               <span className="mt-5 block text-[2.5rem] leading-[1.05] sm:text-5xl lg:text-[3.6rem]">
                 Calculate Your <span className="text-brand">Concrete Needs</span>
               </span>

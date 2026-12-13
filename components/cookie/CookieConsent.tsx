@@ -207,7 +207,7 @@ function ConsentToggle({
           aria-describedby={`${id}-desc`}
           checked={checked}
           onChange={(e) => onChange(e.target.checked)}
-          className="mt-1 size-5 shrink-0 cursor-pointer accent-[#cc4b00]"
+          className="mt-1 size-5 shrink-0 cursor-pointer accent-[#c24700]"
         />
       </div>
     </li>

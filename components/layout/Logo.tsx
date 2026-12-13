@@ -23,7 +23,7 @@ export function Logo({ inverted = false }: { inverted?: boolean }) {
     >
       <LogoMark />
       <span>
-        {first} <span className="text-brand">{rest.join(" ")}</span>
+        {first} <span className={inverted ? "text-brand" : "text-accent"}>{rest.join(" ")}</span>
       </span>
     </Link>
   );

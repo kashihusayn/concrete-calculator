@@ -19,6 +19,7 @@ import { TocLayout } from "@/components/TocLayout";
 import { pick, type LinkKey } from "@/data/links";
 import { PROJECTS, getProject } from "@/data/projects";
 import { pageMetadata, webApplicationJsonLd } from "@/lib/seo";
+import { SHAPES } from "@/lib/shapes";
 
 export const dynamicParams = false;
 
@@ -179,8 +180,8 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
       <Section
         id="material-estimates"
         eyebrow="Concrete material estimates"
-        title="How many bags make a cubic yard?"
-        intro="Bag counts per cubic yard, from published manufacturer yields, rounded up to whole bags."
+        title={`Premix bags per cubic yard for ${SHAPES[project.shape].pluralName}`}
+        intro={`Once the ${project.h1.toLowerCase()} gives you the volume, these bag counts per cubic yard, from published manufacturer yields, help you sense-check the order.`}
       >
         <div className="mt-10">
           <MaterialEstimates />

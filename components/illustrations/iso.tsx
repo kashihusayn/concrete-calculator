@@ -124,6 +124,7 @@ export function Illustration({
 }) {
   return (
     <svg
+      xmlns="http://www.w3.org/2000/svg"
       viewBox={viewBox}
       className={className}
       role={label ? "img" : undefined}

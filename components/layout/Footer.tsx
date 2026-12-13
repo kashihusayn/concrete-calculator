@@ -155,7 +155,7 @@ export function Footer() {
       </section>
 
       {/* ---------- Main footer ---------- */}
-      <div className="border-t border-line bg-mist">
+      <div className="cv-auto border-t border-line bg-mist">
         <div className="container-page grid gap-x-12 gap-y-12 py-14 sm:grid-cols-2 sm:py-16 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div>
             <Logo />
