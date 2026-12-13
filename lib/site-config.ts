@@ -25,6 +25,12 @@ export const siteConfig = {
    */
   /** Search-engine ownership tokens (public by design; shown in a meta tag). */
   verification: { google: "XV-vzQfX6LLQFwCxitpUFY3ZLoXiLOd3etdlPezSjnQ" },
+  /**
+   * The site's own public social profiles, shown as icons in the footer.
+   * Leave empty until real profiles exist; nothing is rendered for an empty list.
+   * Example: { network: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/..." }
+   */
+  social: [] as { network: "x" | "facebook" | "linkedin" | "youtube" | "instagram" | "pinterest"; label: string; href: string }[],
   analytics: { enabled: false },
   marketing: { enabled: false },
   /**

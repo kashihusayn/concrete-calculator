@@ -14,7 +14,7 @@ export function MobileNav() {
   const close = () => setOpenFor(null);
 
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         className="inline-flex size-11 items-center justify-center rounded-xl border border-line text-ink hover:bg-cream"

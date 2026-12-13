@@ -711,27 +711,6 @@ export default function HomePage() {
       </div>
 
 
-      <Section tone="dark" eyebrow="Next step" title="Got your estimate? Take it to your supplier.">
-        <div className="mt-4 grid gap-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
-          <p className="max-w-2xl text-slate-300">
-            Confirm the yield of the exact bag you plan to buy, or tell the ready-mix dispatcher the volume and ask
-            how they round orders. If you are unsure about measurements, start with our{" "}
-            <Link href="/guides/how-to-measure-for-concrete" className="font-medium text-white underline underline-offset-2">
-              measuring guide
-            </Link>
-            .
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a href="#calculator" className="btn-primary">
-              <CalculatorIcon className="size-4" aria-hidden="true" />
-              Back to the calculator
-            </a>
-            <Link href="/methodology" className="btn-secondary border-white/20 bg-transparent text-white hover:border-white/40 hover:bg-navy-800">
-              How we check our figures
-            </Link>
-          </div>
-        </div>
-      </Section>
     </>
   );
 }
