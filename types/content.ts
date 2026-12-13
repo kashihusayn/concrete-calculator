@@ -71,4 +71,12 @@ export interface BlogPost {
   related: import("@/data/links").LinkKey[];
   illustration: React.ComponentType<{ className?: string }>;
   Body: React.ComponentType;
+  /** Table of contents; each id matches an H2 id in Body. */
+  toc: TocItem[];
+}
+
+/** One entry in an on-page table of contents. */
+export interface TocItem {
+  id: string;
+  label: string;
 }

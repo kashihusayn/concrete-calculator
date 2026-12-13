@@ -1,3 +1,4 @@
+import type { TocItem } from "@/types/content";
 import Link from "next/link";
 import { SourceLink } from "@/components/SourceLink";
 import { formatNumber } from "@/lib/format";
@@ -6,6 +7,16 @@ import { DEFAULT_WASTE_PERCENT, POST_ACTUAL_IN, bag, bagsNeeded, postHole, withW
 const DIAMETERS = [8, 10, 12];
 const DEPTHS = [2, 3];
 const EXAMPLE_POSTS = 10;
+
+/** Table of contents: ids match the H2s below. */
+export const toc: TocItem[] = [
+  { id: "the-formula", label: "The formula" },
+  { id: "worked-example-a-4x4-post-in-a-10-inch-hole-3-feet-deep", label: "Worked example: a 4×4 post in a 10-inch hole, 3 feet deep" },
+  { id: "add-up-the-whole-fence-before-rounding", label: "Add up the whole fence before rounding" },
+  { id: "concrete-per-post-quick-table-for-a-4x4", label: "Concrete per post: quick table for a 4×4" },
+  { id: "how-deep-and-how-wide-should-the-hole-be", label: "How deep and how wide should the hole be?" },
+  { id: "using-the-calculator-for-post-holes", label: "Using the calculator for post holes" },
+];
 
 export default function Body() {
   const ex = postHole(10, 3, POST_ACTUAL_IN["4x4"]);
@@ -21,7 +32,7 @@ export default function Body() {
         bring home. The answer depends on three numbers: the hole diameter, the hole depth, and the size of the post.
       </p>
 
-      <h2>The formula</h2>
+      <h2 id="the-formula">The formula</h2>
       <p>
         A post hole is a cylinder. The concrete fills the cylinder minus the space the post takes up:
       </p>
@@ -34,7 +45,7 @@ export default function Body() {
         be sure, especially for rough-sawn or treated lumber.
       </p>
 
-      <h2>Worked example: a 4×4 post in a 10-inch hole, 3 feet deep</h2>
+      <h2 id="worked-example-a-4x4-post-in-a-10-inch-hole-3-feet-deep">Worked example: a 4×4 post in a 10-inch hole, 3 feet deep</h2>
       <p>These dimensions are only an example; use your own.</p>
       <ol>
         <li>
@@ -54,7 +65,7 @@ export default function Body() {
         </li>
       </ol>
 
-      <h2>Add up the whole fence before rounding</h2>
+      <h2 id="add-up-the-whole-fence-before-rounding">Add up the whole fence before rounding</h2>
       <p>
         Rounding up hole by hole buys more than you need. Work out the total first, add your margin, then round once.
         For {EXAMPLE_POSTS} posts like the one above:
@@ -74,7 +85,7 @@ export default function Body() {
         That&apos;s {EXAMPLE_POSTS * perHole80 - total80} bags fewer than rounding each hole up to {perHole80} bags.
       </p>
 
-      <h2>Concrete per post: quick table for a 4×4</h2>
+      <h2 id="concrete-per-post-quick-table-for-a-4x4">Concrete per post: quick table for a 4×4</h2>
       <p>Volume per hole, with the post subtracted, before any extra.</p>
       <div className="overflow-x-auto">
         <table>
@@ -109,7 +120,7 @@ export default function Body() {
         </table>
       </div>
 
-      <h2>How deep and how wide should the hole be?</h2>
+      <h2 id="how-deep-and-how-wide-should-the-hole-be">How deep and how wide should the hole be?</h2>
       <p>
         That isn&apos;t something a volume calculation can answer. Depth usually depends on the post height, your soil,
         the local frost depth and any building-code or manufacturer requirements, so check those before you dig. Once
@@ -120,7 +131,7 @@ export default function Body() {
         that part won&apos;t be filled with concrete.
       </p>
 
-      <h2>Using the calculator for post holes</h2>
+      <h2 id="using-the-calculator-for-post-holes">Using the calculator for post holes</h2>
       <p>
         The <Link href="/calculators/concrete-column">column and Sonotube calculator</Link> handles round holes: enter the
         hole diameter, the depth and the number of posts. It doesn&apos;t subtract the post, so its answer will be slightly

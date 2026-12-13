@@ -16,6 +16,8 @@ export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, p
 
 export default function BlogIndexPage() {
   const crumbs = [{ name: "Blog", path: "/blog" }];
+  const [featured, ...rest] = BLOG_POSTS;
+  const FeaturedArt = featured.illustration;
   return (
     <>
       <JsonLd
@@ -34,8 +36,35 @@ export default function BlogIndexPage() {
         illustration={<BagsIllustration className="mx-auto h-52 w-auto" />}
       />
       <div className="container-page py-12 sm:py-16">
-        <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {BLOG_POSTS.map((post) => {
+        {/* Featured (newest) post */}
+        <article className="card card-hover group relative grid overflow-hidden md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]">
+          <div className="flex items-center justify-center border-b border-line bg-cream px-8 py-6 md:border-b-0 md:border-r">
+            <FeaturedArt className="h-52 w-auto" />
+          </div>
+          <div className="flex flex-col justify-center p-6 sm:p-8">
+            <p className="flex flex-wrap items-center gap-2 text-xs text-muted">
+              <span className="rounded-full bg-accent-soft px-3 py-1 font-bold uppercase tracking-[0.14em] text-accent-strong">
+                Featured
+              </span>
+              <span className="font-medium">{featured.category}</span>
+              <span aria-hidden="true">·</span>
+              <time dateTime={featured.published}>{formatDate(featured.published)}</time>
+            </p>
+            <h2 className="mt-4 text-2xl font-extrabold leading-snug tracking-tight text-ink">
+              <Link href={`/blog/${featured.slug}`} className="after:absolute after:inset-0 group-hover:text-accent-strong">
+                {featured.title}
+              </Link>
+            </h2>
+            <p className="mt-2 text-muted">{featured.excerpt}</p>
+            <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-accent-strong" aria-hidden="true">
+              Read the post
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </div>
+        </article>
+
+        <ul className="mt-6 grid gap-6 md:grid-cols-2">
+          {rest.map((post) => {
             const Art = post.illustration;
             return (
               <li key={post.slug}>

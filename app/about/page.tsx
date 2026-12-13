@@ -1,5 +1,7 @@
+import { FlaskConical, ListChecks, Lock, ScrollText } from "lucide-react";
 import Link from "next/link";
 import { ContentPage } from "@/components/ContentPage";
+import { HeroIllustration } from "@/components/illustrations/scenes";
 import { pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
 
@@ -10,15 +12,65 @@ export const metadata = pageMetadata({
   path: "/about",
 });
 
+/** How the site earns trust. Each point describes something the site actually does. */
+const PRINCIPLES = [
+  {
+    icon: ScrollText,
+    title: "Sourced numbers",
+    text: "Bag yields come from manufacturer data sheets and unit conversions from NIST. Each one links to its source.",
+  },
+  {
+    icon: ListChecks,
+    title: "Math you can check",
+    text: "Every result shows the step-by-step working, so you can verify each number yourself.",
+  },
+  {
+    icon: FlaskConical,
+    title: "Tested against the tool",
+    text: "Worked examples in our guides and posts are checked against the calculator by automated tests.",
+  },
+  {
+    icon: Lock,
+    title: "Private by design",
+    text: "Calculations run in your browser. Your measurements and prices are never sent anywhere.",
+  },
+];
+
 export default function AboutPage() {
   return (
-    <ContentPage title="About Concrete Calculator" crumbs={[{ name: "About", path: "/about" }]}>
+    <ContentPage
+      title="About Concrete Calculator"
+      eyebrow="About us"
+      lead="A free, transparent concrete calculator for homeowners, DIYers and small contractors, built on published sources."
+      crumbs={[{ name: "About", path: "/about" }]}
+      illustration={<HeroIllustration />}
+    >
       <h2>What this site is</h2>
       <p>
         {siteConfig.name} is a free, browser-based tool for estimating how much concrete a project needs. It is
         built for homeowners, DIYers and small contractors in the United States who want a quick, transparent
         answer before talking to a supplier — with metric units available for anyone who prefers them.
       </p>
+
+      <h2>Our mission</h2>
+      <p>
+        Ordering too little concrete stops a pour halfway; ordering too much wastes money and leaves a heavy mess.
+        Our goal is to help you order the right amount the first time, with numbers you can check rather than take
+        on trust.
+      </p>
+      <div className="not-prose mt-6">
+      <ul className="grid gap-4 sm:grid-cols-2">
+        {PRINCIPLES.map(({ icon: Icon, title, text }) => (
+          <li key={title} className="card p-5">
+            <span className="icon-tile">
+              <Icon className="size-5" aria-hidden="true" />
+            </span>
+            <h3 className="mt-4 font-bold text-ink">{title}</h3>
+            <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
+          </li>
+        ))}
+      </ul>
+      </div>
 
       <h2>Who runs it</h2>
       <p>

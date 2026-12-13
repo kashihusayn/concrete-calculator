@@ -1,8 +1,8 @@
 import { BagsIllustration, ColumnIllustration, SlabIllustration } from "@/components/illustrations/scenes";
 import type { BlogPost } from "@/types/content";
-import BagsFor10x10 from "./bags-for-10x10-slab";
-import CubicFeetPerBag from "./cubic-feet-per-bag";
-import FencePost from "./fence-post";
+import BagsFor10x10, { toc as bagsFor10x10Toc } from "./bags-for-10x10-slab";
+import CubicFeetPerBag, { toc as cubicFeetPerBagToc } from "./cubic-feet-per-bag";
+import FencePost, { toc as fencePostToc } from "./fence-post";
 
 /**
  * Blog posts, newest first. To add a post: write a Body component in this folder,
@@ -21,6 +21,7 @@ export const BLOG_POSTS: BlogPost[] = [
     related: ["slab", "measure", "bagsVsReadyMix"],
     illustration: SlabIllustration,
     Body: BagsFor10x10,
+    toc: bagsFor10x10Toc,
   },
   {
     slug: "how-much-concrete-for-a-fence-post",
@@ -34,6 +35,7 @@ export const BLOG_POSTS: BlogPost[] = [
     related: ["column", "measure", "home"],
     illustration: ColumnIllustration,
     Body: FencePost,
+    toc: fencePostToc,
   },
   {
     slug: "how-many-cubic-feet-in-a-bag-of-concrete",
@@ -47,6 +49,7 @@ export const BLOG_POSTS: BlogPost[] = [
     related: ["cubicYards", "bagsVsReadyMix", "methodology"],
     illustration: BagsIllustration,
     Body: CubicFeetPerBag,
+    toc: cubicFeetPerBagToc,
   },
 ];
 

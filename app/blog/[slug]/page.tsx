@@ -6,6 +6,7 @@ import { Byline } from "@/components/Byline";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { RelatedLinks } from "@/components/RelatedLinks";
+import { TableOfContents } from "@/components/TableOfContents";
 import { BLOG_POSTS, getPost } from "@/content/blog";
 import { pick } from "@/data/links";
 import { formatDate } from "@/lib/format";
@@ -72,6 +73,9 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
       <div className="container-page grid gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_18rem]">
         <article className="prose-content min-w-0">
+          <div className="not-prose mb-8 lg:hidden">
+            <TableOfContents items={post.toc} variant="inline" />
+          </div>
           <Body />
           <p className="text-sm text-muted">
             Figures are estimates for planning. Confirm quantities and bag yields with your supplier before ordering. See
@@ -82,6 +86,9 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
 
         <aside className="lg:pt-2">
           <div className="sticky top-24 grid gap-6">
+            <div className="hidden lg:block">
+              <TableOfContents items={post.toc} />
+            </div>
             <div className="rounded-2xl bg-navy p-6 text-slate-200">
               <p className="text-lg font-semibold text-white">Run your own numbers</p>
               <p className="mt-2 text-sm text-slate-300">

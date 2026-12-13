@@ -1,9 +1,20 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { formatNumber } from "@/lib/format";
 import { BLOG_POSTS } from "./index";
 import { bag, bagsPerCubicYard, postHole, POST_ACTUAL_IN, slab10x10 } from "./math";
 
 describe("blog posts", () => {
+  it("have a table of contents that matches every H2 in the body", () => {
+    for (const p of BLOG_POSTS) {
+      const html = renderToStaticMarkup(createElement(p.Body));
+      const ids = [...html.matchAll(/<h2 id="([^"]+)"/g)].map((m) => m[1]);
+      expect(html.match(/<h2/g)?.length, p.slug).toBe(ids.length);
+      expect(p.toc.map((t) => t.id), p.slug).toEqual(ids);
+    }
+  });
+
   it("have unique, URL-safe slugs", () => {
     const slugs = BLOG_POSTS.map((p) => p.slug);
     expect(new Set(slugs).size).toBe(slugs.length);

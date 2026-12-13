@@ -1,9 +1,19 @@
+import type { TocItem } from "@/types/content";
 import Link from "next/link";
 import { SourceLink } from "@/components/SourceLink";
 import { formatNumber } from "@/lib/format";
 import { DEFAULT_WASTE_PERCENT, slab10x10 } from "./math";
 
 const THICKNESSES = [4, 5, 6];
+
+/** Table of contents: ids match the H2s below. */
+export const toc: TocItem[] = [
+  { id: "the-short-answer", label: "The short answer" },
+  { id: "the-math-step-by-step", label: "The math, step by step" },
+  { id: "bags-for-a-10-x-10-slab-at-4-5-and-6-inches", label: "Bags for a 10 × 10 slab at 4, 5 and 6 inches" },
+  { id: "is-that-too-many-bags-to-mix-by-hand", label: "Is that too many bags to mix by hand?" },
+  { id: "before-you-buy", label: "Before you buy" },
+];
 
 export default function Body() {
   const four = slab10x10(4);
@@ -15,7 +25,7 @@ export default function Body() {
         how much concrete it takes, and how many premix bags that works out to.
       </p>
 
-      <h2>The short answer</h2>
+      <h2 id="the-short-answer">The short answer</h2>
       <p>
         At <strong>4 inches thick</strong>, a 10 × 10 ft slab needs <strong>{formatNumber(four.cuFt)} cubic feet</strong>{" "}
         ({formatNumber(four.cuYd)} cubic yards) of concrete. With {DEFAULT_WASTE_PERCENT}% extra for uneven ground and
@@ -38,7 +48,7 @@ export default function Body() {
         is a bigger problem than a few spare bags.
       </p>
 
-      <h2>The math, step by step</h2>
+      <h2 id="the-math-step-by-step">The math, step by step</h2>
       <ol>
         <li>
           Convert the thickness to feet: 4 in ÷ 12 = <code>0.333 ft</code>.
@@ -57,7 +67,7 @@ export default function Body() {
         </li>
       </ol>
 
-      <h2>Bags for a 10 × 10 slab at 4, 5 and 6 inches</h2>
+      <h2 id="bags-for-a-10-x-10-slab-at-4-5-and-6-inches">Bags for a 10 × 10 slab at 4, 5 and 6 inches</h2>
       <p>All bag counts include {DEFAULT_WASTE_PERCENT}% extra and are rounded up to whole bags.</p>
       <div className="overflow-x-auto">
         <table>
@@ -93,7 +103,7 @@ export default function Body() {
         and local rules, so check with your building department or a professional if you&apos;re unsure.
       </p>
 
-      <h2>Is that too many bags to mix by hand?</h2>
+      <h2 id="is-that-too-many-bags-to-mix-by-hand">Is that too many bags to mix by hand?</h2>
       <p>
         {four.bags["80lb"]} bags of 80 lb mix is about {formatNumber(tons80, 1)} tons of material to lift, mix and place,
         ideally in one continuous session so the slab doesn&apos;t end up with cold joints. Plenty of people do it with a
@@ -103,7 +113,7 @@ export default function Body() {
         walks through the trade-offs.
       </p>
 
-      <h2>Before you buy</h2>
+      <h2 id="before-you-buy">Before you buy</h2>
       <ul>
         <li>
           <strong>Measure the inside of your forms</strong>, not the plan. A 10 × 10 drawing often becomes 10 ft 2 in once

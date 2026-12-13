@@ -418,3 +418,99 @@ export const PROJECT_ILLUSTRATIONS: Record<string, (props: { className?: string 
   "concrete-wall": WallIllustration,
   "concrete-steps": StepsIllustration,
 };
+
+// ---------------------------------------------------------------- Hero process cards
+
+/** 01: a slab in its forms with length and width dimension lines. */
+export function ProcessMeasureArt({ className }: { className?: string }) {
+  const p = makeIso(120, 40, 0.62);
+  const dim = (a: V3, b: V3, key: string) => {
+    const [x1, y1] = p(a);
+    const [x2, y2] = p(b);
+    return <line key={key} x1={x1} y1={y1} x2={x2} y2={y2} stroke={C.accent} strokeWidth="1.6" strokeLinecap="round" />;
+  };
+  const [lx, ly] = p([80, 178, 0]);
+  const [wx, wy] = p([178, 70, 0]);
+  return (
+    <Illustration viewBox="0 0 240 160" className={className}>
+      <Blob cx={120} cy={84} r={70} />
+      <FormedSlab p={p} x0={20} y0={20} x1={150} y1={130} thickness={14} board={7} boardH={20} />
+      {dim([20, 160, 0], [150, 160, 0], "l")}
+      {dim([20, 152, 0], [20, 168, 0], "l1")}
+      {dim([150, 152, 0], [150, 168, 0], "l2")}
+      {dim([175, 20, 0], [175, 130, 0], "w")}
+      {dim([167, 20, 0], [183, 20, 0], "w1")}
+      {dim([167, 130, 0], [183, 130, 0], "w2")}
+      <text x={lx - 34} y={ly + 16} fontSize="11" fontWeight="700" fill={C.accent}>Length</text>
+      <text x={wx + 6} y={wy + 14} fontSize="11" fontWeight="700" fill={C.accent}>Width</text>
+    </Illustration>
+  );
+}
+
+/** 02: a calculator next to a small drum mixer. */
+export function ProcessCalcArt({ className }: { className?: string }) {
+  return (
+    <Illustration viewBox="0 0 240 160" className={className}>
+      <Blob cx={120} cy={84} r={70} />
+      <ellipse cx="120" cy="140" rx="92" ry="6" fill="#000" opacity="0.06" />
+      <g stroke={C.ink} strokeWidth="1.3" strokeLinejoin="round">
+        {/* calculator */}
+        <rect x="36" y="30" width="74" height="104" rx="10" fill={C.ink} />
+        <rect x="45" y="40" width="56" height="24" rx="4" fill="#e9f0ea" stroke="none" />
+        <text x="96" y="57" fontSize="13" fontWeight="700" textAnchor="end" fill={C.ink} stroke="none">
+          1.36
+        </text>
+        {[0, 1, 2].map((r) =>
+          [0, 1, 2].map((c) => (
+            <rect
+              key={`${r}-${c}`}
+              x={46 + c * 19}
+              y={72 + r * 18}
+              width="15"
+              height="13"
+              rx="3"
+              fill={r === 2 && c === 2 ? C.accent : "#3b4660"}
+              stroke="none"
+            />
+          )),
+        )}
+        {/* mixer */}
+        <path d="M150 134 L162 98 M196 134 L184 98" stroke="#3b4660" strokeWidth="3" />
+        <circle cx="198" cy="134" r="7" fill={C.ink} />
+        <g transform="rotate(-24 172 82)">
+          <path d="M138 70 Q172 44 206 70 L198 104 Q172 118 146 104 Z" fill={C.accent} />
+          <ellipse cx="172" cy="68" rx="30" ry="9" fill={C.concreteLeft} />
+          <path d="M150 84 Q172 96 194 84" fill="none" stroke="#c24700" strokeWidth="2" />
+        </g>
+      </g>
+    </Illustration>
+  );
+}
+
+/** 03: cement bags, a sand pile, a gravel pile and concrete blocks. */
+export function ProcessMaterialsArt({ className }: { className?: string }) {
+  const blocks = makeIso(206, 118, 0.6);
+  const bags = makeIso(40, 104, 0.7);
+  const gravel = Array.from({ length: 14 }, (_, i) => [146 + ((i * 37) % 32), 124 + ((i * 23) % 13)]);
+  return (
+    <Illustration viewBox="0 0 240 160" className={className}>
+      <Blob cx={120} cy={84} r={70} />
+      <ellipse cx="122" cy="141" rx="108" ry="6" fill="#000" opacity="0.06" />
+      {/* concrete blocks */}
+      <IsoBox p={blocks} at={[0, 0, 0]} size={[36, 18, 18]} colors={CONCRETE} />
+      <IsoBox p={blocks} at={[0, 20, 0]} size={[36, 18, 18]} colors={CONCRETE} />
+      <IsoBox p={blocks} at={[0, 10, 18]} size={[36, 18, 18]} colors={CONCRETE} />
+      {/* sand */}
+      <path d="M78 140 Q107 86 136 140 Z" fill="#e8c98f" stroke={C.ink} strokeWidth="1.3" strokeLinejoin="round" />
+      {/* gravel */}
+      <path d="M130 140 Q160 92 192 140 Z" fill={C.concreteRight} stroke={C.ink} strokeWidth="1.3" strokeLinejoin="round" />
+      {gravel.map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="2.3" fill={C.concreteLeft} stroke={C.ink} strokeWidth="0.6" />
+      ))}
+      {/* cement / premix bags */}
+      {[0, 1, 2].map((i) => (
+        <IsoBag key={i} p={bags} at={[0, 0, i * 13]} size={[50, 36, 13]} />
+      ))}
+    </Illustration>
+  );
+}

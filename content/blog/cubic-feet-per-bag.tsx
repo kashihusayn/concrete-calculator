@@ -1,7 +1,16 @@
+import type { TocItem } from "@/types/content";
 import Link from "next/link";
 import { SourceLink } from "@/components/SourceLink";
 import { BAG_SIZES } from "@/lib/concrete-constants";
 import { bag, bagsPerCubicMeter, bagsPerCubicYard } from "./math";
+
+/** Table of contents: ids match the H2s below. */
+export const toc: TocItem[] = [
+  { id: "the-short-answer", label: "The short answer" },
+  { id: "yield-of-every-common-bag-size", label: "Yield of every common bag size" },
+  { id: "why-weight-doesnt-tell-you-volume", label: "Why weight doesn't tell you volume" },
+  { id: "how-to-use-these-numbers", label: "How to use these numbers" },
+];
 
 export default function Body() {
   const b80 = bag("80lb");
@@ -15,7 +24,7 @@ export default function Body() {
         once mixed with water.
       </p>
 
-      <h2>The short answer</h2>
+      <h2 id="the-short-answer">The short answer</h2>
       <ul>
         <li>
           An <strong>80 lb bag</strong> makes about <strong>{b80.yieldCuFt} cubic feet</strong>, so it takes{" "}
@@ -35,7 +44,7 @@ export default function Body() {
         <SourceLink id="quikrete-1101" label="Data sheet" />
       </p>
 
-      <h2>Yield of every common bag size</h2>
+      <h2 id="yield-of-every-common-bag-size">Yield of every common bag size</h2>
       <div className="overflow-x-auto">
         <table>
           <thead>
@@ -66,7 +75,7 @@ export default function Body() {
         data sheet. <SourceLink id="quikrete-1004" label="Data sheet" />
       </p>
 
-      <h2>Why weight doesn&apos;t tell you volume</h2>
+      <h2 id="why-weight-doesnt-tell-you-volume">Why weight doesn&apos;t tell you volume</h2>
       <p>
         Two bags that weigh the same can yield different volumes, because yield depends on the mix: the proportions of
         cement, sand and stone, and how much water it takes. Fast-setting, high-strength and specialty mixes often
@@ -74,7 +83,7 @@ export default function Body() {
         the one to trust.
       </p>
 
-      <h2>How to use these numbers</h2>
+      <h2 id="how-to-use-these-numbers">How to use these numbers</h2>
       <ol>
         <li>
           Work out the volume of your pour in cubic feet. A cubic yard is 27 cubic feet; see{" "}

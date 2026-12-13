@@ -23,6 +23,28 @@ const TYPICAL: Record<(typeof SHAPE_ORDER)[number], string> = {
   circularSlab: "Round pads, hot-tub bases, circular patios",
 };
 
+/** Calculators grouped by the kind of pour. Plain anchor links, no client JavaScript. */
+const CATEGORIES = [
+  {
+    id: "flatwork",
+    name: "Slabs & flatwork",
+    text: "Patios, driveways, walkways, shed bases and other flat pours.",
+    slugs: ["concrete-slab"],
+  },
+  {
+    id: "foundations",
+    name: "Footings & piers",
+    text: "Strip footings, square pads, deck piers and Sonotube columns.",
+    slugs: ["concrete-footing", "concrete-column"],
+  },
+  {
+    id: "vertical",
+    name: "Walls & steps",
+    text: "Poured walls and solid steps, with or without a landing.",
+    slugs: ["concrete-wall", "concrete-steps"],
+  },
+];
+
 export default function CalculatorsIndexPage() {
   return (
     <>
@@ -34,8 +56,40 @@ export default function CalculatorsIndexPage() {
         illustration={<SlabIllustration />}
       />
       <div className="container-page py-12 sm:py-16">
-        <CalculatorCards />
-        <p className="mt-8 max-w-2xl text-muted">
+        <nav aria-label="Calculator categories">
+          <ul className="flex flex-wrap gap-2">
+            {CATEGORIES.map((c) => (
+              <li key={c.id}>
+                <a
+                  href={`#${c.id}`}
+                  className="inline-flex min-h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-accent-strong"
+                >
+                  {c.name}
+                </a>
+              </li>
+            ))}
+            <li>
+              <Link
+                href="/#calculator"
+                className="inline-flex min-h-10 items-center rounded-full border border-line bg-white px-4 text-sm font-semibold text-ink transition-colors hover:border-brand hover:text-accent-strong"
+              >
+                Circular slabs
+              </Link>
+            </li>
+          </ul>
+        </nav>
+        {CATEGORIES.map((c) => (
+          <section key={c.id} id={c.id} aria-labelledby={`${c.id}-title`} className="mt-12 scroll-mt-24">
+            <div className="mb-5 flex flex-wrap items-end justify-between gap-2 border-b border-line pb-3">
+              <h2 id={`${c.id}-title`} className="text-xl font-extrabold text-ink sm:text-2xl">
+                {c.name}
+              </h2>
+              <p className="text-sm text-muted">{c.text}</p>
+            </div>
+            <CalculatorCards slugs={c.slugs} />
+          </section>
+        ))}
+        <p className="mt-10 max-w-2xl text-muted">
           Pouring a circle, or want to switch between shapes?{" "}
           <Link href="/" className="font-medium text-accent-strong underline underline-offset-2">
             The main concrete calculator

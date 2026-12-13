@@ -14,9 +14,22 @@ const DESCRIPTION =
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, ogType: "article", absoluteTitle: true });
 
+/** Table of contents: ids match the H2s below. */
+const TOC = [
+  { id: "before-you-start", label: "Before you start" },
+  { id: "converting-inches-and-fractions", label: "Converting inches and fractions" },
+  { id: "measuring-a-slab-or-pad", label: "Measuring a slab or pad" },
+  { id: "measuring-footings", label: "Measuring footings" },
+  { id: "measuring-round-columns-tubes-and-post-holes", label: "Measuring round columns, tubes and post holes" },
+  { id: "measuring-walls", label: "Measuring walls" },
+  { id: "measuring-steps", label: "Measuring steps" },
+  { id: "after-measuring", label: "After measuring" },
+];
+
 export default function MeasureGuidePage() {
   return (
     <ContentPage
+      toc={TOC}
       eyebrow="Guide"
       illustration={<MeasureIllustration />}
       title="How to measure for concrete"
@@ -36,7 +49,7 @@ export default function MeasureGuidePage() {
         })}
       />
 
-      <h2>Before you start</h2>
+      <h2 id="before-you-start">Before you start</h2>
       <p>
         Measure what will actually be filled with concrete: the inside of the forms, the trench you dug, or the
         hole you bored. Plan dimensions are a starting point, but the ground and the forms decide how much concrete
@@ -47,7 +60,7 @@ export default function MeasureGuidePage() {
         from bad arithmetic.
       </p>
 
-      <h2>Converting inches and fractions</h2>
+      <h2 id="converting-inches-and-fractions">Converting inches and fractions</h2>
       <p>
         The calculator accepts decimals. Convert fractions of an inch by dividing: ¼ = 0.25, ½ = 0.5, ¾ = 0.75. So 3½
         in is 3.5 in. If you measured a long side as 12 ft 6 in, enter 12.5 ft (6 in ÷ 12 = 0.5 ft).
@@ -71,7 +84,7 @@ export default function MeasureGuidePage() {
         </table>
       </div>
 
-      <h2>Measuring a slab or pad</h2>
+      <h2 id="measuring-a-slab-or-pad">Measuring a slab or pad</h2>
       <ol>
         <li>Measure the inside length of the forms along both long sides. Use the larger number.</li>
         <li>Measure the inside width at both ends. Use the larger number.</li>
@@ -89,7 +102,7 @@ export default function MeasureGuidePage() {
         <Link href="/calculators/concrete-slab">concrete slab calculator</Link>.
       </p>
 
-      <h2>Measuring footings</h2>
+      <h2 id="measuring-footings">Measuring footings</h2>
       <ol>
         <li>
           For a continuous footing, measure each run along its centerline and add them together. Using the outside
@@ -103,7 +116,7 @@ export default function MeasureGuidePage() {
         <Link href="/calculators/concrete-footing">footing calculator</Link>.
       </p>
 
-      <h2>Measuring round columns, tubes and post holes</h2>
+      <h2 id="measuring-round-columns-tubes-and-post-holes">Measuring round columns, tubes and post holes</h2>
       <ol>
         <li>Use the inside diameter printed on the tube form, or measure across the hole at the top and near the bottom.</li>
         <li>Measure the full height that will be filled, including below grade.</li>
@@ -114,7 +127,7 @@ export default function MeasureGuidePage() {
         <Link href="/calculators/concrete-column">column calculator</Link> handles the math.
       </p>
 
-      <h2>Measuring walls</h2>
+      <h2 id="measuring-walls">Measuring walls</h2>
       <ol>
         <li>Measure the wall&apos;s length along its centerline.</li>
         <li>Measure height from the top of the footing to the top of the wall.</li>
@@ -125,7 +138,7 @@ export default function MeasureGuidePage() {
         openings.
       </p>
 
-      <h2>Measuring steps</h2>
+      <h2 id="measuring-steps">Measuring steps</h2>
       <ol>
         <li>Measure the total height from the ground to the top landing, then divide by the number of steps for the rise.</li>
         <li>Measure the tread depth (run) of one step.</li>
@@ -137,7 +150,7 @@ export default function MeasureGuidePage() {
         the ground.
       </p>
 
-      <h2>After measuring</h2>
+      <h2 id="after-measuring">After measuring</h2>
       <p>
         Enter your numbers in the <Link href="/">concrete calculator</Link>, keep a margin for waste, and confirm
         the order with your supplier. Our <Link href="/methodology">methodology page</Link> explains exactly how the

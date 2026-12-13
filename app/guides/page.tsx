@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { CubicYardIllustration, MeasureIllustration, TruckIllustration } from "@/components/illustrations/scenes";
@@ -28,8 +29,7 @@ const GUIDES = [
   },
 ];
 
-function GuideArt({ href }: { href: string }) {
-  const cls = "mx-auto h-36 w-auto";
+function GuideArt({ href, cls = "mx-auto h-36 w-auto" }: { href: string; cls?: string }) {
   if (href.includes("measure")) return <MeasureIllustration className={cls} />;
   if (href.includes("cubic")) return <CubicYardIllustration className={cls} />;
   return <TruckIllustration className={cls} />;
@@ -45,8 +45,31 @@ export default function GuidesIndexPage() {
         eyebrow="Guides"
       />
       <div className="container-page py-12 sm:py-16">
-        <ul className="grid gap-4 md:grid-cols-3">
-          {GUIDES.map((g) => (
+        {/* Featured guide: the one to read first */}
+        <Link
+          href={GUIDES[0].href}
+          className="card card-hover group grid overflow-hidden md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
+        >
+          <span className="flex items-center justify-center border-b border-line bg-cream px-8 py-6 md:border-b-0 md:border-r">
+            <GuideArt href={GUIDES[0].href} cls="h-52 w-auto" />
+          </span>
+          <span className="flex flex-col justify-center p-6 sm:p-8">
+            <span className="w-fit rounded-full bg-accent-soft px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-accent-strong">
+              Featured guide · start here
+            </span>
+            <span className="mt-4 text-2xl font-extrabold tracking-tight text-ink group-hover:text-accent-strong">
+              {GUIDES[0].title}
+            </span>
+            <span className="mt-2 text-muted">{GUIDES[0].summary}</span>
+            <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent" aria-hidden="true">
+              Read the guide
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </span>
+          </span>
+        </Link>
+
+        <ul className="mt-6 grid gap-4 md:grid-cols-2">
+          {GUIDES.slice(1).map((g) => (
             <li key={g.href}>
               <Link
                 href={g.href}

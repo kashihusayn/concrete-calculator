@@ -18,9 +18,19 @@ export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, p
 
 const THICKNESSES_IN = [3, 4, 5, 6, 8];
 
+/** Table of contents: ids match the H2s below. */
+const TOC = [
+  { id: "what-is-a-cubic-yard", label: "What is a cubic yard?" },
+  { id: "converting-to-cubic-yards", label: "Converting to cubic yards" },
+  { id: "how-much-area-does-one-cubic-yard-cover", label: "How much area does one cubic yard cover?" },
+  { id: "cubic-yards-and-bags", label: "Cubic yards and bags" },
+  { id: "ordering-in-yards", label: "Ordering in yards" },
+];
+
 export default function CubicYardsGuidePage() {
   return (
     <ContentPage
+      toc={TOC}
       eyebrow="Guide"
       illustration={<CubicYardIllustration />}
       title="Cubic yards explained"
@@ -40,7 +50,7 @@ export default function CubicYardsGuidePage() {
         })}
       />
 
-      <h2>What is a cubic yard?</h2>
+      <h2 id="what-is-a-cubic-yard">What is a cubic yard?</h2>
       <p>
         A cubic yard is the volume of a cube that measures 1 yard (3 ft) on every side. Because 3 × 3 × 3 = 27, one
         cubic yard holds exactly <strong>27 cubic feet</strong>. People often shorten it to “a yard” of concrete.
@@ -50,7 +60,7 @@ export default function CubicYardsGuidePage() {
         always needs a thickness as well as a length and width.
       </p>
 
-      <h2>Converting to cubic yards</h2>
+      <h2 id="converting-to-cubic-yards">Converting to cubic yards</h2>
       <ul>
         <li>
           <strong>From cubic feet:</strong> divide by 27. Example: 54 cu ft ÷ 27 = 2 cu yd.
@@ -71,7 +81,7 @@ export default function CubicYardsGuidePage() {
         0.3048 m. <SourceLink id="nist-b8" />
       </p>
 
-      <h2>How much area does one cubic yard cover?</h2>
+      <h2 id="how-much-area-does-one-cubic-yard-cover">How much area does one cubic yard cover?</h2>
       <p>
         Spread over a flat area, one cubic yard covers 27 ÷ thickness-in-feet square feet. That is useful for a
         quick sense of scale:
@@ -100,7 +110,7 @@ export default function CubicYardsGuidePage() {
         covers 10 m².
       </p>
 
-      <h2>Cubic yards and bags</h2>
+      <h2 id="cubic-yards-and-bags">Cubic yards and bags</h2>
       <p>
         Bagged mix is labeled by weight, but the data sheet also lists a yield in cubic feet. Divide 27 by that
         yield to see how many bags make a yard — for example, about 45 bags of 80 lb mix at roughly 0.60 cu ft each.{" "}
@@ -108,7 +118,7 @@ export default function CubicYardsGuidePage() {
         size it supports.
       </p>
 
-      <h2>Ordering in yards</h2>
+      <h2 id="ordering-in-yards">Ordering in yards</h2>
       <p>
         Ready-mix suppliers usually sell in set increments and may round your order. Give them your calculated
         volume, including your chosen margin, and ask how they handle partial yards. Our guide to{" "}

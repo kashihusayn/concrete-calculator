@@ -1,6 +1,5 @@
 import {
   ArrowRight,
-  BadgeCheck,
   BookOpen,
   BrickWall,
   Calculator as CalculatorIcon,
@@ -10,6 +9,7 @@ import {
   Footprints,
   Gift,
   Globe,
+  LayoutGrid,
   House,
   Layers,
   ListChecks,
@@ -17,9 +17,10 @@ import {
   Package,
   Ruler,
   ShieldCheck,
-  Truck,
-  UserX,
+  Smartphone,
+  Target,
   Warehouse,
+  Zap,
 } from "lucide-react";
 import Link from "next/link";
 import { Byline } from "@/components/Byline";
@@ -35,6 +36,9 @@ import {
   CubicYardIllustration,
   HeroIllustration,
   MeasureIllustration,
+  ProcessCalcArt,
+  ProcessMaterialsArt,
+  ProcessMeasureArt,
   SubgradeIllustration,
   TruckIllustration,
 } from "@/components/illustrations/scenes";
@@ -44,7 +48,6 @@ import { bagsNeeded } from "@/lib/bags";
 import { BAG_SIZES, CUBIC_FEET_PER_CUBIC_YARD, DEFAULT_WASTE_PERCENT } from "@/lib/concrete-constants";
 import { formatDate, formatNumber } from "@/lib/format";
 import { organizationJsonLd, pageMetadata, webApplicationJsonLd, websiteJsonLd } from "@/lib/seo";
-import { SHAPE_ORDER } from "@/lib/shapes";
 import { siteConfig } from "@/lib/site-config";
 
 const TITLE = "Concrete Calculator: Cubic Yards & Bags for Any Project";
@@ -56,18 +59,18 @@ const BAGS_80_PER_YARD = bag80 ? bagsNeeded(CUBIC_FEET_PER_CUBIC_YARD, bag80) : 
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/", absoluteTitle: true });
 
-const TRUST = [
-  { icon: Gift, label: "Free" },
-  { icon: UserX, label: "No sign-up" },
-  { icon: ShieldCheck, label: "Runs in your browser" },
-  { icon: BadgeCheck, label: "Sourced bag yields" },
+const HERO_BADGES = [
+  { icon: Zap, label: "Instant Results" },
+  { icon: Gift, label: "100% Free" },
+  { icon: Smartphone, label: "Works on All Devices" },
 ];
 
-/** Facts about the tool itself, derived from its configuration. */
-const STATS = [
-  { value: String(SHAPE_ORDER.length), label: "project shapes" },
-  { value: String(BAG_SIZES.length), label: "bag sizes" },
-  { value: "US + metric", label: "units" },
+/** Short feature strip under the hero. Every claim here is true of the tool. */
+const STRIP = [
+  { icon: Target, title: "Accurate Results", text: "Standard geometry and sourced bag yields" },
+  { icon: LayoutGrid, title: "Multiple Calculators", text: "Slabs, footings, columns, walls and steps" },
+  { icon: Smartphone, title: "Mobile Friendly", text: "Built for phones, tablets and desktops" },
+  { icon: ShieldCheck, title: "Privacy First", text: "Runs in your browser, nothing is stored" },
 ];
 
 const FEATURES = [
@@ -103,23 +106,26 @@ const FEATURES = [
   },
 ];
 
-const STEPS = [
+const PROCESS = [
   {
-    icon: Ruler,
-    title: "Measure",
-    text: "Measure the inside of your forms or the dug area. Thickness in inches, everything else in feet — or use metric.",
+    Art: ProcessMeasureArt,
+    title: "Enter Project Details",
+    text: "Measure the inside of your forms or the dug area, pick the shape, and type in length, width and thickness.",
   },
   {
-    icon: CalculatorIcon,
-    title: "Calculate",
-    text: "Pick the shape, enter the numbers and set your extra margin. You get cubic yards, cubic meters and bag counts, with the math shown.",
+    Art: ProcessCalcArt,
+    title: "Get Instant Calculation",
+    text: "The calculator works out the volume, adds your extra margin and shows the step-by-step math.",
   },
   {
-    icon: Truck,
-    title: "Order",
-    text: "Buy premix bags for small jobs or give the volume to a ready-mix supplier. Confirm yields and rounding with them first.",
+    Art: ProcessMaterialsArt,
+    title: "See Material Estimates",
+    text: "Get cubic yards, cubic meters and how many 40, 60 or 80 lb premix bags to buy, rounded up to whole bags.",
   },
 ];
+
+/** Bag sizes shown in the material estimates section. Yields come from BAG_SIZES (sourced). */
+const COMMON_BAGS = BAG_SIZES.filter((b) => ["80lb", "60lb", "40lb"].includes(b.id));
 
 /** Everyday projects mapped to the calculator or article that handles them. */
 const PROJECT_TYPES = [
@@ -186,54 +192,114 @@ export default function HomePage() {
           aria-hidden="true"
           className="pointer-events-none absolute -right-40 -top-40 size-[34rem] rounded-full bg-accent-soft blur-3xl"
         />
-        <div className="container-page relative grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-16 lg:py-20">
+        <div className="container-page relative grid items-center gap-12 pt-12 sm:pt-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)] lg:gap-16 lg:pt-20">
           <div>
-            <p className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white px-3 py-1 text-xs font-semibold text-accent-strong">
-              <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
-              Free · no sign-up · works on any device
-            </p>
-            <h1 className="mt-5 font-extrabold tracking-tight text-ink">
-              <span className="block text-lg font-bold text-accent sm:text-xl">Concrete Calculator</span>
-              <span className="mt-2 block text-[2.5rem] leading-[1.05] sm:text-5xl lg:text-[3.6rem]">
-                Calculate Your <span className="text-brand">Concrete</span> Needs
+            <h1 className="font-extrabold tracking-tight text-ink">
+              <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white px-3.5 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-accent-strong">
+                <span className="size-1.5 rounded-full bg-brand" aria-hidden="true" />
+                Free Concrete Calculator
+              </span>
+              <span className="mt-5 block text-[2.5rem] leading-[1.05] sm:text-5xl lg:text-[3.6rem]">
+                Calculate Your <span className="text-brand">Concrete Needs</span>
               </span>
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-              Use this free concrete calculator to find out how much concrete your project needs — in cubic yards,
-              cubic meters and premix bags — for slabs, footings, round columns, walls and steps.
+              Use this free concrete calculator to find out how much concrete you need for slabs, footings, columns,
+              walls and steps — in cubic yards, cubic meters and premix bags — quickly and accurately.
             </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#calculator" className="btn-primary h-12 px-6 text-base">
-                <CalculatorIcon className="size-5" aria-hidden="true" />
-                Open full calculator
-              </a>
-              <Link href="/calculators" className="btn-secondary h-12 px-6 text-base">
-                Browse calculators
-              </Link>
-            </div>
-            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
-              {TRUST.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex items-center gap-1.5">
+            <ul className="mt-7 flex flex-wrap gap-2.5">
+              {HERO_BADGES.map(({ icon: Icon, label }) => (
+                <li
+                  key={label}
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-sm font-semibold text-ink shadow-sm"
+                >
                   <Icon className="size-4 text-brand" aria-hidden="true" />
                   {label}
                 </li>
               ))}
             </ul>
-            <dl className="mt-8 grid max-w-md grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-white/80">
-              {STATS.map((s) => (
-                <div key={s.label} className="px-4 py-3">
-                  <dt className="sr-only">{s.label}</dt>
-                  <dd className="text-lg font-extrabold text-ink">{s.value}</dd>
-                  <dd className="text-xs text-muted">{s.label}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-6">
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href="#calculator" className="btn-primary h-12 px-6 text-base">
+                <CalculatorIcon className="size-5" aria-hidden="true" />
+                Start Calculating
+              </a>
+              <Link href="/calculators" className="btn-secondary h-12 px-6 text-base">
+                Browse Calculators
+              </Link>
+            </div>
+            <div className="mt-8">
               <Byline />
             </div>
           </div>
           <div id="quick-estimate" className="scroll-mt-24">
             <QuickEstimate />
+          </div>
+        </div>
+
+        {/* Three-step process */}
+        <div className="container-page relative pb-14 pt-14 sm:pb-20 lg:pt-20" id="how-it-works">
+          <h2 className="sr-only">How the concrete calculator works</h2>
+          <ol className="grid gap-5 md:grid-cols-3 md:gap-10">
+            {PROCESS.map(({ Art, title, text }, i) => (
+              <li key={title} className="relative">
+                <div className="card h-full overflow-hidden shadow-[0_1px_2px_rgb(15_28_58/0.04),0_12px_32px_-16px_rgb(15_28_58/0.18)]">
+                  <div className="relative border-b border-line bg-white px-6 pb-2 pt-4">
+                    <span className="absolute left-4 top-4 rounded-lg bg-navy px-2 py-1 text-xs font-extrabold text-white">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <Art className="mx-auto h-36 w-auto" />
+                  </div>
+                  <div className="p-5">
+                    <h3 className="text-lg font-bold text-ink">{title}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-muted">{text}</p>
+                  </div>
+                </div>
+                {i < PROCESS.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -right-8 top-1/2 z-10 hidden size-8 -translate-y-1/2 items-center justify-center rounded-full bg-brand text-white shadow-md md:flex"
+                  >
+                    <ArrowRight className="size-4" />
+                  </span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ---------- Feature strip ---------- */}
+      <section aria-label="Why it works" className="border-b border-line bg-white">
+        <ul className="container-page grid gap-6 py-8 sm:grid-cols-2 lg:grid-cols-4">
+          {STRIP.map(({ icon: Icon, title, text }) => (
+            <li key={title} className="flex items-start gap-3.5">
+              <span className="icon-tile size-11 shrink-0">
+                <Icon className="size-5" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="block font-bold text-ink">{title}</span>
+                <span className="mt-0.5 block text-sm text-muted">{text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* ---------- Full calculator ---------- */}
+      <section id="calculator" aria-labelledby="calculator-title" className="scroll-mt-20 border-b border-line bg-cream">
+        <div className="container-page py-14 sm:py-20">
+          <div className="max-w-2xl">
+            <p className="eyebrow">Full calculator</p>
+            <h2 id="calculator-title" className="mt-3 text-[1.75rem] font-extrabold leading-tight tracking-tight text-ink sm:text-[2.25rem]">
+              Concrete calculator for every shape
+            </h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted">
+              Add multiple identical pieces, set your own extra margin and, if you like, enter your supplier&apos;s
+              prices for a cost estimate.
+            </p>
+          </div>
+          <div className="mt-10">
+            <Calculator />
           </div>
         </div>
       </section>
@@ -281,48 +347,6 @@ export default function HomePage() {
         </div>
       </Section>
 
-      {/* ---------- How it works ---------- */}
-      <Section
-        id="steps"
-        eyebrow="How it works"
-        title="From tape measure to order in three steps"
-        intro="The same three steps work for a garden path, a shed base or a set of deck piers."
-      >
-        <ol className="mt-10 grid gap-5 md:grid-cols-3">
-          {STEPS.map(({ icon: Icon, title, text }, i) => (
-            <li key={title} className="card relative overflow-hidden p-6">
-              <span className="absolute right-5 top-4 text-5xl font-extrabold text-accent-soft" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span className="icon-tile relative">
-                <Icon className="size-5" aria-hidden="true" />
-              </span>
-              <h3 className="relative mt-4 text-lg font-bold text-ink">{title}</h3>
-              <p className="relative mt-2 text-sm leading-relaxed text-muted">{text}</p>
-            </li>
-          ))}
-        </ol>
-      </Section>
-
-      {/* ---------- Full calculator ---------- */}
-      <section id="calculator" aria-labelledby="calculator-title" className="scroll-mt-20 border-y border-line bg-cream">
-        <div className="container-page py-14 sm:py-20">
-          <div className="max-w-2xl">
-            <p className="eyebrow">Full calculator</p>
-            <h2 id="calculator-title" className="mt-3 text-[1.75rem] font-extrabold leading-tight tracking-tight text-ink sm:text-[2.25rem]">
-              Concrete calculator for every shape
-            </h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">
-              Add multiple identical pieces, set your own extra margin and, if you like, enter your supplier&apos;s
-              prices for a cost estimate.
-            </p>
-          </div>
-          <div className="mt-10">
-            <Calculator />
-          </div>
-        </div>
-      </section>
-
       {/* ---------- Project types ---------- */}
       <Section
         id="project-types"
@@ -345,6 +369,40 @@ export default function HomePage() {
             </li>
           ))}
         </ul>
+      </Section>
+
+      {/* ---------- Material estimates ---------- */}
+      <Section
+        id="material-estimates"
+        eyebrow="Concrete material estimates"
+        title="How many bags make a cubic yard?"
+        intro="Premix bags are sold by weight, but what counts is the volume they make once mixed. These counts use published manufacturer yields and are rounded up to whole bags."
+      >
+        <div className="mt-10 grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)]">
+          <ul className="grid gap-4 sm:grid-cols-3">
+            {COMMON_BAGS.map((bag) => (
+              <li key={bag.id} className="card relative overflow-hidden p-6">
+                <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-brand" />
+                <p className="text-sm font-semibold text-muted">{bag.label} bags</p>
+                <p className="mt-2 text-4xl font-extrabold tracking-tight text-ink">
+                  {bagsNeeded(CUBIC_FEET_PER_CUBIC_YARD, bag)}
+                </p>
+                <p className="text-sm text-muted">per cubic yard (27 cu ft)</p>
+                <p className="mt-4 border-t border-line pt-3 text-sm text-ink">
+                  Yield: <strong>{bag.publishedYield}</strong> per bag
+                </p>
+              </li>
+            ))}
+          </ul>
+          <div className="hidden lg:block">
+            <BagsIllustration className="mx-auto h-auto w-full max-w-xs" />
+          </div>
+        </div>
+        <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted">
+          Yields from the <SourceLink id="quikrete-1101" label="manufacturer data sheet" />. Other brands can differ,
+          so check your bag. This calculator estimates concrete volume and premix bags; it does not split a mix into
+          cement, sand and aggregate. See <Link href="/methodology#bag-yields" className="font-semibold text-accent hover:text-accent-strong">all bag sizes and sources</Link>.
+        </p>
       </Section>
 
       {/* ---------- Guides & blog ---------- */}
