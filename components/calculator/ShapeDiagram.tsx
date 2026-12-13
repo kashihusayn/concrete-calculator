@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { SHAPES } from "@/lib/shapes";
 import { unitFor } from "@/lib/units";
 import type { Shape, UnitSystem } from "@/types/concrete";
@@ -53,7 +54,7 @@ function Label({
   );
 }
 
-function Arrow({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: number }) {
+function Arrow({ m, x1, y1, x2, y2 }: { m: string; x1: number; y1: number; x2: number; y2: number }) {
   return (
     <line
       x1={x1}
@@ -62,8 +63,8 @@ function Arrow({ x1, y1, x2, y2 }: { x1: number; y1: number; x2: number; y2: num
       y2={y2}
       stroke={LABEL}
       strokeWidth="1"
-      markerStart="url(#dim-arrow)"
-      markerEnd="url(#dim-arrow)"
+      markerStart={`url(#${m})`}
+      markerEnd={`url(#${m})`}
     />
   );
 }
@@ -77,6 +78,8 @@ interface ShapeDiagramProps {
 
 /** Simple line drawing showing where each dimension is measured. */
 export function ShapeDiagram({ shape, unitSystem, compact = false }: ShapeDiagramProps) {
+  // Unique per instance: the diagram can appear twice on a page (mobile and desktop slots).
+  const markerId = `dim-arrow-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const def = SHAPES[shape];
 
   /** [name, "(unit)"] for a field, e.g. ["Thickness", "(in)"]. */
@@ -142,9 +145,9 @@ export function ShapeDiagram({ shape, unitSystem, compact = false }: ShapeDiagra
           </g>
           {show && (
             <>
-              <Arrow x1={86} y1={17} x2={154} y2={17} />
+              <Arrow m={markerId} x1={86} y1={17} x2={154} y2={17} />
               <Label x={120} y={11} lines={one("diameter")} />
-              <Arrow x1={166} y1={34} x2={166} y2={124} />
+              <Arrow m={markerId} x1={166} y1={34} x2={166} y2={124} />
               <Label x={172} y={76} lines={lbl("height")} anchor="start" />
             </>
           )}
@@ -160,7 +163,7 @@ export function ShapeDiagram({ shape, unitSystem, compact = false }: ShapeDiagra
           </g>
           {show && (
             <>
-              <Arrow x1={30} y1={70} x2={210} y2={70} />
+              <Arrow m={markerId} x1={30} y1={70} x2={210} y2={70} />
               <Label x={120} y={63} lines={one("diameter")} />
               <Label x={120} y={135} lines={one("thickness")} />
             </>
@@ -181,9 +184,9 @@ export function ShapeDiagram({ shape, unitSystem, compact = false }: ShapeDiagra
           <line x1="126" y1="56" x2="126" y2="128" stroke={STROKE} strokeWidth="0.75" strokeDasharray="3 3" />
           {show && (
             <>
-              <Arrow x1={54} y1={96} x2={90} y2={96} />
+              <Arrow m={markerId} x1={54} y1={96} x2={90} y2={96} />
               <Label x={72} y={90} lines={["Run"]} />
-              <Arrow x1={46} y1={104} x2={46} y2={128} />
+              <Arrow m={markerId} x1={46} y1={104} x2={46} y2={128} />
               <Label x={40} y={120} lines={["Rise"]} anchor="end" />
               <Label x={163} y={48} lines={["Platform (optional)"]} />
               <Label x={120} y={146} lines={[`Side view • width goes into the page (${unitSystem === "us" ? "ft" : "m"})`]} />
@@ -213,7 +216,7 @@ export function ShapeDiagram({ shape, unitSystem, compact = false }: ShapeDiagra
     >
       <defs>
         <marker
-          id="dim-arrow"
+          id={markerId}
           viewBox="0 0 10 10"
           refX="5"
           refY="5"

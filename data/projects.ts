@@ -11,13 +11,13 @@ export const PROJECTS: ProjectPage[] = [
     slug: "concrete-slab",
     shape: "slab",
     keyword: "concrete slab calculator",
-    metaTitle: "Concrete Slab Calculator: Cubic Yards & Bags for Pads and Patios",
+    metaTitle: "Concrete Slab Calculator: Cubic Yards & Bags for Patios",
     metaDescription:
-      "Calculate concrete for a slab, patio, shed pad or walkway. Enter length, width and thickness to get cubic yards, cubic meters and 40–80 lb bag counts.",
+      "Free concrete slab calculator for patios, shed pads and walkways. Enter length, width and thickness to get cubic yards, cubic meters and 40–80 lb bags.",
     h1: "Concrete Slab Calculator",
     breadcrumb: "Concrete Slab",
     lead:
-      "Work out how much concrete a rectangular slab needs — a patio, shed base, walkway, or equipment pad — in cubic yards, cubic meters and premix bags.",
+      "Use this concrete slab calculator to work out how much concrete a rectangular slab needs — a patio, shed base, walkway or equipment pad — in cubic yards, cubic meters and premix bags.",
     about: [
       "A slab is a flat, rectangular pour whose thickness is small compared to its length and width. Patios, shed pads, sidewalks, garage floors and air-conditioner pads are all slabs as far as volume is concerned.",
       "Because slabs are wide and thin, the thickness has the biggest effect on accuracy. Half an inch of extra depth across a large patio adds up quickly, so it is worth measuring thickness at several points inside the forms rather than relying on the nominal size of the form boards.",
@@ -138,11 +138,11 @@ export const PROJECTS: ProjectPage[] = [
     keyword: "concrete footing calculator",
     metaTitle: "Concrete Footing Calculator: Continuous and Pad Footings",
     metaDescription:
-      "Estimate concrete for continuous (strip) footings and square pad footings. Enter length, width and depth to get cubic yards and premix bag counts.",
+      "Free concrete footing calculator for continuous (strip) and square pad footings. Enter length, width and depth to get cubic yards and premix bag counts.",
     h1: "Concrete Footing Calculator",
     breadcrumb: "Concrete Footing",
     lead:
-      "Estimate the concrete for continuous strip footings under walls, or for individual square pad footings under posts and piers.",
+      "Use this concrete footing calculator to estimate the concrete for continuous strip footings under walls, or for individual square pad footings under posts and piers.",
     about: [
       "A footing spreads a load into the soil. For estimating, footings come in two common forms: continuous (strip) footings that run under a wall, and isolated pad footings that sit under a post, pier or column.",
       "Both are rectangular blocks, so the volume formula is the same as a slab. The difference is in how you measure: continuous footings are long and narrow, with width and depth usually given in inches, while pad footings are often repeated many times, so the quantity field does most of the work.",
@@ -348,11 +348,11 @@ export const PROJECTS: ProjectPage[] = [
     keyword: "concrete wall calculator",
     metaTitle: "Concrete Wall Calculator: Volume for Poured Walls",
     metaDescription:
-      "Estimate concrete for a poured wall from its length, height and thickness. Get cubic yards, cubic meters and bag counts, with worked examples.",
+      "Free concrete wall calculator: enter a poured wall's length, height and thickness to get cubic yards, cubic meters and bag counts, with worked examples.",
     h1: "Concrete Wall Calculator",
     breadcrumb: "Concrete Wall",
     lead:
-      "Estimate the concrete needed for a poured wall — a garden wall, a short knee wall or a foundation wall section — from its length, height and thickness.",
+      "Use this concrete wall calculator to estimate the concrete for a poured wall — a garden wall, a short knee wall or a foundation wall section — from its length, height and thickness.",
     about: [
       "A poured wall is a tall, thin rectangular block. The arithmetic is the same as a slab turned on its side, but the measurements are taken differently: height in feet, thickness in inches.",
       "Wall forms are under significant pressure from wet concrete. Forms that bow outward — even slightly over a long run — hold more concrete than the drawing suggests, which is why measuring the actual form spacing matters.",
@@ -452,11 +452,11 @@ export const PROJECTS: ProjectPage[] = [
     keyword: "concrete steps calculator",
     metaTitle: "Concrete Steps Calculator: Volume for Stairs and Landings",
     metaDescription:
-      "Calculate concrete for steps and stairs from the number of steps, rise, run and width, with an optional top platform. Get cubic yards and bag counts.",
+      "Free concrete steps calculator: enter the number of steps, rise, run and width, plus an optional top platform, to get cubic yards and premix bag counts.",
     h1: "Concrete Steps Calculator",
     breadcrumb: "Concrete Steps",
     lead:
-      "Estimate concrete for a set of solid steps, with or without a top platform or landing, from the rise, run, width and number of steps.",
+      "Use this concrete steps calculator to estimate concrete for a set of solid steps, with or without a top platform or landing, from the rise, run, width and number of steps.",
     about: [
       "Concrete steps look complicated, but they are a stack of rectangular blocks. This calculator treats each step as a solid block that runs all the way down to the ground: the bottom step is one rise tall, the next is two rises tall, and so on.",
       "That is the usual way to estimate solid steps that sit on grade. If your steps are built over a fill core, against an existing foundation, or as a sloped stair slab spanning between supports, the real volume will be lower and you should measure the actual shape instead.",

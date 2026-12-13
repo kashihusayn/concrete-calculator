@@ -8,9 +8,9 @@ import { pick } from "@/data/links";
 import { siteConfig } from "@/lib/site-config";
 
 const PATH = "/guides/how-to-measure-for-concrete";
-const TITLE = "How to Measure for Concrete: Slabs, Footings, Columns and Steps";
+const TITLE = "How to Measure for Concrete: Slabs, Footings & Steps";
 const DESCRIPTION =
-  "Step-by-step guide to measuring a concrete project before you order: forms, trenches, tube forms and steps, converting inches and fractions, and checking for square.";
+  "How to measure for concrete before you order: forms, trenches, tube forms and steps, converting inches and fractions, and checking a slab for square.";
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, ogType: "article", absoluteTitle: true });
 
@@ -20,7 +20,7 @@ export default function MeasureGuidePage() {
       eyebrow="Guide"
       illustration={<MeasureIllustration />}
       title="How to measure for concrete"
-      lead="Accurate measurements are the biggest factor in a good estimate. Here is how to measure each type of pour, and how to turn what you measure into numbers for the calculator."
+      lead="Accurate measurements are the biggest factor in a good estimate. Here is how to measure for concrete on each type of pour, and how to turn what you measure into numbers for the calculator."
       crumbs={[
         { name: "Guides", path: "/guides" },
         { name: "How to measure for concrete", path: PATH },

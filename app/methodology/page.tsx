@@ -7,10 +7,11 @@ import { JsonLd } from "@/components/JsonLd";
 import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 
 const DESCRIPTION =
-  "How the concrete calculator works: the volume formulas, exact unit conversion factors, bag yields and their manufacturer sources, rounding, and known limitations.";
+  "How the concrete calculator works: volume formulas, exact unit conversions, bag yields from manufacturer data sheets, rounding and known limitations.";
 
 export const metadata = pageMetadata({
-  title: "Methodology & Sources",
+  title: "Concrete Calculator Methodology & Sources",
+  absoluteTitle: true,
   description: DESCRIPTION,
   path: "/methodology",
 });
@@ -18,8 +19,9 @@ export const metadata = pageMetadata({
 export default function MethodologyPage() {
   return (
     <ContentPage
-      title="Methodology and sources"
-      lead="Exactly how the calculator turns your measurements into volumes and bag counts, and where every number comes from."
+      title="How Our Concrete Calculator Works"
+      eyebrow="Methodology and sources"
+      lead="Exactly how the concrete calculator turns your measurements into volumes and bag counts, and where every number comes from."
       crumbs={[{ name: "Methodology & Sources", path: "/methodology" }]}
       byline
     >

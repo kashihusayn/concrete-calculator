@@ -49,7 +49,7 @@ import { siteConfig } from "@/lib/site-config";
 
 const TITLE = "Concrete Calculator: Cubic Yards & Bags for Any Project";
 const DESCRIPTION =
-  "Free concrete calculator for slabs, footings, columns, walls and steps. Get cubic yards, cubic meters and how many 40, 60 or 80 lb bags you need, with the math shown.";
+  "Free concrete calculator for slabs, footings, columns, walls and steps. Get cubic yards, cubic meters and 40, 60 or 80 lb bag counts, with the math shown.";
 
 const bag80 = BAG_SIZES.find((b) => b.id === "80lb");
 const BAGS_80_PER_YARD = bag80 ? bagsNeeded(CUBIC_FEET_PER_CUBIC_YARD, bag80) : 0;

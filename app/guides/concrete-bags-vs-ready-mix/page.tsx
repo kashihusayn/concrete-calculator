@@ -13,7 +13,7 @@ import { siteConfig } from "@/lib/site-config";
 const PATH = "/guides/concrete-bags-vs-ready-mix";
 const TITLE = "Concrete Bags vs. Ready-Mix: Which Should You Use?";
 const DESCRIPTION =
-  "Compare bagged concrete mix and ready-mix delivery: how many bags a pour takes, the work involved, site access, timing, and how to compare costs with your own prices.";
+  "Compare bagged concrete mix and ready-mix delivery: how many bags a pour takes, the work involved, site access, timing, and how to compare costs.";
 
 export const metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: PATH, ogType: "article", absoluteTitle: true });
 

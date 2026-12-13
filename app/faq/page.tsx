@@ -9,7 +9,7 @@ import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { SHAPES } from "@/lib/shapes";
 
 const DESCRIPTION =
-  "Answers to common questions about estimating concrete: cubic yards, bags per yard, waste factor, metric units, bag yields, and project-specific questions.";
+  "Concrete calculator FAQ: cubic yards, bags per yard, waste factor, metric units, bag yields and project-specific questions about estimating concrete.";
 
 export const metadata = pageMetadata({
   title: "Concrete Calculator FAQ",
@@ -24,7 +24,8 @@ export default function FaqPage() {
     <>
       <JsonLd data={webPageJsonLd({ name: "Concrete calculator FAQ", description: DESCRIPTION, path: "/faq" })} />
       <PageHeader
-        title="Frequently asked questions"
+        title="Concrete Calculator FAQ"
+        eyebrow="Frequently asked questions"
         lead="Common questions about estimating concrete and using the concrete calculator, with links to the calculator for each project type."
         crumbs={[{ name: "FAQ", path: "/faq" }]}
         meta={<Byline />}

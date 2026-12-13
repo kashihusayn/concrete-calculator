@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata = pageMetadata({
   title: "Disclaimer",
   description:
-    "Concrete Calculator gives approximate material estimates for general information only — not engineering or building-code advice. Verify quantities before ordering.",
+    "Concrete Calculator gives approximate material estimates for general information only, not engineering or building-code advice. Verify before ordering.",
   path: "/disclaimer",
 });
 

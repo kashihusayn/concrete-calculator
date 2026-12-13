@@ -27,7 +27,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "How Much Concrete Do You Need for a Fence Post?",
     metaTitle: "How Much Concrete for a Fence Post? Bags per Hole",
     description:
-      "Work out the concrete for fence and deck post holes: the formula, a worked 4x4 example, a quick table by hole size, and how to round for a whole fence.",
+      "Work out the concrete for fence post and deck post holes: the formula, a worked 4x4 example, a quick table by hole size, and how to round for a whole fence.",
     excerpt: "The formula for post holes, a worked 4×4 example, a quick per-hole table, and why you should round for the whole fence at once.",
     category: "Posts & piers",
     published: "2026-12-13",
@@ -40,7 +40,7 @@ export const BLOG_POSTS: BlogPost[] = [
     title: "How Many Cubic Feet Are in a Bag of Concrete?",
     metaTitle: "How Many Cubic Feet in a Bag of Concrete? 40, 60 & 80 lb",
     description:
-      "An 80 lb bag of concrete makes about 0.6 cu ft, a 60 lb bag 0.45 cu ft and a 40 lb bag 0.3 cu ft. Yields and bags per yard for every common size, with sources.",
+      "An 80 lb bag of concrete makes about 0.6 cubic feet, a 60 lb bag 0.45 and a 40 lb bag 0.3. Yields and bags per yard for every common size, with sources.",
     excerpt: "Sourced yields for 40, 60, 80 and 90 lb bags (and 25 and 30 kg), plus how many bags make a cubic yard or a cubic meter.",
     category: "Bags & yields",
     published: "2026-12-13",

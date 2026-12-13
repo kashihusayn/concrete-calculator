@@ -6,7 +6,7 @@ import { siteConfig } from "@/lib/site-config";
 export const metadata = pageMetadata({
   title: "Terms and Conditions",
   description:
-    "Terms for using Concrete Calculator: estimates only, no warranty of accuracy, limits on liability for ordering decisions, acceptable use and intellectual property.",
+    "Terms for using Concrete Calculator: estimates only, no warranty of accuracy, limits on liability for ordering decisions, acceptable use and IP rights.",
   path: "/terms-and-conditions",
 });
 

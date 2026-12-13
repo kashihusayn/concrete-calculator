@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/site-config";
 
 const { author } = siteConfig;
 
-const DESCRIPTION = `${author.name} is the creator and editor of Concrete Calculator. Learn what he does on the site, how pages are researched and checked, and how to report an error.`;
+const DESCRIPTION = `${author.name} is the creator and editor of Concrete Calculator. Learn how pages on the site are researched and checked, and how to report an error.`;
 
 export const metadata = pageMetadata({
   title: `${author.name} — Creator and Editor`,

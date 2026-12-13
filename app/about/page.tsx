@@ -26,7 +26,7 @@ export default function AboutPage() {
         <Link href={siteConfig.author.path} rel="author">
           {siteConfig.author.name}
         </Link>
-        , who builds the calculator, writes the guides and project pages, and keeps the sources up to date. His{" "}
+        , who builds the calculator, writes the guides and project pages, and keeps the sources up to date. The{" "}
         <Link href={siteConfig.author.path}>author page</Link> explains the editorial standards every page follows.
       </p>
 

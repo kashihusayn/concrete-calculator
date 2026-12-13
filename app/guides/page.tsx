@@ -40,7 +40,7 @@ export default function GuidesIndexPage() {
     <>
       <PageHeader
         title="Concrete estimating guides"
-        lead="Short, practical guides to help you measure correctly and order the right amount."
+        lead="Short, practical guides to help you measure correctly and order the right amount of concrete."
         crumbs={[{ name: "Guides", path: "/guides" }]}
         eyebrow="Guides"
       />
@@ -63,6 +63,34 @@ export default function GuidesIndexPage() {
             </li>
           ))}
         </ul>
+
+        <div className="prose-content mt-16">
+          <h2>Where to start</h2>
+          <p>
+            Most concrete ordering mistakes come from one of three places: a measurement taken in the wrong spot, a
+            unit mix-up between inches and feet, or buying in the wrong form for the size of the job. The guides follow
+            that order:
+          </p>
+          <ol>
+            <li>
+              <Link href="/guides/how-to-measure-for-concrete">Measure</Link> the inside of your forms or the dug area,
+              and check the depth in several places.
+            </li>
+            <li>
+              <Link href="/guides/cubic-yards-explained">Convert</Link> your measurements to cubic feet and cubic
+              yards, the units bags and ready-mix are sold in.
+            </li>
+            <li>
+              <Link href="/guides/concrete-bags-vs-ready-mix">Decide how to buy</Link>: premix bags for small pours, or a
+              ready-mix delivery for larger ones.
+            </li>
+          </ol>
+          <p>
+            When you have your numbers, the <Link href="/">concrete calculator</Link> does the arithmetic for every
+            common shape. For quick answers to specific questions, see the <Link href="/faq">FAQ</Link> or the
+            worked examples on our <Link href="/blog">blog</Link>.
+          </p>
+        </div>
       </div>
     </>
   );
