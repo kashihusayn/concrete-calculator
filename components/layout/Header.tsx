@@ -29,7 +29,7 @@ export function Header() {
                 Calculators
                 <ChevronDown className="size-4 transition-transform group-focus-within:rotate-180 group-hover:rotate-180" aria-hidden="true" />
               </NavLink>
-              <div className="invisible absolute left-1/2 top-full z-50 w-[22rem] -translate-x-1/2 pt-4 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
+              <div className="invisible absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 pt-4 opacity-0 transition group-focus-within:visible group-focus-within:opacity-100 group-hover:visible group-hover:opacity-100">
                 <ul className="rounded-2xl border border-line bg-white p-2 shadow-xl shadow-navy/10">
                   {PROJECTS.map((p) => (
                     <li key={p.slug}>
@@ -37,8 +37,7 @@ export function Header() {
                         href={`/calculators/${p.slug}`}
                         className="block rounded-xl px-3 py-2.5 hover:bg-cream aria-[current=page]:bg-accent-soft"
                       >
-                        <span className="block text-sm font-semibold text-ink">{p.breadcrumb} calculator</span>
-                        <span className="mt-0.5 line-clamp-1 block text-xs text-muted">{p.lead}</span>
+                        <span className="block text-sm font-semibold text-ink">{p.breadcrumb} Calculator</span>
                       </NavLink>
                     </li>
                   ))}
