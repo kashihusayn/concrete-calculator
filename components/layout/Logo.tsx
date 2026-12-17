@@ -14,16 +14,28 @@ export function LogoMark({ size = 34 }: { size?: number }) {
   );
 }
 
+/**
+ * Stacked wordmark: the first word large in orange, the rest small and letter-spaced underneath.
+ * The orange is large bold text (over 18.66px), so it meets WCAG contrast for large text.
+ */
 export function Logo({ inverted = false }: { inverted?: boolean }) {
   const [first, ...rest] = siteConfig.name.split(" ");
   return (
-    <Link
-      href="/"
-      className={`flex items-center gap-2.5 text-[1.05rem] font-bold tracking-tight ${inverted ? "text-white" : "text-ink"}`}
-    >
-      <LogoMark />
-      <span>
-        {first} <span className={inverted ? "text-brand" : "text-accent"}>{rest.join(" ")}</span>
+    <Link href="/" aria-label={`${siteConfig.name} home`} className="flex items-center gap-3">
+      <LogoMark size={42} />
+      <span className="flex flex-col leading-none">
+        <span
+          className={`text-[1.35rem] font-extrabold uppercase tracking-tight ${
+            inverted ? "text-brand" : "bg-gradient-to-r from-accent to-brand bg-clip-text text-transparent"
+          }`}
+        >
+          {first}
+        </span>
+        <span
+          className={`mt-1 text-[0.68rem] font-bold uppercase tracking-[0.34em] ${inverted ? "text-slate-300" : "text-muted"}`}
+        >
+          {rest.join(" ")}
+        </span>
       </span>
     </Link>
   );

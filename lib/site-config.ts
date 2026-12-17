@@ -71,6 +71,7 @@ export const mainNav: NavLink[] = [
   { href: "/blog", label: "Blog" },
   { href: "/faq", label: "FAQ" },
   { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export const footerLegalLinks: NavLink[] = [
