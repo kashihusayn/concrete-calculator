@@ -7,10 +7,13 @@ const PROCESS: SceneName[] = ["process-measure", "process-calc", "process-materi
 
 /** Illustrations shown on each page, listed in the sitemap so image search can find them. */
 const PAGE_IMAGES: Record<string, SceneName[]> = {
-  "/": ["hero", ...PROCESS, "bags", "cubic-yard", "truck", "subgrade"],
+  "/": ["hero", ...PROCESS, "bags", "cubic-yard", "truck", "subgrade", "sonotubes", "slab", "column"],
   "/calculators": Object.values(PROJECT_SCENES),
   ...Object.fromEntries(
-    Object.entries(PROJECT_SCENES).map(([slug, scene]) => [`/calculators/${slug}`, [scene, ...PROCESS, "bags"]]),
+    Object.entries(PROJECT_SCENES).map(([slug, scene]) => [
+      `/calculators/${slug}`,
+      [scene, ...PROCESS, "bags", ...(slug === "concrete-column" ? (["sonotubes"] as const) : [])],
+    ]),
   ),
   "/guides": ["measure", "cubic-yard", "truck"],
   "/guides/how-to-measure-for-concrete": ["measure"],

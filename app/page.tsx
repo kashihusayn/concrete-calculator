@@ -346,6 +346,7 @@ export default function HomePage() {
           {BLOG_POSTS.slice(0, 3).map((post) => (
             <li key={post.slug}>
               <Link href={`/blog/${post.slug}`} className="card card-hover group flex h-full flex-col p-5">
+                <post.illustration className="mb-4 h-36 w-full object-contain" />
                 <span className="text-xs text-muted">
                   <span className="font-semibold text-accent">{post.category}</span> ·{" "}
                   <time dateTime={post.published}>{formatDate(post.published)}</time>

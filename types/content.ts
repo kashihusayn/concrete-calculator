@@ -69,7 +69,8 @@ export interface BlogPost {
   updated?: string;
   /** Internal links shown in the "Keep reading" block (keys of data/links.ts). */
   related: import("@/data/links").LinkKey[];
-  illustration: React.ComponentType<{ className?: string }>;
+  /** Picture for the post header and cards; can be linked and prioritised. */
+  illustration: React.ComponentType<import("@/components/illustrations/scenes").ArtProps>;
   Body: React.ComponentType;
   /** Table of contents; each id matches an H2 id in Body. */
   toc: TocItem[];

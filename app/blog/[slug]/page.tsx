@@ -8,7 +8,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { TableOfContents } from "@/components/TableOfContents";
 import { BLOG_POSTS, getPost } from "@/content/blog";
-import { pick } from "@/data/links";
+import { LINKS, pick } from "@/data/links";
 import { formatDate } from "@/lib/format";
 import { blogPostingJsonLd, pageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site-config";
@@ -68,7 +68,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
         lead={post.excerpt}
         crumbs={crumbs}
         meta={<Byline published={post.published} updated={post.updated} />}
-        illustration={<Art />}
+        illustration={<Art href={LINKS[post.related[0]].href} priority />}
       />
 
       <div className="container-page grid gap-12 py-12 sm:py-16 lg:grid-cols-[minmax(0,1fr)_18rem]">

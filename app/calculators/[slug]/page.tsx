@@ -8,7 +8,7 @@ import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { Byline } from "@/components/Byline";
-import { PROJECT_ILLUSTRATIONS } from "@/components/illustrations/scenes";
+import { PROJECT_ILLUSTRATIONS, SonotubesIllustration } from "@/components/illustrations/scenes";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { Section } from "@/components/Section";
 import { FeatureStrip } from "@/components/sections/FeatureStrip";
@@ -166,6 +166,21 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
         <p>
           More questions are answered on our <Link href="/faq">concrete estimating FAQ</Link>.
         </p>
+
+        {project.shape === "column" && (
+          <figure className="not-prose my-8 rounded-2xl border border-line bg-white p-5 text-center">
+            <SonotubesIllustration
+              href="/blog/how-many-bags-of-concrete-for-a-sonotube"
+              className="mx-auto h-auto w-full max-w-md"
+            />
+            <figcaption className="mt-3 text-sm text-muted">
+              Bag counts for 6, 8, 10 and 12 inch tubes:{" "}
+              <Link href="/blog/how-many-bags-of-concrete-for-a-sonotube" className="font-semibold text-accent-strong underline underline-offset-2">
+                how many bags of concrete for a Sonotube
+              </Link>
+            </figcaption>
+          </figure>
+        )}
 
         <h2>Next step</h2>
         <p>
