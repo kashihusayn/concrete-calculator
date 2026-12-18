@@ -36,7 +36,7 @@ export default function NotFound() {
         ))}
       </ul>
       </div>
-      <ConeIllustration className="mx-auto hidden h-auto w-64 md:block" />
+      <ConeIllustration href="/" className="mx-auto hidden h-auto w-64 md:block" />
     </div>
   );
 }

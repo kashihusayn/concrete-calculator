@@ -1,33 +1,56 @@
-import * as D from "./drawings";
-
-type Drawing = (props: { className?: string }) => React.ReactElement;
-
 /**
- * Every illustration, keyed by the file name it is served under
- * (/illustrations/<name>.svg). Width and height match each drawing's viewBox
- * so the browser reserves the right space before the file loads.
+ * Every illustration on the site, keyed by name. Files live in
+ * public/images/illustrations/<name>.webp. Width and height are the file's real
+ * pixel size, so the browser reserves the right space before it loads.
+ * Alt text describes the picture itself, for screen readers and image search.
  */
 export const SCENES = {
-  hero: { Drawing: D.HeroIllustration, width: 560, height: 410 },
-  slab: { Drawing: D.SlabIllustration, width: 480, height: 330 },
-  footing: { Drawing: D.FootingIllustration, width: 480, height: 300 },
-  column: { Drawing: D.ColumnIllustration, width: 480, height: 290 },
-  wall: { Drawing: D.WallIllustration, width: 480, height: 310 },
-  steps: { Drawing: D.StepsIllustration, width: 480, height: 320 },
-  "cubic-yard": { Drawing: D.CubicYardIllustration, width: 400, height: 300 },
-  measure: { Drawing: D.MeasureIllustration, width: 480, height: 260 },
-  bags: { Drawing: D.BagsIllustration, width: 240, height: 170 },
-  truck: { Drawing: D.TruckIllustration, width: 260, height: 170 },
-  subgrade: {
-    Drawing: D.SubgradeIllustration,
-    width: 520,
-    height: 220,
-    alt: "Cross-section of a slab: a low spot in the base and a bowed form both hold extra concrete.",
+  hero: {
+    width: 1000,
+    height: 618,
+    alt: "Concrete slab poured in wooden forms, with cement bags, a wheelbarrow of concrete and a tape measure",
   },
-  cone: { Drawing: D.ConeIllustration, width: 200, height: 200 },
-  "process-measure": { Drawing: D.ProcessMeasureArt, width: 240, height: 160 },
-  "process-calc": { Drawing: D.ProcessCalcArt, width: 240, height: 160 },
-  "process-materials": { Drawing: D.ProcessMaterialsArt, width: 240, height: 160 },
-} satisfies Record<string, { Drawing: Drawing; width: number; height: number; alt?: string }>;
+  "process-measure": { width: 440, height: 323, alt: "Empty wooden slab form with length and width dimension arrows" },
+  "process-calc": { width: 436, height: 317, alt: "Calculator next to a small orange concrete mixer" },
+  "process-materials": {
+    width: 468,
+    height: 316,
+    alt: "Cement bags, a sand pile, a gravel pile and concrete blocks",
+  },
+  slab: { width: 660, height: 385, alt: "Concrete patio slab poured in wooden forms next to a house" },
+  footing: {
+    width: 635,
+    height: 375,
+    alt: "Cross-section of a concrete strip footing in a trench with a block wall on top, showing width and depth",
+  },
+  column: { width: 700, height: 345, alt: "Three round concrete piers in cardboard tube forms supporting a wooden beam" },
+  wall: { width: 716, height: 314, alt: "Poured concrete wall between braced wooden forms" },
+  steps: { width: 760, height: 308, alt: "Three solid concrete entry steps leading up to a front door" },
+  "cubic-yard": {
+    width: 442,
+    height: 408,
+    alt: "One cubic yard shown as a cube made of 27 smaller cubes, three on each side",
+  },
+  measure: { width: 760, height: 351, alt: "Tape measure stretched across the inside of a wooden concrete form" },
+  bags: { width: 495, height: 305, alt: "Stacked bags of premix concrete" },
+  truck: { width: 523, height: 308, alt: "Ready-mix concrete truck with an orange drum" },
+  subgrade: {
+    width: 989,
+    height: 285,
+    alt: "Cross-section of a slab where a low spot in the gravel base and a bowed form board both hold extra concrete",
+  },
+  cone: { width: 510, height: 395, alt: "Concrete slump test cone next to a pile of wet concrete" },
+} satisfies Record<string, { width: number; height: number; alt: string }>;
 
 export type SceneName = keyof typeof SCENES;
+
+export const sceneSrc = (name: SceneName) => `/images/illustrations/${name}.webp`;
+
+/** The illustration for each project calculator page, by slug. */
+export const PROJECT_SCENES: Record<string, SceneName> = {
+  "concrete-slab": "slab",
+  "concrete-footing": "footing",
+  "concrete-column": "column",
+  "concrete-wall": "wall",
+  "concrete-steps": "steps",
+};

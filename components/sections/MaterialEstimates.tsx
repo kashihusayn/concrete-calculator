@@ -28,7 +28,7 @@ export function MaterialEstimates() {
           ))}
         </ul>
         <div className="hidden lg:block">
-          <BagsIllustration className="mx-auto h-auto w-full max-w-xs" />
+          <BagsIllustration href="/blog/how-many-cubic-feet-in-a-bag-of-concrete" className="mx-auto h-auto w-full max-w-xs" />
         </div>
       </div>
       <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted">

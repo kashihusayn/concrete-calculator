@@ -1,30 +1,40 @@
-import { SCENES, type SceneName } from "./registry";
+import Link from "next/link";
+import { SCENES, sceneSrc, type SceneName } from "./registry";
 
-type ArtProps = { className?: string };
+export type ArtProps = {
+  className?: string;
+  /** Wrap the picture in an internal link. */
+  href?: string;
+  /** Load immediately with high priority (for pictures at the top of a page). */
+  priority?: boolean;
+};
 
-/**
- * Shows an illustration as a static, cacheable SVG file instead of inline markup.
- * This keeps hundreds of decorative SVG nodes out of the page's HTML and React
- * payload. Images are decorative (empty alt) unless the drawing carries information.
- */
-export function SceneImage({ name, className = "h-auto w-full" }: ArtProps & { name: SceneName }) {
-  const scene: { width: number; height: number; alt?: string } = SCENES[name];
-  return (
-    // eslint-disable-next-line @next/next/no-img-element -- static SVG; next/image adds nothing for vector files
+/** Shows one of the site illustrations as an optimized WebP image, optionally linked. */
+export function SceneImage({ name, className = "h-auto w-full", href, priority = false }: ArtProps & { name: SceneName }) {
+  const scene = SCENES[name];
+  const img = (
+    // eslint-disable-next-line @next/next/no-img-element -- pre-sized WebP files; next/image's optimizer is not needed
     <img
-      src={`/illustrations/${name}.svg`}
+      src={sceneSrc(name)}
       width={scene.width}
       height={scene.height}
-      alt={scene.alt ?? ""}
-      loading="lazy"
+      alt={scene.alt}
+      loading={priority ? "eager" : "lazy"}
+      fetchPriority={priority ? "high" : undefined}
       decoding="async"
       className={className}
     />
   );
+  if (!href) return img;
+  return (
+    <Link href={href} className="block rounded-2xl transition-transform hover:scale-[1.02] motion-reduce:transition-none">
+      {img}
+    </Link>
+  );
 }
 
 const art = (name: SceneName) => {
-  const Art = ({ className }: ArtProps) => <SceneImage name={name} className={className} />;
+  const Art = (props: ArtProps) => <SceneImage name={name} {...props} />;
   Art.displayName = `Scene(${name})`;
   return Art;
 };
@@ -52,3 +62,4 @@ export const PROJECT_ILLUSTRATIONS: Record<string, (props: ArtProps) => React.Re
   "concrete-wall": WallIllustration,
   "concrete-steps": StepsIllustration,
 };
+

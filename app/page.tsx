@@ -271,7 +271,7 @@ export default function HomePage() {
             ))}
           </ul>
           <div className="hidden lg:block">
-            <HeroIllustration />
+            <HeroIllustration href="/calculators" />
           </div>
         </div>
       </Section>
@@ -535,7 +535,7 @@ export default function HomePage() {
             </table>
           </div>
           <figure>
-            <CubicYardIllustration className="mx-auto h-auto w-full max-w-sm" />
+            <CubicYardIllustration href="/guides/cubic-yards-explained" className="mx-auto h-auto w-full max-w-sm" />
             <figcaption>One cubic yard is a 3 × 3 × 3 ft cube: 27 cubic feet.</figcaption>
           </figure>
           <p>
@@ -587,14 +587,14 @@ export default function HomePage() {
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="card p-5">
-              <BagsIllustration className="mx-auto h-32 w-auto" />
+              <BagsIllustration href="/guides/concrete-bags-vs-ready-mix" className="mx-auto h-32 w-auto" />
               <p className="mt-3 font-semibold text-ink">Premix bags</p>
               <p className="mt-1 text-sm text-muted">
                 Buy exactly what you need and mix on site. Practical for small pours.
               </p>
             </div>
             <div className="card p-5">
-              <TruckIllustration className="mx-auto h-32 w-auto" />
+              <TruckIllustration href="/guides/concrete-bags-vs-ready-mix" className="mx-auto h-32 w-auto" />
               <p className="mt-3 font-semibold text-ink">Ready-mix delivery</p>
               <p className="mt-1 text-sm text-muted">
                 Arrives mixed and ready to place. Suits larger pours done in one go.

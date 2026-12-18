@@ -18,7 +18,7 @@ export function CalculatorCards({ exclude, slugs }: { exclude?: string; slugs?: 
             className="card card-hover group flex h-full flex-col gap-3 overflow-hidden p-5"
           >
             <span className="-mx-5 -mt-5 mb-1 block border-b border-line bg-cream px-6 pt-3">
-              {Art ? <Art className="h-36 w-full" /> : <ShapeDiagram shape={p.shape} unitSystem="us" compact />}
+              {Art ? <Art className="h-36 w-full object-contain" /> : <ShapeDiagram shape={p.shape} unitSystem="us" compact />}
             </span>
             <span className="flex items-center justify-between gap-2 text-lg font-bold text-ink">
               {p.h1}
