@@ -26,11 +26,18 @@ export const siteConfig = {
   /** Search-engine ownership tokens (public by design; shown in a meta tag). */
   verification: { google: "XV-vzQfX6LLQFwCxitpUFY3ZLoXiLOd3etdlPezSjnQ" },
   /**
-   * The site's own public social profiles, shown as icons in the footer.
-   * Leave empty until real profiles exist; nothing is rendered for an empty list.
-   * Example: { network: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/company/..." }
+   * The site's own social profiles, shown as icons in the footer.
+   * Paste each profile URL into href when it exists. An empty href shows the icon
+   * without a link (no broken "#" links), and it is left out of structured data.
    */
-  social: [] as { network: "x" | "facebook" | "linkedin" | "youtube" | "instagram" | "pinterest"; label: string; href: string }[],
+  social: [
+    { network: "facebook", label: "Facebook", href: "" },
+    { network: "instagram", label: "Instagram", href: "" },
+    { network: "x", label: "X (Twitter)", href: "" },
+    { network: "pinterest", label: "Pinterest", href: "" },
+    { network: "youtube", label: "YouTube", href: "" },
+    { network: "linkedin", label: "LinkedIn", href: "" },
+  ] as { network: "x" | "facebook" | "linkedin" | "youtube" | "instagram" | "pinterest"; label: string; href: string }[],
   analytics: { enabled: false },
   marketing: { enabled: false },
   /**

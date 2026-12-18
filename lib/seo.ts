@@ -96,14 +96,18 @@ export function authorPerson() {
   };
 }
 
+const socialProfiles = () => siteConfig.social.map((p) => p.href).filter(Boolean);
+
 function publisherOrg() {
   return {
     "@type": "Organization",
     "@id": `${absoluteUrl("/")}#organization`,
     name: siteConfig.name,
     url: absoluteUrl("/"),
-    logo: { "@type": "ImageObject", url: absoluteUrl("/icon.svg") },
+    logo: { "@type": "ImageObject", url: absoluteUrl("/icon.png"), width: 192, height: 192 },
     founder: authorPerson(),
+    // Only real profile URLs; icons without a link are not claimed here.
+    ...(socialProfiles().length ? { sameAs: socialProfiles() } : {}),
   };
 }
 

@@ -91,27 +91,45 @@ const SOCIAL_ICONS: Record<(typeof siteConfig.social)[number]["network"], React.
   ),
 };
 
+const SOCIAL_ICON_CLASS =
+  "grid size-10 place-items-center rounded-full border border-line bg-white text-ink transition-colors";
+
 function SocialLinks() {
   if (siteConfig.social.length === 0) return null;
   return (
     <ul className="mt-6 flex flex-wrap gap-2.5" aria-label="Social media">
-      {siteConfig.social.map((s) => (
-        <li key={s.href}>
-          <a
-            href={s.href}
-            target="_blank"
-            rel="noopener noreferrer me"
-            className="grid size-10 place-items-center rounded-full border border-line bg-white text-ink transition-colors hover:border-brand hover:bg-brand hover:text-white"
-          >
-            <svg viewBox="0 0 24 24" className="size-[1.1rem]" fill="currentColor" aria-hidden="true">
-              {SOCIAL_ICONS[s.network]}
-            </svg>
-            <span className="sr-only">
-              {siteConfig.name} on {s.label} (opens in a new tab)
-            </span>
-          </a>
-        </li>
-      ))}
+      {siteConfig.social.map((s) => {
+        const icon = (
+          <svg viewBox="0 0 24 24" className="size-[1.1rem]" fill="currentColor" aria-hidden="true">
+            {SOCIAL_ICONS[s.network]}
+          </svg>
+        );
+        // No profile URL yet: show the icon only, without a link, and hide it from screen readers.
+        if (!s.href) {
+          return (
+            <li key={s.network} aria-hidden="true">
+              <span className={SOCIAL_ICON_CLASS} title={s.label}>
+                {icon}
+              </span>
+            </li>
+          );
+        }
+        return (
+          <li key={s.network}>
+            <a
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer me"
+              className={`${SOCIAL_ICON_CLASS} hover:border-brand hover:bg-brand hover:text-white`}
+            >
+              {icon}
+              <span className="sr-only">
+                {siteConfig.name} on {s.label} (opens in a new tab)
+              </span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   );
 }
