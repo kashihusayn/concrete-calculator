@@ -32,7 +32,7 @@ export const siteConfig = {
    */
   social: [
     { network: "facebook", label: "Facebook", href: "" },
-    { network: "instagram", label: "Instagram", href: "" },
+    { network: "instagram", label: "Instagram", href: "https://www.instagram.com/concrete_calculator/" },
     { network: "x", label: "X (Twitter)", href: "" },
     { network: "pinterest", label: "Pinterest", href: "" },
     { network: "youtube", label: "YouTube", href: "" },
