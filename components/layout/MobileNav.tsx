@@ -31,7 +31,7 @@ export function MobileNav() {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="absolute inset-x-0 top-16 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-white shadow-xl shadow-navy/10"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto border-b border-line bg-white shadow-xl shadow-navy/10 group-data-[scrolled=true]/header:mt-2 group-data-[scrolled=true]/header:rounded-2xl group-data-[scrolled=true]/header:border"
           onKeyDown={(e) => e.key === "Escape" && close()}
         >
           <div className="container-page grid gap-6 py-5 text-[0.95rem]">
