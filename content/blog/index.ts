@@ -3,12 +3,27 @@ import type { BlogPost } from "@/types/content";
 import BagsFor10x10, { toc as bagsFor10x10Toc } from "./bags-for-10x10-slab";
 import CubicFeetPerBag, { toc as cubicFeetPerBagToc } from "./cubic-feet-per-bag";
 import FencePost, { toc as fencePostToc } from "./fence-post";
+import SonotubeBags, { toc as sonotubeBagsToc } from "./sonotube-bags";
 
 /**
  * Blog posts, newest first. To add a post: write a Body component in this folder,
  * add an entry here, and every route, sitemap entry and link updates automatically.
  */
 export const BLOG_POSTS: BlogPost[] = [
+  {
+    slug: "how-many-bags-of-concrete-for-a-sonotube",
+    title: "How Many Bags of Concrete for a Sonotube? 8, 10 and 12 Inch Tubes",
+    metaTitle: "How Many Bags of Concrete for a Sonotube? 8, 10 & 12 in",
+    description:
+      "A 4 ft Sonotube takes 3 bags of 80 lb concrete at 8 in, 4 bags at 10 in and 6 at 12 in, with 10% extra. Bag tables for every tube size, with the math.",
+    excerpt: "Bag counts for 6, 8, 10 and 12 inch tube forms at 2, 3 and 4 feet long, in 40, 60 and 80 lb bags, with the math shown.",
+    category: "Posts & piers",
+    published: "2026-12-18",
+    related: ["column", "fencePost", "bagsVsReadyMix"],
+    illustration: ColumnIllustration,
+    Body: SonotubeBags,
+    toc: sonotubeBagsToc,
+  },
   {
     slug: "how-many-bags-of-concrete-for-a-10x10-slab",
     title: "How Many Bags of Concrete for a 10×10 Slab?",
@@ -32,7 +47,7 @@ export const BLOG_POSTS: BlogPost[] = [
     excerpt: "The formula for post holes, a worked 4×4 example, a quick per-hole table, and why you should round for the whole fence at once.",
     category: "Posts & piers",
     published: "2026-12-13",
-    related: ["column", "measure", "home"],
+    related: ["column", "sonotubeBags", "measure"],
     illustration: ColumnIllustration,
     Body: FencePost,
     toc: fencePostToc,

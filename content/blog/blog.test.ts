@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { formatNumber } from "@/lib/format";
 import { BLOG_POSTS } from "./index";
-import { bag, bagsPerCubicYard, postHole, POST_ACTUAL_IN, slab10x10 } from "./math";
+import { bag, bagsPerCubicYard, postHole, POST_ACTUAL_IN, slab10x10, tube } from "./math";
 
 describe("blog posts", () => {
   it("have a table of contents that matches every H2 in the body", () => {
@@ -44,6 +44,15 @@ describe("figures quoted in post metadata match the calculator", () => {
     const desc = BLOG_POSTS.find((p) => p.slug === "how-many-bags-of-concrete-for-a-10x10-slab")!.description;
     expect(desc).toContain("33.33 cu ft");
     expect(desc).toContain("62 bags of 80 lb");
+  });
+
+  it("sonotube bag counts", () => {
+    expect(tube(8, 4).bags["80lb"]).toBe(3);
+    expect(tube(10, 4).bags["80lb"]).toBe(4);
+    expect(tube(12, 4).bags["80lb"]).toBe(6);
+    expect(tube(10, 4).cuFt).toBeCloseTo(Math.PI * (5 / 12) ** 2 * 4, 10);
+    const desc = BLOG_POSTS.find((p) => p.slug === "how-many-bags-of-concrete-for-a-sonotube")!.description;
+    expect(desc).toContain("3 bags of 80 lb concrete at 8 in, 4 bags at 10 in and 6 at 12 in");
   });
 
   it("bag yields", () => {

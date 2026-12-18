@@ -174,7 +174,7 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
           <Link href="/guides/concrete-bags-vs-ready-mix">bags versus ready-mix</Link>. For how the numbers are
           produced, see our <Link href="/methodology">methodology and sources</Link>.
         </p>
-        <RelatedLinks title="Guides for this project" links={pick(...PROJECT_GUIDES)} />
+        <RelatedLinks title="Guides for this project" links={pick(...(project.shape === "column" ? (["sonotubeBags", "fencePost"] as const) : []), ...PROJECT_GUIDES)} />
       </TocLayout>
 
       <Section

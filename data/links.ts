@@ -35,6 +35,16 @@ export const LINKS = {
     title: "Concrete steps calculator",
     description: "Solid steps with an optional top landing.",
   },
+  sonotubeBags: {
+    href: "/blog/how-many-bags-of-concrete-for-a-sonotube",
+    title: "How many bags for a Sonotube?",
+    description: "Bag counts for 6, 8, 10 and 12 inch tube forms, with the math.",
+  },
+  fencePost: {
+    href: "/blog/how-much-concrete-for-a-fence-post",
+    title: "How much concrete for a fence post?",
+    description: "Concrete per post hole, with the post subtracted.",
+  },
   measure: {
     href: "/guides/how-to-measure-for-concrete",
     title: "How to measure for concrete",

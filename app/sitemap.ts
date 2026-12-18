@@ -18,6 +18,7 @@ const PAGE_IMAGES: Record<string, SceneName[]> = {
   "/guides/concrete-bags-vs-ready-mix": ["truck"],
   "/blog": ["bags", "slab", "column"],
   "/blog/how-many-bags-of-concrete-for-a-10x10-slab": ["slab"],
+  "/blog/how-many-bags-of-concrete-for-a-sonotube": ["column"],
   "/blog/how-much-concrete-for-a-fence-post": ["column"],
   "/blog/how-many-cubic-feet-in-a-bag-of-concrete": ["bags"],
   "/about": ["hero"],

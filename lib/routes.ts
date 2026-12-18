@@ -14,7 +14,7 @@ export interface SitemapRoute {
  * page, add it here too (a unit test checks the list against app/ routes).
  */
 /** Date of the last substantive content change to the main pages (ISO). */
-const CONTENT_UPDATED = "2026-12-14";
+const CONTENT_UPDATED = "2026-12-18";
 
 export const INDEXABLE_ROUTES: SitemapRoute[] = [
   { path: "/", priority: 1, changeFrequency: "monthly", lastModified: CONTENT_UPDATED },

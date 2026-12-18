@@ -138,6 +138,10 @@ export default function Body() {
         higher than the figures here, which you can treat as part of your margin. Fast-setting post mixes can have
         different yields from standard mix, so check the bag before you convert to bag counts.
       </p>
+      <p>
+        Pouring piers in cardboard tube forms instead? See{" "}
+        <Link href="/blog/how-many-bags-of-concrete-for-a-sonotube">how many bags of concrete a Sonotube takes</Link>.
+      </p>
     </>
   );
 }

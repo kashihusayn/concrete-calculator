@@ -56,3 +56,18 @@ export function bagsPerCubicMeter(b: BagSize): number {
 }
 
 export { bagsNeeded, withWaste, DEFAULT_WASTE_PERCENT };
+
+/** Concrete inside one round tube form (inside diameter in inches, poured length in feet). */
+export function tube(diameterIn: number, lengthFt: number, wastePercent = DEFAULT_WASTE_PERCENT) {
+  const cuFt = cylinderVolume(diameterIn / 12, lengthFt);
+  const withExtra = withWaste(cuFt, wastePercent);
+  return {
+    cuFt,
+    withExtra,
+    bags: {
+      "80lb": bagsNeeded(withExtra, bag("80lb")),
+      "60lb": bagsNeeded(withExtra, bag("60lb")),
+      "40lb": bagsNeeded(withExtra, bag("40lb")),
+    },
+  };
+}
