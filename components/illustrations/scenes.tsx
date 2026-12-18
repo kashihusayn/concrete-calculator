@@ -51,6 +51,7 @@ export const BagsIllustration = art("bags");
 export const TruckIllustration = art("truck");
 export const SubgradeIllustration = art("subgrade");
 export const ConeIllustration = art("cone");
+export const SonotubesIllustration = art("sonotubes");
 export const ProcessMeasureArt = art("process-measure");
 export const ProcessCalcArt = art("process-calc");
 export const ProcessMaterialsArt = art("process-materials");

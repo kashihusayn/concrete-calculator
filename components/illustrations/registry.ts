@@ -40,6 +40,11 @@ export const SCENES = {
     alt: "Cross-section of a slab where a low spot in the gravel base and a bowed form board both hold extra concrete",
   },
   cone: { width: 510, height: 395, alt: "Concrete slump test cone next to a pile of wet concrete" },
+  sonotubes: {
+    width: 760,
+    height: 487,
+    alt: "Three Sonotube tube forms of different diameters filled with concrete, a tape measure and a stack of concrete mix bags",
+  },
 } satisfies Record<string, { width: number; height: number; alt: string }>;
 
 export type SceneName = keyof typeof SCENES;

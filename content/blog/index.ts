@@ -1,4 +1,9 @@
-import { BagsIllustration, ColumnIllustration, SlabIllustration } from "@/components/illustrations/scenes";
+import {
+  BagsIllustration,
+  ColumnIllustration,
+  SlabIllustration,
+  SonotubesIllustration,
+} from "@/components/illustrations/scenes";
 import type { BlogPost } from "@/types/content";
 import BagsFor10x10, { toc as bagsFor10x10Toc } from "./bags-for-10x10-slab";
 import CubicFeetPerBag, { toc as cubicFeetPerBagToc } from "./cubic-feet-per-bag";
@@ -20,7 +25,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Posts & piers",
     published: "2026-12-18",
     related: ["column", "fencePost", "bagsVsReadyMix"],
-    illustration: ColumnIllustration,
+    illustration: SonotubesIllustration,
     Body: SonotubeBags,
     toc: sonotubeBagsToc,
   },
