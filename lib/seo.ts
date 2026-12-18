@@ -111,10 +111,24 @@ function publisherOrg() {
   };
 }
 
-export function webPageJsonLd({ name, description, path }: { name: string; description: string; path: string }) {
+export function webPageJsonLd({
+  name,
+  description,
+  path,
+  type = "WebPage",
+  items,
+}: {
+  name: string;
+  description: string;
+  path: string;
+  /** A WebPage subtype that describes the page, such as CollectionPage, AboutPage or ContactPage. */
+  type?: "WebPage" | "CollectionPage" | "AboutPage" | "ContactPage";
+  /** Pages this page lists, published as an ItemList. */
+  items?: { name: string; path: string }[];
+}) {
   return {
     "@context": "https://schema.org",
-    "@type": "WebPage",
+    "@type": type,
     name,
     description,
     url: absoluteUrl(path),
@@ -122,6 +136,19 @@ export function webPageJsonLd({ name, description, path }: { name: string; descr
     dateModified: siteConfig.legalLastUpdatedIso,
     author: authorPerson(),
     isPartOf: { "@type": "WebSite", name: siteConfig.name, url: absoluteUrl("/") },
+    ...(items?.length
+      ? {
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: items.map((item, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: item.name,
+              url: absoluteUrl(item.path),
+            })),
+          },
+        }
+      : {}),
   };
 }
 

@@ -3,13 +3,16 @@ import Link from "next/link";
 import { PageHeader } from "@/components/PageHeader";
 import { FeatureStrip } from "@/components/sections/FeatureStrip";
 import { CubicYardIllustration, MeasureIllustration, TruckIllustration } from "@/components/illustrations/scenes";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { SHAPES, SHAPE_ORDER } from "@/lib/shapes";
+
+const DESCRIPTION =
+  "Practical guides for estimating concrete: how to measure a project, what a cubic yard is, and when to use bagged mix or ready-mix delivery.";
 
 export const metadata = pageMetadata({
   title: "Concrete Estimating Guides",
-  description:
-    "Practical guides for estimating concrete: how to measure a project, what a cubic yard is, and when to use bagged mix or ready-mix delivery.",
+  description: DESCRIPTION,
   path: "/guides",
 });
 
@@ -40,6 +43,15 @@ function GuideArt({ href, cls = "mx-auto h-36 w-auto" }: { href: string; cls?: s
 export default function GuidesIndexPage() {
   return (
     <>
+      <JsonLd
+        data={webPageJsonLd({
+          name: "Concrete estimating guides",
+          description: DESCRIPTION,
+          path: "/guides",
+          type: "CollectionPage",
+          items: GUIDES.map((g) => ({ name: g.title, path: g.href })),
+        })}
+      />
       <PageHeader
         title="Concrete estimating guides"
         lead="Short, practical guides to help you measure correctly and order the right amount of concrete."

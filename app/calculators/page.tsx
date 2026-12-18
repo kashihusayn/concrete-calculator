@@ -4,13 +4,17 @@ import { PageHeader } from "@/components/PageHeader";
 import { FeatureStrip } from "@/components/sections/FeatureStrip";
 import { SlabIllustration } from "@/components/illustrations/scenes";
 import { DEFAULT_WASTE_PERCENT } from "@/lib/concrete-constants";
-import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { PROJECTS } from "@/data/projects";
+import { pageMetadata, webPageJsonLd } from "@/lib/seo";
 import { SHAPES, SHAPE_ORDER } from "@/lib/shapes";
+
+const DESCRIPTION =
+  "Choose a concrete calculator for your project: slabs, footings, round columns and Sonotubes, walls, or steps. Each includes measuring tips and worked examples.";
 
 export const metadata = pageMetadata({
   title: "Concrete Project Calculators",
-  description:
-    "Choose a concrete calculator for your project: slabs, footings, round columns and Sonotubes, walls, or steps. Each includes measuring tips and worked examples.",
+  description: DESCRIPTION,
   path: "/calculators",
 });
 
@@ -49,6 +53,18 @@ const CATEGORIES = [
 export default function CalculatorsIndexPage() {
   return (
     <>
+      <JsonLd
+        data={webPageJsonLd({
+          name: "Concrete project calculators",
+          description: DESCRIPTION,
+          path: "/calculators",
+          type: "CollectionPage",
+          items: [
+            { name: "Concrete Calculator", path: "/" },
+            ...PROJECTS.map((p) => ({ name: p.h1, path: `/calculators/${p.slug}` })),
+          ],
+        })}
+      />
       <PageHeader
         title="Concrete project calculators"
         lead="Pick the concrete project that matches your pour. Each page has the calculator set to that shape, plus measuring tips, worked examples and common mistakes."
