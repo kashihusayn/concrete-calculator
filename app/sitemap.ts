@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { PROJECT_SCENES, sceneSrc, type SceneName } from "@/components/illustrations/registry";
+import { PROJECT_GUIDES } from "@/data/project-guides";
 import { INDEXABLE_ROUTES } from "@/lib/routes";
 import { absoluteUrl, siteConfig } from "@/lib/site-config";
 
@@ -12,10 +13,10 @@ const PAGE_IMAGES: Record<string, SceneName[]> = {
   ...Object.fromEntries(
     Object.entries(PROJECT_SCENES).map(([slug, scene]) => [
       `/calculators/${slug}`,
-      [scene, ...PROCESS, "bags", ...(slug === "concrete-column" ? (["sonotubes"] as const) : [])],
+      [scene, ...(PROJECT_GUIDES[slug]?.gallery.map((g) => g.scene) ?? [])],
     ]),
   ),
-  "/calculators/concrete-cost": ["truck", ...PROCESS, "bags"],
+  "/calculators/concrete-cost": ["truck", "bags"],
   "/guides": ["measure", "cubic-yard", "truck"],
   "/guides/how-to-measure-for-concrete": ["measure"],
   "/guides/cubic-yards-explained": ["cubic-yard"],

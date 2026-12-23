@@ -8,18 +8,16 @@ import { FaqList } from "@/components/FaqList";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { Byline } from "@/components/Byline";
-import { PROJECT_ILLUSTRATIONS, SonotubesIllustration } from "@/components/illustrations/scenes";
+import { PROJECT_ILLUSTRATIONS } from "@/components/illustrations/scenes";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { Section } from "@/components/Section";
-import { FeatureStrip } from "@/components/sections/FeatureStrip";
-import { MaterialEstimates } from "@/components/sections/MaterialEstimates";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
+import { ImageGallery, KeywordStrip, KeywordSteps, ReferenceCharts } from "@/components/sections/KeywordSections";
 import { SourceLink } from "@/components/SourceLink";
 import { TocLayout } from "@/components/TocLayout";
 import { pick, type LinkKey } from "@/data/links";
+import { PROJECT_GUIDES as KEYWORD_SECTIONS } from "@/data/project-guides";
 import { PROJECTS, getProject } from "@/data/projects";
 import { pageMetadata, webApplicationJsonLd } from "@/lib/seo";
-import { SHAPES } from "@/lib/shapes";
 
 export const dynamicParams = false;
 
@@ -49,6 +47,7 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
 
   const path = `/calculators/${project.slug}`;
   const Art = PROJECT_ILLUSTRATIONS[project.slug];
+  const kw = KEYWORD_SECTIONS[project.slug];
 
   return (
     <>
@@ -65,7 +64,7 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
         illustration={Art ? <Art /> : undefined}
       />
 
-      <div className="container-page py-8">
+      <div id="calculator" className="container-page scroll-mt-24 py-8">
         <Calculator initialShape={project.shape} lockShape currentSlug={project.slug} />
         <p className="mt-3 text-sm text-muted">
           Need a different shape?{" "}
@@ -76,16 +75,11 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
         </p>
       </div>
 
-      <FeatureStrip className="mt-6 border-t border-line bg-white" />
+      <KeywordStrip items={kw.highlights} label={`${project.h1} features`} />
 
-      <Section
-        id="how-it-works"
-        tone="paper"
-        eyebrow="How it works"
-        title={`How to use the ${project.h1.toLowerCase()}`}
-      >
+      <Section id="how-it-works" tone="paper" eyebrow="How it works" title={kw.stepsTitle}>
         <div className="mt-10">
-          <ProcessSteps />
+          <KeywordSteps steps={kw.steps} />
         </div>
       </Section>
 
@@ -145,6 +139,9 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
           </section>
         ))}
 
+        <h2>{kw.chartsTitle}</h2>
+        <ReferenceCharts charts={kw.charts} />
+
         <h2>Things to consider</h2>
         <ul>
           {project.considerations.map((c) => (
@@ -167,20 +164,8 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
           More questions are answered on our <Link href="/faq">concrete estimating FAQ</Link>.
         </p>
 
-        {project.shape === "column" && (
-          <figure className="not-prose my-8 rounded-2xl border border-line bg-white p-5 text-center">
-            <SonotubesIllustration
-              href="/blog/how-many-bags-of-concrete-for-a-sonotube"
-              className="mx-auto h-auto w-full max-w-md"
-            />
-            <figcaption className="mt-3 text-sm text-muted">
-              Bag counts for 6, 8, 10 and 12 inch tubes:{" "}
-              <Link href="/blog/how-many-bags-of-concrete-for-a-sonotube" className="font-semibold text-accent-strong underline underline-offset-2">
-                how many bags of concrete for a Sonotube
-              </Link>
-            </figcaption>
-          </figure>
-        )}
+        <h2>{kw.galleryTitle}</h2>
+        <ImageGallery items={kw.gallery} />
 
         <h2>Next step</h2>
         <p>
@@ -192,17 +177,6 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
         </p>
         <RelatedLinks title="Guides for this project" links={pick(...(project.shape === "column" ? (["sonotubeBags", "fencePost"] as const) : []), ...PROJECT_GUIDES)} />
       </TocLayout>
-
-      <Section
-        id="material-estimates"
-        eyebrow="Concrete material estimates"
-        title={`Premix bags per cubic yard for ${SHAPES[project.shape].pluralName}`}
-        intro={`Once the ${project.h1.toLowerCase()} gives you the volume, these bag counts per cubic yard, from published manufacturer yields, help you sense-check the order.`}
-      >
-        <div className="mt-10">
-          <MaterialEstimates />
-        </div>
-      </Section>
 
       <section aria-labelledby="related-calculators" className="border-t border-line bg-cream">
         <div className="container-page py-14">

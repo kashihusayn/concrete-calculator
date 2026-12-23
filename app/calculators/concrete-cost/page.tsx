@@ -8,12 +8,12 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { RelatedLinks } from "@/components/RelatedLinks";
 import { Section } from "@/components/Section";
-import { FeatureStrip } from "@/components/sections/FeatureStrip";
-import { ProcessSteps } from "@/components/sections/ProcessSteps";
+import { KeywordStrip, KeywordSteps } from "@/components/sections/KeywordSections";
 import { SourceLink } from "@/components/SourceLink";
 import { TocLayout } from "@/components/TocLayout";
 import { bag, bagsPerCubicYard, slab10x10 } from "@/content/blog/math";
 import { pick } from "@/data/links";
+import { COST_GUIDE } from "@/data/project-guides";
 import { DEFAULT_WASTE_PERCENT } from "@/lib/concrete-constants";
 import { formatNumber } from "@/lib/format";
 import { pageMetadata, webApplicationJsonLd } from "@/lib/seo";
@@ -77,7 +77,7 @@ export default function ConcreteCostPage() {
         illustration={<TruckIllustration href="/guides/concrete-bags-vs-ready-mix" priority />}
       />
 
-      <div className="container-page py-8">
+      <div id="calculator" className="container-page scroll-mt-24 py-8">
         <Calculator showPrices />
         <p className="mt-3 text-sm text-muted">
           Prices are optional and never prefilled. Enter the price per cubic yard from a ready-mix supplier, the price
@@ -85,11 +85,11 @@ export default function ConcreteCostPage() {
         </p>
       </div>
 
-      <FeatureStrip className="border-y border-line bg-white" />
+      <KeywordStrip items={COST_GUIDE.highlights} label="Concrete cost calculator features" />
 
-      <Section id="how-it-works" tone="paper" eyebrow="How it works" title="How to use the concrete cost calculator">
+      <Section id="how-it-works" tone="paper" eyebrow="How it works" title={COST_GUIDE.stepsTitle}>
         <div className="mt-10">
-          <ProcessSteps />
+          <KeywordSteps steps={COST_GUIDE.steps} />
         </div>
       </Section>
 
