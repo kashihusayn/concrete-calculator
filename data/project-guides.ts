@@ -71,7 +71,7 @@ const SLAB_SIZES: [number, number][] = [
 
 const slabChart: ReferenceTable = {
   title: "Concrete slab chart by size",
-  intro: `Cubic yards and 80 lb bags for common slab sizes at 4 and 6 inches thick, including ${W}% extra.`,
+  intro: `Cubic yards and 80 lb bags for common slab sizes at 4 and 6 inches thick, including ${W}% extra. For any other size, enter it in the concrete slab calculator above.`,
   columns: ["Slab size", "4 in: cu yd", "4 in: 80 lb bags", "6 in: cu yd", "6 in: 80 lb bags"],
   rows: SLAB_SIZES.map(([l, w]) => {
     const four = est("slab", { length: l, width: w, thickness: 4 });
@@ -91,7 +91,7 @@ const STRIP_SIZES: [number, number][] = [
 
 const footingStripChart: ReferenceTable = {
   title: "Continuous footing chart: per 10 feet",
-  intro: `Concrete for every 10 feet of strip footing, by width and depth, including ${W}% extra.`,
+  intro: `Concrete for every 10 feet of strip footing, by width and depth, including ${W}% extra. Enter your full trench length in the concrete footing calculator above for an exact total.`,
   columns: ["Width × depth", "Cu ft per 10 ft", "Cu yd per 10 ft", "80 lb bags per 10 ft"],
   rows: STRIP_SIZES.map(([w, d]) => {
     const r = est("footing", { length: 10, width: w, depth: d });
@@ -121,7 +121,7 @@ const COLUMN_DIAMETERS = [6, 8, 10, 12, 14, 16, 18, 24];
 
 const columnChart: ReferenceTable = {
   title: "Round column chart by diameter",
-  intro: `Concrete per foot of height, and for a 4-foot column including ${W}% extra.`,
+  intro: `Concrete per foot of height, and for a 4-foot column including ${W}% extra. The concrete column calculator above handles any height and number of columns.`,
   columns: ["Diameter", "Cu ft per foot", "4 ft column: cu ft", "4 ft column: 80 lb bags"],
   rows: COLUMN_DIAMETERS.map((d) => {
     const perFoot = est("column", { diameter: d, height: 1 }, 0);
@@ -136,7 +136,7 @@ const WALL_THICKNESSES = [6, 8, 10];
 
 const wallChart: ReferenceTable = {
   title: "Concrete wall chart: cubic yards per 10 feet",
-  intro: `Cubic yards for every 10 feet of wall, by height and thickness, including ${W}% extra.`,
+  intro: `Cubic yards for every 10 feet of wall, by height and thickness, including ${W}% extra. For your exact wall, use the concrete wall calculator above.`,
   columns: ["Wall height", ...WALL_THICKNESSES.map((t) => `${t} in thick`)],
   rows: WALL_HEIGHTS.map((h) => [
     `${h} ft`,
@@ -149,7 +149,7 @@ const STEP_COUNTS = [2, 3, 4, 5];
 
 const stepsChart: ReferenceTable = {
   title: "Concrete steps chart: 4 ft wide steps",
-  intro: `Solid steps 4 ft wide with a 7 in rise and 11 in run, with and without a 36 in top landing, including ${W}% extra.`,
+  intro: `Solid steps 4 ft wide with a 7 in rise and 11 in run, with and without a 36 in top landing, including ${W}% extra. For other sizes, use the concrete steps calculator above.`,
   columns: ["Steps", "No landing: cu ft", "No landing: 80 lb bags", "36 in landing: cu ft", "36 in landing: 80 lb bags"],
   rows: STEP_COUNTS.map((n) => {
     const plain = est("steps", { count: n, rise: 7, run: 11, width: 4, platform: 0 });

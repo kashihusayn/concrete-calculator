@@ -248,11 +248,11 @@ export const PROJECTS: ProjectPage[] = [
     keyword: "concrete column calculator",
     metaTitle: "Concrete Column & Sonotube Calculator: Round Forms and Piers",
     metaDescription:
-      "Calculate concrete for round columns, Sonotube-style tube forms and post holes. Enter diameter and height to get cubic feet, cubic yards and bag counts.",
+      "Free concrete column calculator for round columns, Sonotube tube forms and post holes. Enter diameter and height for cubic feet, cubic yards and bags.",
     h1: "Concrete Column and Sonotube Calculator",
     breadcrumb: "Concrete Column",
     lead:
-      "Find the concrete volume for round columns, cardboard tube forms, piers and cylindrical post holes, for one piece or many.",
+      "Use this concrete column calculator to find the concrete volume for round columns, cardboard tube forms, piers and cylindrical post holes, for one piece or many.",
     about: [
       "Round columns are cylinders, so their volume depends on the square of the radius. That makes diameter the measurement to get right: going from a 10 in tube to a 12 in tube increases the volume by about 44%, not 20%.",
       "Cardboard tube forms (often called by the brand name Sonotube) are sold by inside diameter, which is the figure to use. For a plain drilled hole, measure the actual hole — augers and post-hole diggers often cut wider than their nominal size, and the hole may flare at the top.",

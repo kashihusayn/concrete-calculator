@@ -13,7 +13,7 @@ export const toc: TocItem[] = [
   { id: "the-formula", label: "The formula" },
   { id: "worked-example-a-4x4-post-in-a-10-inch-hole-3-feet-deep", label: "Worked example: a 4×4 post in a 10-inch hole, 3 feet deep" },
   { id: "add-up-the-whole-fence-before-rounding", label: "Add up the whole fence before rounding" },
-  { id: "concrete-per-post-quick-table-for-a-4x4", label: "Concrete per post: quick table for a 4×4" },
+  { id: "concrete-per-fence-post-quick-table-for-a-4x4", label: "Concrete per fence post: quick table for a 4×4" },
   { id: "how-deep-and-how-wide-should-the-hole-be", label: "How deep and how wide should the hole be?" },
   { id: "using-the-calculator-for-post-holes", label: "Using the calculator for post holes" },
 ];
@@ -85,7 +85,7 @@ export default function Body() {
         That&apos;s {EXAMPLE_POSTS * perHole80 - total80} bags fewer than rounding each hole up to {perHole80} bags.
       </p>
 
-      <h2 id="concrete-per-post-quick-table-for-a-4x4">Concrete per post: quick table for a 4×4</h2>
+      <h2 id="concrete-per-fence-post-quick-table-for-a-4x4">Concrete per fence post: quick table for a 4×4</h2>
       <p>Volume per hole, with the post subtracted, before any extra.</p>
       <div className="overflow-x-auto">
         <table>

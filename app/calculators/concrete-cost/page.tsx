@@ -67,7 +67,7 @@ export default function ConcreteCostPage() {
       <JsonLd data={webApplicationJsonLd({ name: H1, description: DESCRIPTION, path: PATH })} />
       <PageHeader
         title={H1}
-        lead="Estimate what the concrete for your project will cost. Measure the pour, enter the price per yard or per bag from your own supplier, and see the material cost of ready-mix and bagged concrete side by side."
+        lead="Use this concrete cost calculator to estimate what the concrete for your project will cost. Measure the pour, enter the price per yard or per bag from your own supplier, and see the material cost of ready-mix and bagged concrete side by side."
         crumbs={[
           { name: "Calculators", path: "/calculators" },
           { name: "Concrete Cost", path: PATH },

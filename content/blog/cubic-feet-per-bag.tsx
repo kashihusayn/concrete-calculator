@@ -7,7 +7,7 @@ import { bag, bagsPerCubicMeter, bagsPerCubicYard } from "./math";
 /** Table of contents: ids match the H2s below. */
 export const toc: TocItem[] = [
   { id: "the-short-answer", label: "The short answer" },
-  { id: "yield-of-every-common-bag-size", label: "Yield of every common bag size" },
+  { id: "cubic-feet-in-every-common-bag-size", label: "Cubic feet in every common bag size" },
   { id: "why-weight-doesnt-tell-you-volume", label: "Why weight doesn't tell you volume" },
   { id: "how-to-use-these-numbers", label: "How to use these numbers" },
 ];
@@ -44,7 +44,7 @@ export default function Body() {
         <SourceLink id="quikrete-1101" label="Data sheet" />
       </p>
 
-      <h2 id="yield-of-every-common-bag-size">Yield of every common bag size</h2>
+      <h2 id="cubic-feet-in-every-common-bag-size">Cubic feet in every common bag size</h2>
       <div className="overflow-x-auto">
         <table>
           <thead>

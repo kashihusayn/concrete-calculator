@@ -14,7 +14,7 @@ export const toc: TocItem[] = [
   { id: "quick-answer-bags-per-4-foot-tube", label: "Quick answer: bags per 4-foot tube" },
   { id: "the-formula", label: "The formula" },
   { id: "worked-example-a-10-inch-tube-4-feet-long", label: "Worked example: a 10-inch tube, 4 feet long" },
-  { id: "bags-per-tube-by-diameter-and-length", label: "Bags per tube by diameter and length" },
+  { id: "bags-per-sonotube-by-diameter-and-length", label: "Bags per Sonotube by diameter and length" },
   { id: "pouring-several-tubes-add-them-up-first", label: "Pouring several tubes? Add them up first" },
   { id: "what-changes-the-amount", label: "What changes the amount" },
   { id: "bags-or-ready-mix", label: "Bags or ready-mix?" },
@@ -104,7 +104,7 @@ export default function Body() {
         </li>
       </ol>
 
-      <h2 id="bags-per-tube-by-diameter-and-length">Bags per tube by diameter and length</h2>
+      <h2 id="bags-per-sonotube-by-diameter-and-length">Bags per Sonotube by diameter and length</h2>
       <p>
         Bags of 80 lb mix for one tube, including {DEFAULT_WASTE_PERCENT}% extra. Use the length you will actually fill,
         including any part of the tube that sticks up above the ground.
