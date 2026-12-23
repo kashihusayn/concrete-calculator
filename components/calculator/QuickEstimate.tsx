@@ -202,7 +202,13 @@ export function QuickEstimate() {
       </form>
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line bg-cream/60 px-5 py-3 text-sm sm:px-6">
-        <span className="text-muted">Columns, steps, quantities or prices?</span>
+        <span className="text-muted">
+          Columns, steps or quantities? Need prices? Try the{" "}
+          <Link href="/calculators/concrete-cost" className="font-semibold text-accent-strong underline underline-offset-2">
+            concrete cost calculator
+          </Link>
+          .
+        </span>
         <a href="#calculator" className="inline-flex items-center gap-1 font-semibold text-accent hover:text-accent-strong">
           Full calculator
           <ArrowDown className="size-4" aria-hidden="true" />

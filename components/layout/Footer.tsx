@@ -24,6 +24,7 @@ const calcLabel: Record<string, string> = {
 
 const CALCULATORS: FooterLink[] = [
   { href: "/", label: "Concrete Calculator" },
+  { href: "/calculators/concrete-cost", label: "Concrete Cost Calculator" },
   ...PROJECTS.map((p) => ({ href: `/calculators/${p.slug}`, label: calcLabel[p.slug] ?? p.h1 })),
 ];
 

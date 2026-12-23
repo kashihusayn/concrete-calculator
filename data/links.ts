@@ -10,6 +10,11 @@ export const LINKS = {
     title: "Concrete calculator (all shapes)",
     description: "Slabs, footings, columns, walls, steps and circular slabs in one tool, in US or metric units.",
   },
+  cost: {
+    href: "/calculators/concrete-cost",
+    title: "Concrete cost calculator",
+    description: "Material cost of ready-mix or bags for your pour, using your own prices.",
+  },
   slab: {
     href: "/calculators/concrete-slab",
     title: "Concrete slab calculator",

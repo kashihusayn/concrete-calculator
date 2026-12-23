@@ -1,4 +1,4 @@
-import { ArrowRight, BrickWall, Calculator, ChevronDown, Cylinder, Layers, Warehouse, type LucideIcon } from "lucide-react";
+import { ArrowRight, BrickWall, Calculator, ChevronDown, CircleDollarSign, Cylinder, Layers, Warehouse, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { PROJECTS } from "@/data/projects";
 import { mainNav } from "@/lib/site-config";
@@ -37,10 +37,11 @@ const PROJECT_ICONS: Record<string, LucideIcon | typeof StairsIcon> = {
 type MenuItem = { href: string; label: string; Icon: LucideIcon | typeof StairsIcon };
 const MENU_ITEMS: MenuItem[] = [
   { href: "/", label: "Concrete Calculator", Icon: Calculator },
+  { href: "/calculators/concrete-cost", label: "Concrete Cost Calculator", Icon: CircleDollarSign },
   ...PROJECTS.map((p) => ({ href: `/calculators/${p.slug}`, label: p.h1, Icon: PROJECT_ICONS[p.slug] ?? Calculator })),
 ];
-/** Three columns of two, in reading order down each column. */
-const MENU_COLUMNS: MenuItem[][] = [MENU_ITEMS.slice(0, 2), MENU_ITEMS.slice(2, 4), MENU_ITEMS.slice(4, 6)];
+/** Three columns in reading order: general tools, flat and foundation pours, vertical pours. */
+const MENU_COLUMNS: MenuItem[][] = [MENU_ITEMS.slice(0, 2), MENU_ITEMS.slice(2, 5), MENU_ITEMS.slice(5)];
 
 /* Pill-shaped links; the current page gets a soft orange pill (via aria-current). */
 const linkClass =

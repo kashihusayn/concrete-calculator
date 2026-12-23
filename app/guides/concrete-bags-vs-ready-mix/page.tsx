@@ -131,7 +131,7 @@ export default function BagsVsReadyMixPage() {
       <p>
         This site has no price data, because prices vary by location and change over time. To compare, get a price
         per cubic yard (plus any delivery or small-load charges) from a local supplier and a price per bag from a
-        store. Enter both in the optional prices section of the <Link href="/">concrete calculator</Link> and it
+        store. Enter both in the <Link href="/calculators/concrete-cost">concrete cost calculator</Link> and it
         will show the material cost of each option for your volume.
       </p>
       <p>

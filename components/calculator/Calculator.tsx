@@ -75,9 +75,11 @@ interface CalculatorProps {
   lockShape?: boolean;
   /** Slug of the page the calculator is on, so the result does not link to itself. */
   currentSlug?: string;
+  /** Start with the optional prices section open (used on the cost calculator page). */
+  showPrices?: boolean;
 }
 
-export function Calculator({ initialShape = "slab", lockShape = false, currentSlug }: CalculatorProps) {
+export function Calculator({ initialShape = "slab", lockShape = false, currentSlug, showPrices = false }: CalculatorProps) {
   const uid = useId();
   const [state, setState] = useState<FormState>(() => initialState(initialShape));
   const [submitted, setSubmitted] = useState(false);
@@ -291,7 +293,7 @@ export function Calculator({ initialShape = "slab", lockShape = false, currentSl
             />
           </fieldset>
 
-          <details className="group rounded-xl border border-line p-4 open:bg-cream">
+          <details open={showPrices || undefined} className="group rounded-xl border border-line p-4 open:bg-cream">
             <summary className="cursor-pointer text-sm font-semibold text-ink">
               Add your prices for a cost estimate <span className="font-normal text-muted">(optional)</span>
             </summary>

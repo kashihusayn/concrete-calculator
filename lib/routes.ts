@@ -14,12 +14,13 @@ export interface SitemapRoute {
  * page, add it here too (a unit test checks the list against app/ routes).
  */
 /** Date of the last substantive content change to the main pages (ISO). */
-const CONTENT_UPDATED = "2026-12-18";
+const CONTENT_UPDATED = "2026-12-24";
 
 export const INDEXABLE_ROUTES: SitemapRoute[] = [
   { path: "/", priority: 1, changeFrequency: "monthly", lastModified: CONTENT_UPDATED },
   { path: "/calculators", priority: 0.7, changeFrequency: "monthly", lastModified: CONTENT_UPDATED },
   ...PROJECTS.map((p) => ({ path: `/calculators/${p.slug}`, priority: 0.9, changeFrequency: "monthly" as const, lastModified: CONTENT_UPDATED })),
+  { path: "/calculators/concrete-cost", priority: 0.9, changeFrequency: "monthly", lastModified: "2026-12-24" },
   { path: "/guides", priority: 0.6, changeFrequency: "monthly", lastModified: CONTENT_UPDATED },
   { path: "/guides/how-to-measure-for-concrete", priority: 0.7, changeFrequency: "monthly" },
   { path: "/guides/cubic-yards-explained", priority: 0.7, changeFrequency: "monthly" },

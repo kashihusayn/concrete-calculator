@@ -15,6 +15,7 @@ const PAGE_IMAGES: Record<string, SceneName[]> = {
       [scene, ...PROCESS, "bags", ...(slug === "concrete-column" ? (["sonotubes"] as const) : [])],
     ]),
   ),
+  "/calculators/concrete-cost": ["truck", ...PROCESS, "bags"],
   "/guides": ["measure", "cubic-yard", "truck"],
   "/guides/how-to-measure-for-concrete": ["measure"],
   "/guides/cubic-yards-explained": ["cubic-yard"],

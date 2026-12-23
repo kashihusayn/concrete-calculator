@@ -224,7 +224,11 @@ export default function HomePage() {
             </h2>
             <p className="mt-4 text-lg leading-relaxed text-muted">
               Add multiple identical pieces, set your own extra margin and, if you like, enter your supplier&apos;s
-              prices for a cost estimate.
+              prices for a cost estimate, or open the{" "}
+              <Link href="/calculators/concrete-cost" className="font-semibold text-accent-strong underline underline-offset-2">
+                concrete cost calculator
+              </Link>
+              .
             </p>
           </div>
           <div className="mt-10">

@@ -24,7 +24,7 @@ import { SHAPES } from "@/lib/shapes";
 export const dynamicParams = false;
 
 /** Guides linked from every project page (contextual internal links). */
-const PROJECT_GUIDES: LinkKey[] = ["measure", "bagsVsReadyMix", "cubicYards", "methodology"];
+const PROJECT_GUIDES: LinkKey[] = ["cost", "measure", "bagsVsReadyMix", "cubicYards", "methodology"];
 
 export function generateStaticParams() {
   return PROJECTS.map((p) => ({ slug: p.slug }));
@@ -186,7 +186,8 @@ export default async function ProjectPage({ params }: PageProps<"/calculators/[s
         <p>
           Measure your forms or excavation, run the numbers above, and confirm the quantity and bag yield with your
           supplier before you order. If you are deciding how to buy the concrete, read{" "}
-          <Link href="/guides/concrete-bags-vs-ready-mix">bags versus ready-mix</Link>. For how the numbers are
+          <Link href="/guides/concrete-bags-vs-ready-mix">bags versus ready-mix</Link>, and price the job with the{" "}
+          <Link href="/calculators/concrete-cost">concrete cost calculator</Link>. For how the numbers are
           produced, see our <Link href="/methodology">methodology and sources</Link>.
         </p>
         <RelatedLinks title="Guides for this project" links={pick(...(project.shape === "column" ? (["sonotubeBags", "fencePost"] as const) : []), ...PROJECT_GUIDES)} />

@@ -59,6 +59,7 @@ export interface NavLink {
 }
 
 export const calculatorLinks: NavLink[] = [
+  { href: "/calculators/concrete-cost", label: "Cost" },
   { href: "/calculators/concrete-slab", label: "Slab" },
   { href: "/calculators/concrete-footing", label: "Footing" },
   { href: "/calculators/concrete-column", label: "Column" },

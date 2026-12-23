@@ -2,7 +2,7 @@ import Link from "next/link";
 import { CalculatorCards } from "@/components/CalculatorCards";
 import { PageHeader } from "@/components/PageHeader";
 import { FeatureStrip } from "@/components/sections/FeatureStrip";
-import { SlabIllustration } from "@/components/illustrations/scenes";
+import { SlabIllustration, TruckIllustration } from "@/components/illustrations/scenes";
 import { DEFAULT_WASTE_PERCENT } from "@/lib/concrete-constants";
 import { JsonLd } from "@/components/JsonLd";
 import { PROJECTS } from "@/data/projects";
@@ -61,6 +61,7 @@ export default function CalculatorsIndexPage() {
           type: "CollectionPage",
           items: [
             { name: "Concrete Calculator", path: "/" },
+            { name: "Concrete Cost Calculator", path: "/calculators/concrete-cost" },
             ...PROJECTS.map((p) => ({ name: p.h1, path: `/calculators/${p.slug}` })),
           ],
         })}
@@ -107,6 +108,21 @@ export default function CalculatorsIndexPage() {
             <CalculatorCards slugs={c.slugs} />
           </section>
         ))}
+        <section aria-labelledby="cost-title" className="mt-12 grid items-center gap-6 rounded-2xl border border-line bg-cream p-6 sm:grid-cols-[minmax(0,1fr)_14rem] sm:p-8">
+          <div>
+            <h2 id="cost-title" className="text-xl font-extrabold text-ink sm:text-2xl">
+              Concrete cost calculator
+            </h2>
+            <p className="mt-2 text-muted">
+              Estimate the material cost of ready-mix or bagged concrete for any shape, using prices from your own
+              supplier. Nothing is prefilled.
+            </p>
+            <Link href="/calculators/concrete-cost" className="btn-primary mt-4 inline-flex bg-accent hover:bg-accent-strong">
+              Open the cost calculator
+            </Link>
+          </div>
+          <TruckIllustration href="/calculators/concrete-cost" className="mx-auto h-auto w-full max-w-[14rem]" />
+        </section>
         <p className="mt-10 max-w-2xl text-muted">
           Pouring a circle, or want to switch between shapes?{" "}
           <Link href="/" className="font-medium text-accent-strong underline underline-offset-2">
