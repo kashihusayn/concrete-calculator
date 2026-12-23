@@ -163,7 +163,6 @@ const stepsChart: ReferenceTable = {
 
 const MEASURE = "/guides/how-to-measure-for-concrete";
 const BAGS_VS = "/guides/concrete-bags-vs-ready-mix";
-const YARDS = "/guides/cubic-yards-explained";
 const BAG_YIELD = "/blog/how-many-cubic-feet-in-a-bag-of-concrete";
 const COST = "/calculators/concrete-cost";
 
@@ -201,15 +200,15 @@ export const PROJECT_GUIDES: Record<string, ProjectGuide> = {
     galleryTitle: "Planning a concrete slab",
     gallery: [
       {
-        scene: "subgrade",
+        scene: "slab-screed",
         href: MEASURE,
-        caption: "Thickness is measured from the compacted base, not from the bare soil.",
-        linkText: "Measuring slab thickness",
+        caption: "Screeding levels the concrete with the top of the forms, so the form height sets the slab thickness.",
+        linkText: "How to measure a slab",
       },
       {
-        scene: "measure",
+        scene: "slab-patio",
         href: "/blog/how-many-bags-of-concrete-for-a-10x10-slab",
-        caption: "A worked 10×10 slab shows the bag math at 4, 5 and 6 inches.",
+        caption: "A 10×10 patio 4 inches thick takes 62 bags of 80 lb mix with 10% extra.",
         linkText: "How many bags for a 10×10 slab",
       },
     ],
@@ -248,16 +247,16 @@ export const PROJECT_GUIDES: Record<string, ProjectGuide> = {
     galleryTitle: "Ordering concrete for footings",
     gallery: [
       {
-        scene: "truck",
+        scene: "footing-rebar",
         href: BAGS_VS,
-        caption: "Long footings are usually poured from a ready-mix truck in one go.",
+        caption: "Long strip footings are usually poured from a ready-mix truck in one go.",
         linkText: "When ready-mix makes sense",
       },
       {
-        scene: "cubic-yard",
-        href: YARDS,
-        caption: "Ready-mix is ordered in cubic yards: 27 cubic feet each.",
-        linkText: "Cubic yards explained",
+        scene: "footing-pads",
+        href: "/calculators/concrete-column",
+        caption: "Pouring round piers instead of square pads? Use the round column calculator.",
+        linkText: "Column and Sonotube calculator",
       },
     ],
   },
@@ -295,16 +294,16 @@ export const PROJECT_GUIDES: Record<string, ProjectGuide> = {
     galleryTitle: "Sonotubes and round piers",
     gallery: [
       {
-        scene: "sonotubes",
+        scene: "column-deck",
         href: "/blog/how-many-bags-of-concrete-for-a-sonotube",
-        caption: "Bag counts for 6, 8, 10 and 12 inch tubes at common lengths.",
+        caption: "Deck piers are usually poured in tube forms; add them up before rounding the bag count.",
         linkText: "How many bags for a Sonotube",
       },
       {
-        scene: "bags",
-        href: BAG_YIELD,
-        caption: "An 80 lb bag makes about 0.6 cubic feet of concrete.",
-        linkText: "Cubic feet in a bag of concrete",
+        scene: "column-hole",
+        href: "/blog/how-much-concrete-for-a-fence-post",
+        caption: "A post hole poured full of concrete is a short round column; subtract the post for an exact figure.",
+        linkText: "Concrete for a fence post",
       },
     ],
   },
@@ -342,13 +341,13 @@ export const PROJECT_GUIDES: Record<string, ProjectGuide> = {
     galleryTitle: "Ordering concrete for a wall",
     gallery: [
       {
-        scene: "cubic-yard",
-        href: YARDS,
-        caption: "A short 8 in wall soon adds up to several cubic yards.",
-        linkText: "Converting to cubic yards",
+        scene: "wall-forms",
+        href: MEASURE,
+        caption: "Measure inside the forms: the length, the height and the gap between the form faces.",
+        linkText: "How to measure a wall",
       },
       {
-        scene: "truck",
+        scene: "wall-garden",
         href: COST,
         caption: "Price the wall with your supplier's rate per cubic yard.",
         linkText: "Concrete cost calculator",
@@ -389,16 +388,16 @@ export const PROJECT_GUIDES: Record<string, ProjectGuide> = {
     galleryTitle: "Pouring concrete steps",
     gallery: [
       {
-        scene: "bags",
+        scene: "steps-forms",
         href: BAG_YIELD,
-        caption: "Steps are usually mixed from 60 or 80 lb bags.",
-        linkText: "Bag yields for 40, 60 and 80 lb",
+        caption: "Most steps are a bagged pour; check the yield printed on your bag.",
+        linkText: "Cubic feet in a bag of concrete",
       },
       {
-        scene: "measure",
-        href: MEASURE,
-        caption: "Measure each riser and tread inside the forms before you pour.",
-        linkText: "How to measure for concrete",
+        scene: "steps-entry",
+        href: "/calculators/concrete-slab",
+        caption: "Adding a walkway to the new steps? The slab calculator handles it.",
+        linkText: "Concrete slab calculator",
       },
     ],
   },

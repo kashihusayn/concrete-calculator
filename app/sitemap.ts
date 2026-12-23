@@ -16,7 +16,7 @@ const PAGE_IMAGES: Record<string, SceneName[]> = {
       [scene, ...(PROJECT_GUIDES[slug]?.gallery.map((g) => g.scene) ?? [])],
     ]),
   ),
-  "/calculators/concrete-cost": ["truck", "bags"],
+  "/calculators/concrete-cost": ["truck", "cost-calculator", "cost-compare"],
   "/guides": ["measure", "cubic-yard", "truck"],
   "/guides/how-to-measure-for-concrete": ["measure"],
   "/guides/cubic-yards-explained": ["cubic-yard"],

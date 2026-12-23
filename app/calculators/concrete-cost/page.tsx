@@ -3,7 +3,7 @@ import { Byline } from "@/components/Byline";
 import { Calculator } from "@/components/calculator/Calculator";
 import { CalculatorCards } from "@/components/CalculatorCards";
 import { FaqList } from "@/components/FaqList";
-import { BagsIllustration, TruckIllustration } from "@/components/illustrations/scenes";
+import { CostCalculatorIllustration, CostCompareIllustration, TruckIllustration } from "@/components/illustrations/scenes";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHeader } from "@/components/PageHeader";
 import { RelatedLinks } from "@/components/RelatedLinks";
@@ -105,6 +105,17 @@ export default function ConcreteCostPage() {
           <li>Calculate. The result shows the volume, the bag counts, and the material cost for each price you entered.</li>
         </ol>
 
+        <figure className="not-prose my-6 grid gap-5 rounded-2xl border border-line bg-white p-5 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center">
+          <CostCalculatorIllustration href="/methodology" className="mx-auto h-auto w-full max-w-[12rem]" />
+          <figcaption className="text-left text-[0.98rem] leading-relaxed text-muted">
+            The estimate is your price multiplied by the volume or bag count. See the{" "}
+            <Link href="/methodology" className="font-semibold text-accent-strong underline underline-offset-2">
+              methodology and sources
+            </Link>{" "}
+            for how the volume and bag yields are worked out.
+          </figcaption>
+        </figure>
+
         <h2>The concrete cost formula</h2>
         <p>The calculator uses two simple formulas, one for each way of buying concrete:</p>
         <p>
@@ -153,8 +164,8 @@ export default function ConcreteCostPage() {
 
         <h2>Bags or ready-mix: comparing the cost</h2>
         <div className="not-prose my-6 grid gap-5 rounded-2xl border border-line bg-white p-5 sm:grid-cols-[12rem_minmax(0,1fr)] sm:items-center">
-          <BagsIllustration
-            href="/blog/how-many-cubic-feet-in-a-bag-of-concrete"
+          <CostCompareIllustration
+            href="/guides/concrete-bags-vs-ready-mix"
             className="mx-auto h-auto w-full max-w-[12rem]"
           />
           <p className="text-[0.98rem] leading-relaxed text-muted">
